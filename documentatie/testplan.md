@@ -90,3 +90,4 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | D9 | Op de laptop van cursist 2 | Zelfde resultaten | | ⏳ |
 | D10 | Budget met maand `banaan!` | CHECK-fout | `budget_maand_check` | ✅ |
 | D11 | Categorie met kleur `rood` | CHECK-fout | `categorie_kleur_check` | ✅ |
+| D12 | Query 7 met een spaardoel zonder bijdragen | Doel staat erbij met €0 en 0% | Eerst ontbrak het doel (gewone `JOIN`); na de fix met `LEFT JOIN` + `COALESCE` staat het erbij | ✅ |

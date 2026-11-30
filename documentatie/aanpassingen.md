@@ -52,6 +52,7 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 | generatorscript in JavaScript | weg: `seed.sql` is gewone SQL |
 | — | **`Moniva_normalisatie.xlsx`**: Starttabel → 0NV → 1NV → 2NV → 3NV → ERD, in dezelfde opbouw als `Opdracht2_Werkbon_oplossing.xlsx` |
 | — | **`ERD.svg`**: visuele ERD-tekening (7 tabellen, 8 relaties 1 — N), gelinkt vanuit README, technische documentatie en het blad ERD |
+| query 7 (voortgang spaardoelen) met een gewone `JOIN`: een spaardoel zonder bijdragen verdween uit het resultaat | **`LEFT JOIN` + `COALESCE`**, zoals query 4: zo'n doel staat erbij met €0 en 0% (test D12) |
 
 ## 5. Mappen en bestanden
 | Was | Is nu |
