@@ -96,10 +96,10 @@ veilig = saldo van alle rekeningen
 
 ### Normalisatie
 Volledig uitgewerkt in `database/Moniva_normalisatie.xlsx`, in dezelfde opbouw als de werkbon-oefening:
-- **Starttabel:** kasboek en spaarboekje.
+- **Starttabel:** kasboek, spaarboekje en budgetplan.
 - **0NV:** berekende kolommen geschrapt, sleutel en herhalende groep aangeduid.
 - **1NV:** de herhalende groep wordt een aparte tabel.
-- **2NV:** de sleutel wordt kleiner.
+- **2NV:** de sleutel wordt kleiner: `Transactienr`, `Bijdragenr` en `Budgetnr` zijn elk op zich al uniek.
 - **3NV:** omwegen naar eigen tabellen.
 - **ERD:** de relaties.
 
@@ -108,7 +108,7 @@ Volledig uitgewerkt in `database/Moniva_normalisatie.xlsx`, in dezelfde opbouw a
 REKENING      (Rekeningnr PK, Naam, Type, Beginsaldo)
 CATEGORIE     (Categorienr PK, Naam, Soort, Kleur)
 VASTE_LAST    (Vastelastnr PK, Naam, Bedrag, Dag, Actief, Categorienr FK, Rekeningnr FK)
-BUDGET        (Categorienr PK FK, Maand PK, Limiet)
+BUDGET        (Budgetnr PK, Maand, Limiet, Categorienr FK)
 TRANSACTIE    (Transactienr PK, Datum, Omschrijving, Bedrag, Categorienr FK, Rekeningnr FK, Vastelastnr FK)
 SPAARDOEL     (Spaardoelnr PK, Naam, Doelbedrag, Per maand, Streefdatum)
 SPAARBIJDRAGE (Bijdragenr PK, Datum, Bedrag, Spaardoelnr FK, Rekeningnr FK)
@@ -132,16 +132,16 @@ erDiagram
 ```
 
 ### Integriteit
-- **PRIMARY KEY:** op elke tabel. BUDGET heeft een samengestelde sleutel (categorienr + maand): één budget per categorie per maand.
+- **PRIMARY KEY:** op elke tabel, telkens één eigen nummer (`budgetnr`, `transactienr`, …).
 - **FOREIGN KEY:** 8 relaties. Een categorie of rekening die nog gebruikt wordt, kan niet verwijderd worden. De app doet hetzelfde met een melding.
-- **NOT NULL, UNIQUE en CHECK:** bedragen > 0, dag tussen 1 en 28, soort is `inkomen` of `uitgave`, een maand heeft de vorm `2026-11` en een kleur de vorm `#285b42` (patroon met de operator `~`).
+- **NOT NULL, UNIQUE en CHECK:** `UNIQUE (categorienr, maand)` op BUDGET: één budget per categorie per maand. Verder: bedragen > 0, dag tussen 1 en 28, soort is `inkomen` of `uitgave`, een maand heeft de vorm `2026-11` en een kleur de vorm `#285b42` (patroon met de operator `~`).
 
 ### App ↔ database
 | App (`types.ts`) | Database |
 |---|---|
 | `Rekening.id`, `beginsaldoInCent` | `rekening.rekeningnr`, `beginsaldo` (in euro) |
 | `Transactie.categorieId`, `rekeningId`, `vasteLastId?` | `transactie.categorienr`, `rekeningnr`, `vastelastnr` (mag leeg) |
-| `Budget` zonder eigen id (sleutel = categorie + maand) | `budget` met samengestelde sleutel |
+| `Budget.id`, `categorieId`, `maand`, `limietInCent` | `budget.budgetnr`, `categorienr`, `maand`, `limiet` (in euro) |
 
 ## 6. Installatie
 Zie de [README](../README.md): `npm install`, `npm run dev`, de database met `psql` of pgAdmin.

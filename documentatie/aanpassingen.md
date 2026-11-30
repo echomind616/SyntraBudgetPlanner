@@ -47,7 +47,7 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 | Engelse tabelnamen (`users`, `transactions` …) | **Nederlandse namen** zoals in 3NV: `rekening`, `categorie`, `transactie`, `budget`, `vaste_last`, `spaardoel`, `spaarbijdrage` |
 | 8 tabellen, met `users` | **7 tabellen**: er is maar één (gesimuleerde) gebruiker |
 | `transaction_type` in de transactie | weg: **de soort volgt uit de categorie** (anders een omweg → schending van 3NV) |
-| budget met eigen id | **samengestelde sleutel** `(categorienr, maand)`, zoals WERKBONREGEL |
+| budget | eigen sleutel **`budgetnr`**, zoals elke andere tabel; `UNIQUE (categorienr, maand)` bewaakt één budget per categorie per maand |
 | triggers, views, CTE's, `FILTER`, identity-kolommen | weg: enkel `CREATE TABLE`, `PRIMARY KEY`, `REFERENCES`, `NOT NULL`, `UNIQUE`, `CHECK`, `INSERT`, `SELECT … JOIN … GROUP BY` |
 | generatorscript in JavaScript | weg: `seed.sql` is gewone SQL |
 | — | **`Moniva_normalisatie.xlsx`**: Starttabel → 0NV → 1NV → 2NV → 3NV → ERD, in dezelfde opbouw als `Opdracht2_Werkbon_oplossing.xlsx` |

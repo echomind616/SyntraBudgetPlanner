@@ -84,7 +84,7 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | D3 | queries.sql | 10 query's + CRUD werken | Gelukt | ✅ |
 | D4 | Negatief bedrag | CHECK-fout | `transactie_bedrag_check` | ✅ |
 | D5 | Onbestaande categorie | FOREIGN KEY-fout | `transactie_categorienr_fkey` | ✅ |
-| D6 | Dubbel budget | PRIMARY KEY-fout | `budget_pkey` | ✅ |
+| D6 | Dubbel budget (zelfde categorie en maand) | UNIQUE-fout | `budget_categorienr_maand_key` | ✅ |
 | D7 | Gebruikte categorie verwijderen | FOREIGN KEY-fout | `budget_categorienr_fkey` | ✅ |
 | D8 | Vaste last op dag 31 | CHECK-fout | `vaste_last_dag_check` | ✅ |
 | D9 | Op de laptop van cursist 2 | Zelfde resultaten | | ⏳ |

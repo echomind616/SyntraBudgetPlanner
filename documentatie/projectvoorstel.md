@@ -46,7 +46,7 @@ App (Vite + TypeScript, GitHub Pages)        Database (PostgreSQL, lokaal)
 ```
 
 ## 5. Gegevensmodel
-Genormaliseerd van een kasboek en een spaarboekje tot **3NV**, zoals in de werkbon-oefening:
+Genormaliseerd van een kasboek, een spaarboekje en een budgetplan tot **3NV**, zoals in de werkbon-oefening:
 `REKENING`, `CATEGORIE`, `TRANSACTIE`, `BUDGET`, `VASTE_LAST`, `SPAARDOEL` en `SPAARBIJDRAGE` (7 tabellen, 8 relaties). Volledig in `database/Moniva_normalisatie.xlsx`.
 
 ## 6. Vormgeving: van Finestar naar Moniva
