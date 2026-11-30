@@ -105,6 +105,10 @@ SPAARBIJDRAGE (Bijdragenr PK, Datum, Bedrag, Spaardoelnr FK, Rekeningnr FK)
 ```
 
 ### ERD (8 relaties, alle 1 — N)
+Tekening: [database/ERD.svg](../database/ERD.svg)
+
+![ERD van Moniva](../database/ERD.svg)
+
 ```mermaid
 erDiagram
     REKENING ||--o{ TRANSACTIE : "heeft"

@@ -12,7 +12,7 @@ Gebouwd met enkel de leerstof uit **Roast & Co. (stap 1–7)** en **TypeScript (
 | De app (één pagina, 7 tabbladen) | `src/` (broncode) → gebouwd naar `index.html` + `assets/` |
 | Huisstijl (Tailwind) | `src/style.css` |
 | Afzonderlijke database (PostgreSQL) | `database/schema.sql`, `database/seed.sql`, `database/queries.sql` |
-| Normalisatie en ERD | `database/Moniva_normalisatie.xlsx` |
+| Normalisatie en ERD | `database/Moniva_normalisatie.xlsx` en de tekening `database/ERD.svg` |
 | Documentatie | `documentatie/` |
 | Gebouwde site (Live Server en GitHub Pages) | `index.html` en `assets/` in de hoofdmap |
 

@@ -50,6 +50,7 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 | triggers, views, CTE's, `FILTER`, identity-kolommen | weg: enkel `CREATE TABLE`, `PRIMARY KEY`, `REFERENCES`, `NOT NULL`, `UNIQUE`, `CHECK`, `INSERT`, `SELECT … JOIN … GROUP BY` |
 | generatorscript in JavaScript | weg: `seed.sql` is gewone SQL |
 | — | **`Moniva_normalisatie.xlsx`**: Starttabel → 0NV → 1NV → 2NV → 3NV → ERD, in dezelfde opbouw als `Opdracht2_Werkbon_oplossing.xlsx` |
+| — | **`ERD.svg`**: visuele ERD-tekening (7 tabellen, 8 relaties 1 — N), gelinkt vanuit README, technische documentatie en het blad ERD |
 
 ## 5. Mappen en bestanden
 | Was | Is nu |
