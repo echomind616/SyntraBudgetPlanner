@@ -28,7 +28,8 @@ CREATE TABLE categorie (
     categorienr INTEGER     PRIMARY KEY,
     naam        VARCHAR(30) NOT NULL UNIQUE,
     soort       VARCHAR(10) NOT NULL CHECK (soort IN ('inkomen', 'uitgave')),
-    kleur       CHAR(7)     NOT NULL
+    -- De operator ~ vergelijkt met een patroon: een # gevolgd door precies 6 hexadecimale tekens
+    kleur       CHAR(7)     NOT NULL CHECK (kleur ~ '^#[0-9a-fA-F]{6}$')   -- bv. '#285b42'
 );
 
 -- VASTE_LAST (Vastelastnr, Naam, Bedrag, Dag, Actief, Categorienr, Rekeningnr)
@@ -46,7 +47,8 @@ CREATE TABLE vaste_last (
 -- Samengestelde sleutel: één budget per categorie per maand (zoals WERKBONREGEL)
 CREATE TABLE budget (
     categorienr INTEGER       NOT NULL REFERENCES categorie (categorienr),
-    maand       CHAR(7)       NOT NULL,          -- bv. '2026-11'
+    -- Patroon: 4 cijfers, een streepje, en een maand van 01 tot 12
+    maand       CHAR(7)       NOT NULL CHECK (maand ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'),   -- bv. '2026-11'
     limiet      NUMERIC(10,2) NOT NULL CHECK (limiet > 0),
     PRIMARY KEY (categorienr, maand)
 );

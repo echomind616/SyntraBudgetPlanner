@@ -131,3 +131,7 @@ DELETE FROM transactie WHERE transactienr = 100;
 -- DELETE FROM categorie WHERE categorienr = 4;
 -- Een dag 31 voor een vaste last (CHECK):
 -- INSERT INTO vaste_last VALUES (9, 'Fout', 10, 31, TRUE, 3, 1);
+-- Een maand die niet de vorm '2026-11' heeft (CHECK):
+-- INSERT INTO budget VALUES (5, 'banaan!', 100);
+-- Een kleur die niet de vorm '#285b42' heeft (CHECK):
+-- INSERT INTO categorie VALUES (20, 'Fout', 'uitgave', 'rood');
