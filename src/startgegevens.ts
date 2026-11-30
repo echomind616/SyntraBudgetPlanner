@@ -82,14 +82,14 @@ export function maakStartgegevens(): Gegevens {
     // Alleen transacties tot en met vandaag
     transacties: transacties.filter((t) => t.datum <= vandaag()),
     budgetten: [
-      { categorieId: 4, maand: vorigeMaand, limietInCent: 25000 },
-      { categorieId: 5, maand: vorigeMaand, limietInCent: 6000 },
-      { categorieId: 6, maand: vorigeMaand, limietInCent: 8000 },
-      { categorieId: 7, maand: vorigeMaand, limietInCent: 4000 },
-      { categorieId: 4, maand, limietInCent: 25000 },
-      { categorieId: 5, maand, limietInCent: 6000 },
-      { categorieId: 6, maand, limietInCent: 8000 },
-      { categorieId: 7, maand, limietInCent: 4000 },
+      { id: 1, categorieId: 4, maand: vorigeMaand, limietInCent: 25000 },
+      { id: 2, categorieId: 5, maand: vorigeMaand, limietInCent: 6000 },
+      { id: 3, categorieId: 6, maand: vorigeMaand, limietInCent: 8000 },
+      { id: 4, categorieId: 7, maand: vorigeMaand, limietInCent: 4000 },
+      { id: 5, categorieId: 4, maand, limietInCent: 25000 },
+      { id: 6, categorieId: 5, maand, limietInCent: 6000 },
+      { id: 7, categorieId: 6, maand, limietInCent: 8000 },
+      { id: 8, categorieId: 7, maand, limietInCent: 4000 },
     ],
     spaardoelen: [
       { id: 1, naam: "Noodfonds", doelInCent: 300000, perMaandInCent: 10000, streefdatum: "2027-12-31" },

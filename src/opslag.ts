@@ -48,7 +48,7 @@ function isTransactie(waarde: unknown): waarde is Transactie {
 
 /** De limiet moet groter zijn dan 0: het percentage is een deling door de limiet. */
 function isBudget(waarde: unknown): waarde is Budget {
-  return isObject(waarde) && isGetal(waarde.categorieId) && isTekst(waarde.maand) && isGetal(waarde.limietInCent) && waarde.limietInCent > 0;
+  return isObject(waarde) && isGetal(waarde.id) && isGetal(waarde.categorieId) && isTekst(waarde.maand) && isGetal(waarde.limietInCent) && waarde.limietInCent > 0;
 }
 
 function isSpaardoel(waarde: unknown): waarde is Spaardoel {
@@ -72,6 +72,14 @@ function isVasteLast(waarde: unknown): waarde is VasteLast {
   );
 }
 
+/** Een budget dat bewaard werd toen budgetten nog geen id hadden, krijgt er een: 1, 2, 3 … */
+function geefBudgetEenId(waarde: unknown, index: number): unknown {
+  if (isObject(waarde) && waarde.id === undefined) {
+    return { ...waarde, id: index + 1 };
+  }
+  return waarde;
+}
+
 /** Een lijst uit localStorage: is het geen array, dan een lege lijst. */
 function alsLijst(waarde: unknown): unknown[] {
   return Array.isArray(waarde) ? waarde : [];
@@ -87,7 +95,7 @@ function laad(): Gegevens {
         rekeningen: alsLijst(bewaard.rekeningen).filter(isRekening),
         categorieen: alsLijst(bewaard.categorieen).filter(isCategorie),
         transacties: alsLijst(bewaard.transacties).filter(isTransactie),
-        budgetten: alsLijst(bewaard.budgetten).filter(isBudget),
+        budgetten: alsLijst(bewaard.budgetten).map(geefBudgetEenId).filter(isBudget),
         spaardoelen: alsLijst(bewaard.spaardoelen).filter(isSpaardoel),
         spaarbijdragen: alsLijst(bewaard.spaarbijdragen).filter(isSpaarbijdrage),
         vasteLasten: alsLijst(bewaard.vasteLasten).filter(isVasteLast),

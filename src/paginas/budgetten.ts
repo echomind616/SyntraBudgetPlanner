@@ -1,12 +1,12 @@
 // Moniva — pagina Budgetten: een limiet per categorie per maand (businessregel 1)
 import type { Budget } from "../types.ts";
-import { bewaar, gegevens } from "../opslag.ts";
+import { bewaar, gegevens, nieuwId } from "../opslag.ts";
 import { budgetStatus, categorieNaam, zoekBudget } from "../berekeningen.ts";
 import { formatteerBedrag, formatteerMaand, huidigeMaand, naarCent, naarInvoer } from "../formatteer.ts";
 import { maak, maakBalk, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
 
 const form = zoek("#bu-form", HTMLFormElement);
-const veldSleutel = zoek("#bu-sleutel", HTMLInputElement);
+const veldId = zoek("#bu-id", HTMLInputElement);
 const veldCategorie = zoek("#bu-categorie", HTMLSelectElement);
 const veldMaand = zoek("#bu-maand", HTMLInputElement);
 const veldLimiet = zoek("#bu-limiet", HTMLInputElement);
@@ -15,15 +15,6 @@ const knop = zoek("#bu-knop", HTMLButtonElement);
 const annuleer = zoek("#bu-annuleer", HTMLButtonElement);
 const toonMaand = zoek("#bu-toon-maand", HTMLInputElement);
 const lijst = zoek("#bu-lijst", HTMLElement);
-
-/** Een budget heeft geen eigen id: de sleutel is categorie + maand, bv. "4|2026-11". */
-function sleutel(budget: Budget): string {
-  return `${budget.categorieId}|${budget.maand}`;
-}
-
-function zoekMetSleutel(tekst: string): Budget | undefined {
-  return gegevens.budgetten.find((budget) => sleutel(budget) === tekst);
-}
 
 /** Welke kleur en welk label hoort bij welke status? */
 const STATUSSEN = {
@@ -35,7 +26,7 @@ const STATUSSEN = {
 
 function maakFormulierLeeg(): void {
   form.reset();
-  veldSleutel.value = "";
+  veldId.value = "";
   veldCategorie.disabled = false;
   veldMaand.disabled = false;
   veldMaand.value = toonMaand.value;
@@ -46,11 +37,11 @@ function maakFormulierLeeg(): void {
 }
 
 function bewerk(budget: Budget): void {
-  veldSleutel.value = sleutel(budget);
+  veldId.value = String(budget.id);
   veldCategorie.value = String(budget.categorieId);
   veldMaand.value = budget.maand;
   veldLimiet.value = naarInvoer(budget.limietInCent);
-  // De sleutel (categorie + maand) kan niet wijzigen, alleen de limiet
+  // De categorie en de maand kunnen niet wijzigen, alleen de limiet
   veldCategorie.disabled = true;
   veldMaand.disabled = true;
   zoek("#bu-titel", HTMLElement).textContent = "Budget bewerken";
@@ -75,7 +66,7 @@ function maakKaart(budget: Budget): HTMLElement {
   const voet = maak("div", "mt-3 flex items-center justify-between gap-2");
   voet.append(maak("p", "text-sm text-grijs", overzicht.tekst));
   const knoppen = maak("div", "flex shrink-0 gap-1");
-  knoppen.append(maakKnop("", "bi-pencil", "bewerk", sleutel(budget)), maakKnop("", "bi-trash", "verwijder", sleutel(budget)));
+  knoppen.append(maakKnop("", "bi-pencil", "bewerk", String(budget.id)), maakKnop("", "bi-trash", "verwijder", String(budget.id)));
   voet.append(knoppen);
 
   kaart.append(kop, bedragen, balk, voet);
@@ -113,19 +104,19 @@ export function startBudgetten(): void {
       return;
     }
 
-    if (veldSleutel.value === "") {
+    if (veldId.value === "") {
       const categorieId = Number(veldCategorie.value);
       const maand = veldMaand.value;
-      // Eén budget per categorie per maand (zoals de samengestelde sleutel in de database)
+      // Eén budget per categorie per maand (zoals UNIQUE (categorienr, maand) in de database)
       if (zoekBudget(categorieId, maand)) {
         toonFout(fout, "Voor deze categorie bestaat al een budget in deze maand. Bewerk dat budget.");
         return;
       }
-      gegevens.budgetten.push({ categorieId, maand, limietInCent });
+      gegevens.budgetten.push({ id: nieuwId(gegevens.budgetten), categorieId, maand, limietInCent });
       toonMaand.value = maand;
       toonMelding("Budget toegevoegd.");
     } else {
-      const budget = zoekMetSleutel(veldSleutel.value);
+      const budget = gegevens.budgetten.find((b) => b.id === Number(veldId.value));
       if (budget) {
         budget.limietInCent = limietInCent;
       }
@@ -151,14 +142,14 @@ export function startBudgetten(): void {
       return;
     }
     const actieKnop = event.target.closest<HTMLButtonElement>("button[data-actie]");
-    const budget = zoekMetSleutel(actieKnop?.dataset.id ?? "");
+    const budget = gegevens.budgetten.find((b) => b.id === Number(actieKnop?.dataset.id));
     if (!actieKnop || !budget) {
       return;
     }
     if (actieKnop.dataset.actie === "bewerk") {
       bewerk(budget);
     } else if (confirm(`Budget voor ${categorieNaam(budget.categorieId)} verwijderen? Je transacties blijven bewaard.`)) {
-      gegevens.budgetten = gegevens.budgetten.filter((b) => b !== budget);
+      gegevens.budgetten = gegevens.budgetten.filter((b) => b.id !== budget.id);
       bewaar();
       maakFormulierLeeg();
       tekenLijst();

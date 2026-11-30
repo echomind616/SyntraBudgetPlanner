@@ -35,8 +35,9 @@ export interface Transactie {
   vasteLastId?: number; // ingevuld als de transactie de betaling van een vaste last is
 }
 
-/** Eén budget per categorie per maand: de sleutel is categorieId + maand. */
+/** Eén budget per categorie per maand (in de database: UNIQUE op categorienr + maand). */
 export interface Budget {
+  readonly id: number;
   categorieId: number;
   maand: string; // "2026-11"
   limietInCent: number;
