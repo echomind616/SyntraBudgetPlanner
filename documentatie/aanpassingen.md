@@ -65,4 +65,4 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 3. GitHub Pages instellen: **Settings → Pages → `main` / `/docs`**.
 4. De ⏳-tests in het [testplan](testplan.md) uitvoeren, ook op de laptop van Angel.
 5. De taakverdeling in het [projectvoorstel](projectvoorstel.md) aanpassen.
-6. **Nakijken** of jullie in de les PostgreSQL gebruikten (op deze computer staat PostgreSQL 18 met de pagila-voorbeelddatabase). Werkten jullie met MySQL, dan moeten enkele details in de SQL aangepast worden.
+6. De database draait op **PostgreSQL**, zoals in de les (getest met PostgreSQL 18). Voer de scripts uit in pgAdmin of met `psql`, in de volgorde schema → seed → queries.
