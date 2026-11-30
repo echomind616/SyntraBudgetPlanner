@@ -1,0 +1,185 @@
+// Moniva — pagina Spaardoelen: doelen beheren en bijdragen storten
+import type { Spaardoel } from "../types.ts";
+import { bewaar, gegevens, nieuwId } from "../opslag.ts";
+import { gespaard, rekeningSaldo } from "../berekeningen.ts";
+import { formatteerBedrag, formatteerDatum, naarCent, naarInvoer, vandaag } from "../formatteer.ts";
+import { maak, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
+
+const form = zoek<HTMLFormElement>("#sd-form");
+const veldId = zoek<HTMLInputElement>("#sd-id");
+const veldNaam = zoek<HTMLInputElement>("#sd-naam");
+const veldDoel = zoek<HTMLInputElement>("#sd-doel");
+const veldPerMaand = zoek<HTMLInputElement>("#sd-permaand");
+const veldDatum = zoek<HTMLInputElement>("#sd-datum");
+const fout = zoek<HTMLElement>("#sd-fout");
+const knop = zoek<HTMLButtonElement>("#sd-knop");
+const annuleer = zoek<HTMLButtonElement>("#sd-annuleer");
+
+const bijdrageForm = zoek<HTMLFormElement>("#bd-form");
+const bijdrageDoel = zoek<HTMLSelectElement>("#bd-doel");
+const bijdrageBedrag = zoek<HTMLInputElement>("#bd-bedrag");
+const bijdrageRekening = zoek<HTMLSelectElement>("#bd-rekening");
+const bijdrageFout = zoek<HTMLElement>("#bd-fout");
+
+const lijst = zoek<HTMLElement>("#sd-lijst");
+
+function maakFormulierLeeg(): void {
+  form.reset();
+  veldId.value = "";
+  zoek<HTMLElement>("#sd-titel").textContent = "Nieuw spaardoel";
+  knop.textContent = "Toevoegen";
+  annuleer.hidden = true;
+  toonFout(fout, "");
+}
+
+function bewerk(doel: Spaardoel): void {
+  veldId.value = String(doel.id);
+  veldNaam.value = doel.naam;
+  veldDoel.value = naarInvoer(doel.doelInCent);
+  veldPerMaand.value = naarInvoer(doel.perMaandInCent);
+  veldDatum.value = doel.streefdatum;
+  zoek<HTMLElement>("#sd-titel").textContent = "Spaardoel bewerken";
+  knop.textContent = "Wijziging bewaren";
+  annuleer.hidden = false;
+  veldNaam.focus();
+}
+
+function maakKaart(doel: Spaardoel): HTMLElement {
+  const opzij = gespaard(doel.id);
+  const procent = Math.min(100, Math.round((opzij / doel.doelInCent) * 100));
+  const bereikt = opzij >= doel.doelInCent;
+  const kaart = maak("article", "kaart");
+
+  const kop = maak("div", "mb-3 flex items-start justify-between gap-2");
+  const titel = maak("div", "");
+  titel.append(maak("h3", "font-display text-lg font-bold", doel.naam), maak("p", "text-sm text-grijs", `Streefdatum ${formatteerDatum(doel.streefdatum)}`));
+  const knoppen = maak("div", "flex shrink-0 gap-1");
+  knoppen.append(maakKnop("", "bi-pencil", "bewerk", String(doel.id)), maakKnop("", "bi-trash", "verwijder", String(doel.id)));
+  kop.append(titel, knoppen);
+
+  const bedrag = maak("p", "mb-2", "");
+  bedrag.append(maak("span", "font-display text-2xl font-bold", formatteerBedrag(opzij)), maak("span", "text-grijs", ` van ${formatteerBedrag(doel.doelInCent)}`));
+
+  const balk = maak("div", "h-2 overflow-hidden rounded-full bg-papier");
+  const vulling = maak("div", `h-full rounded-full ${bereikt ? "bg-lime" : "bg-groen"}`);
+  vulling.style.width = `${procent}%`;
+  balk.append(vulling);
+
+  const tekst = bereikt ? "Doel bereikt! 🎉" : `${procent}% · nog ${formatteerBedrag(doel.doelInCent - opzij)} · plan ${formatteerBedrag(doel.perMaandInCent)} per maand`;
+  kaart.append(kop, bedrag, balk, maak("p", "mt-2 text-sm text-grijs", tekst));
+  return kaart;
+}
+
+function tekenLijst(): void {
+  lijst.replaceChildren();
+  if (gegevens.spaardoelen.length === 0) {
+    lijst.append(maak("p", "kaart text-grijs sm:col-span-2", "Nog geen spaardoelen. Maak er links een aan, bv. een noodfonds."));
+  }
+  for (const doel of gegevens.spaardoelen) {
+    lijst.append(maakKaart(doel));
+  }
+}
+
+export function tekenSpaardoelen(): void {
+  vulKeuzelijst(bijdrageDoel, gegevens.spaardoelen.map((doel) => ({ waarde: String(doel.id), tekst: doel.naam })), "Kies een spaardoel");
+  vulKeuzelijst(bijdrageRekening, gegevens.rekeningen.map((rekening) => ({ waarde: String(rekening.id), tekst: `${rekening.naam} (${formatteerBedrag(rekeningSaldo(rekening.id))})` })), "Kies een rekening");
+  tekenLijst();
+}
+
+export function startSpaardoelen(): void {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const naam = veldNaam.value.trim();
+    const doelInCent = naarCent(veldDoel.value);
+    const perMaandInCent = naarCent(veldPerMaand.value);
+    const id = Number(veldId.value);
+
+    let melding = "";
+    if (naam === "") {
+      melding = "Geef het spaardoel een naam.";
+    } else if (!(doelInCent > 0)) {
+      melding = "Het doelbedrag moet groter zijn dan €0.";
+    } else if (perMaandInCent < 0) {
+      melding = "Het bedrag per maand mag niet negatief zijn.";
+    } else if (veldDatum.value <= vandaag()) {
+      melding = "De streefdatum moet in de toekomst liggen.";
+    } else if (veldId.value !== "" && doelInCent < gespaard(id)) {
+      melding = `Je hebt al ${formatteerBedrag(gespaard(id))} gespaard. Het doel kan niet lager zijn.`;
+    }
+    toonFout(fout, melding);
+    if (melding !== "") {
+      return;
+    }
+
+    if (veldId.value === "") {
+      gegevens.spaardoelen.push({ id: nieuwId(gegevens.spaardoelen), naam, doelInCent, perMaandInCent, streefdatum: veldDatum.value });
+      toonMelding("Spaardoel toegevoegd.");
+    } else {
+      const doel = gegevens.spaardoelen.find((d) => d.id === id);
+      if (doel) {
+        doel.naam = naam;
+        doel.doelInCent = doelInCent;
+        doel.perMaandInCent = perMaandInCent;
+        doel.streefdatum = veldDatum.value;
+      }
+      toonMelding("Spaardoel aangepast.");
+    }
+    bewaar();
+    maakFormulierLeeg();
+    tekenSpaardoelen();
+  });
+
+  annuleer.addEventListener("click", maakFormulierLeeg);
+
+  bijdrageForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const spaardoelId = Number(bijdrageDoel.value);
+    const rekeningId = Number(bijdrageRekening.value);
+    const bedragInCent = naarCent(bijdrageBedrag.value);
+    const doel = gegevens.spaardoelen.find((d) => d.id === spaardoelId);
+
+    let melding = "";
+    if (!doel) {
+      melding = "Kies een spaardoel.";
+    } else if (!(bedragInCent > 0)) {
+      melding = "Een bijdrage moet groter zijn dan €0.";
+    } else if (bedragInCent > doel.doelInCent - gespaard(doel.id)) {
+      melding = `Je hebt nog maar ${formatteerBedrag(doel.doelInCent - gespaard(doel.id))} nodig voor dit doel.`;
+    } else if (bedragInCent > rekeningSaldo(rekeningId)) {
+      melding = "Er staat niet genoeg geld op die rekening.";
+    }
+    toonFout(bijdrageFout, melding);
+    if (melding !== "" || !doel) {
+      return;
+    }
+
+    gegevens.spaarbijdragen.push({ id: nieuwId(gegevens.spaarbijdragen), spaardoelId, rekeningId, datum: vandaag(), bedragInCent });
+    bewaar();
+    bijdrageForm.reset();
+    tekenSpaardoelen();
+    toonMelding(gespaard(doel.id) >= doel.doelInCent ? `Proficiat, je spaardoel "${doel.naam}" is bereikt!` : `${formatteerBedrag(bedragInCent)} gestort voor "${doel.naam}".`);
+  });
+
+  lijst.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+    const actieKnop = event.target.closest<HTMLButtonElement>("button[data-actie]");
+    const doel = gegevens.spaardoelen.find((d) => d.id === Number(actieKnop?.dataset.id));
+    if (!actieKnop || !doel) {
+      return;
+    }
+    if (actieKnop.dataset.actie === "bewerk") {
+      bewerk(doel);
+    } else if (confirm(`Spaardoel "${doel.naam}" verwijderen? De bijdragen gaan terug naar je rekening.`)) {
+      gegevens.spaardoelen = gegevens.spaardoelen.filter((d) => d.id !== doel.id);
+      gegevens.spaarbijdragen = gegevens.spaarbijdragen.filter((b) => b.spaardoelId !== doel.id);
+      bewaar();
+      maakFormulierLeeg();
+      tekenSpaardoelen();
+      toonMelding("Spaardoel verwijderd.");
+    }
+  });
+
+  maakFormulierLeeg();
+}
