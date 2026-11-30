@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moniva — Laat elke euro tellen</title>
+  <meta name="description" content="Moniva is een gratis persoonlijke budgetplanner: zie wat je veilig kan uitgeven, volg budgetten en spaar voor je doelen.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing">
+  <!-- ============ Sticky navigatie ============ -->
+  <header class="l-nav" id="top">
+    <div class="l-topline">
+      <span>Gratis budgetplanner · geen bankkoppeling nodig</span>
+      <span class="d-none d-md-inline">Gemaakt voor studenten en starters</span>
+    </div>
+    <nav class="l-navbar container-xxl">
+      <a href="index.html" class="l-logo"><span class="brand-mark">M</span>moniva</a>
+      <ul class="l-links d-none d-md-flex">
+        <li><a href="#functies">Functies</a></li>
+        <li><a href="#veilig">Veilig besteden</a></li>
+        <li><a href="#hoe">Hoe het werkt</a></li>
+      </ul>
+      <a href="app.html" class="btn btn-lime">Open de app <i class="bi bi-arrow-up-right"></i></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO met cijferkolommen (parallax) ============ -->
+    <section class="l-hero" data-hero>
+      <div class="l-hero-sticky">
+        <div class="l-reels" aria-hidden="true" data-reels></div>
+        <div class="l-orb" data-scale aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(196,230,106,.35)" />
+            <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(196,230,106,.2)" />
+            <circle cx="100" cy="100" r="44" fill="#C4E66A" />
+            <text x="100" y="114" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="40" fill="#101510">€</text>
+          </svg>
+        </div>
+        <div class="l-hero-overlay" data-fade-in></div>
+        <div class="container-xxl l-hero-content" data-hero-content>
+          <p class="l-eyebrow">Persoonlijke financiën, eindelijk overzichtelijk</p>
+          <h1 class="l-hero-title">Laat elke<br>euro <span class="text-lime">tellen.</span></h1>
+          <p class="l-hero-sub">Moniva toont in één oogopslag wat je hebt, wat er nog moet betaald worden en hoeveel je vandaag veilig kan uitgeven.</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <a href="app.html" class="btn btn-lime btn-lg">Start gratis <i class="bi bi-arrow-right"></i></a>
+            <a href="#functies" class="btn btn-ghost btn-lg">Ontdek de functies</a>
+          </div>
+        </div>
+        <div class="l-scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+      </div>
+    </section>
+
+    <!-- ============ Statement (woorden lichten op bij scrollen) ============ -->
+    <section class="l-statement">
+      <div class="container-xxl">
+        <p class="l-label">Waarom Moniva</p>
+        <h2 class="l-statement-text" data-words>Geen spreadsheets, geen giswerk. Moniva bundelt je rekeningen, budgetten, vaste lasten en spaardoelen in één helder overzicht, zodat je elke maand bewuste keuzes maakt.</h2>
+      </div>
+    </section>
+
+    <!-- ============ Functies (grote genummerde rijen) ============ -->
+    <section class="l-features" id="functies">
+      <div class="container-xxl">
+        <div class="l-section-head">
+          <p class="l-label">Wat Moniva doet</p>
+          <p class="l-section-sub">Zes onderdelen die samenwerken. Alles wordt berekend uit je eigen gegevens.</p>
+        </div>
+        <ol class="l-feature-list">
+          <li class="l-feature reveal-on-scroll"><span class="l-num">01</span><h3>Dashboard</h3><p>Saldo, inkomsten, uitgaven en spaargeld met vergelijking ten opzichte van vorige maand.</p></li>
+          <li class="l-feature reveal-on-scroll"><span class="l-num">02</span><h3>Budgetten</h3><p>Limieten per categorie met een waarschuwing bij 80%, 100% en bij overschrijding.</p></li>
+          <li class="l-feature reveal-on-scroll"><span class="l-num">03</span><h3>Spaardoelen</h3><p>Spaar voor een reis of noodfonds en zie hoeveel je per maand nog nodig hebt.</p></li>
+          <li class="l-feature reveal-on-scroll"><span class="l-num">04</span><h3>Vaste lasten</h3><p>Huur en abonnementen op een rij, met vervaldagen en één klik om te betalen.</p></li>
+          <li class="l-feature reveal-on-scroll"><span class="l-num">05</span><h3>Rapporten</h3><p>Maand per maand, spaarquote en uitgaven per categorie, exporteerbaar als CSV.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Veilig besteden (pinned kop + stappen) ============ -->
+    <section class="l-safe" id="veilig">
+      <div class="container-xxl">
+        <div class="row g-5">
+          <div class="col-12 col-lg-5">
+            <div class="l-pinned">
+              <p class="l-label">De kern van Moniva</p>
+              <h2 class="l-big">Veilig te<br>besteden</h2>
+              <p class="l-section-sub">Eén bedrag dat rekening houdt met alles wat al vastligt. Zonder dubbel te tellen.</p>
+              <div class="l-safe-amount" data-count-to="742.50">€ 0,00</div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-7">
+            <div class="l-steps">
+              <div class="l-step reveal-on-scroll"><span>Beschikbaar saldo</span><strong>€ 1.980,00</strong><p>Betaalrekening en cash, enkel wat vandaag echt op je rekening staat.</p></div>
+              <div class="l-step reveal-on-scroll"><span>− Openstaande vaste lasten</span><strong>€ 803,50</strong><p>Rekeningen die in de komende 30 dagen vervallen en nog niet betaald zijn.</p></div>
+              <div class="l-step reveal-on-scroll"><span>− Nog te sparen</span><strong>€ 275,00</strong><p>Wat je deze maand nog opzij wilt zetten voor je spaardoelen.</p></div>
+              <div class="l-step reveal-on-scroll"><span>− Budgetreserveringen</span><strong>€ 159,00</strong><p>Het deel van je budgetten dat je deze maand nog zal nodig hebben.</p></div>
+              <div class="l-step is-total reveal-on-scroll"><span>= Veilig te besteden</span><strong>€ 742,50</strong><p>Voorbeeldberekening met fictieve bedragen.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Hoe het werkt ============ -->
+    <section class="l-how" id="hoe">
+      <div class="container-xxl">
+        <p class="l-label">Hoe het werkt</p>
+        <div class="row g-4 mt-2">
+          <div class="col-12 col-md-4 reveal-on-scroll"><div class="l-card"><i class="bi bi-wallet2"></i><h3>Voeg je rekeningen toe</h3><p>Zichtrekening, spaarrekening en cash. Geen bankkoppeling: jij houdt de controle.</p></div></div>
+          <div class="col-12 col-md-4 reveal-on-scroll"><div class="l-card"><i class="bi bi-sliders"></i><h3>Stel budgetten in</h3><p>Kies per categorie een limiet en Moniva waarschuwt op tijd.</p></div></div>
+          <div class="col-12 col-md-4 reveal-on-scroll"><div class="l-card"><i class="bi bi-graph-up-arrow"></i><h3>Volg je vooruitgang</h3><p>Grafieken en rapporten tonen waar je geld naartoe gaat.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="l-cta">
+      <div class="container-xxl text-center">
+        <h2 class="l-big">Neem de<br><span class="text-lime">controle.</span></h2>
+        <a href="app.html" class="btn btn-lime btn-lg mt-4">Open Moniva <i class="bi bi-arrow-up-right"></i></a>
+        <p class="small mt-3 opacity-75">Demo met fictieve gegevens · je gegevens blijven in je eigen browser</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="l-footer">
+    <div class="container-xxl d-flex flex-wrap justify-content-between gap-3">
+      <span>© 2026 Moniva — schoolproject Syntra West</span>
+      <span>Visueel geïnspireerd door de Finestar-template; eigen inhoud en ontwerp.</span>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>
