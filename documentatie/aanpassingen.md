@@ -53,6 +53,8 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 | — | **`Moniva_normalisatie.xlsx`**: Starttabel → 0NV → 1NV → 2NV → 3NV → ERD, in dezelfde opbouw als `Opdracht2_Werkbon_oplossing.xlsx` |
 | — | **`ERD.svg`**: visuele ERD-tekening (7 tabellen, 8 relaties 1 — N), gelinkt vanuit README, technische documentatie en het blad ERD |
 | query 7 (voortgang spaardoelen) met een gewone `JOIN`: een spaardoel zonder bijdragen verdween uit het resultaat | **`LEFT JOIN` + `COALESCE`**, zoals query 4: zo'n doel staat erbij met €0 en 0% (test D12) |
+| een naam of omschrijving met alleen spaties werd aanvaard | **`CHECK (TRIM(...) <> '')`** op elke naam en omschrijving, zoals de app (test D13) |
+| spaardoel of vaste last verwijderen gaf een fout in de database, terwijl de app het wel toelaat | **`ON DELETE CASCADE`** op de spaarbijdragen en **`ON DELETE SET NULL`** op `transactie.vastelastnr`: de database doet nu hetzelfde als de app (tests D14 en D15) |
 
 ## 5. Mappen en bestanden
 | Was | Is nu |

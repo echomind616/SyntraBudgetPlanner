@@ -91,3 +91,7 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | D10 | Budget met maand `banaan!` | CHECK-fout | `budget_maand_check` | ✅ |
 | D11 | Categorie met kleur `rood` | CHECK-fout | `categorie_kleur_check` | ✅ |
 | D12 | Query 7 met een spaardoel zonder bijdragen | Doel staat erbij met €0 en 0% | Eerst ontbrak het doel (gewone `JOIN`); na de fix met `LEFT JOIN` + `COALESCE` staat het erbij | ✅ |
+| D13 | Omschrijving of naam met alleen spaties (transactie, categorie, rekening, vaste last, spaardoel) | CHECK-fout | `transactie_omschrijving_check`, `categorie_naam_check`, … (eerst aanvaard) | ✅ |
+| D14 | Spaardoel Noodfonds (3 bijdragen) verwijderen | Doel en zijn bijdragen weg, zoals in de app | 4 → 1 bijdrage (`ON DELETE CASCADE`; eerst FOREIGN KEY-fout) | ✅ |
+| D15 | Vaste last Huur verwijderen | Betalingen blijven, zonder koppeling, zoals in de app | 26 transacties, 2× huur met `vastelastnr` leeg (`ON DELETE SET NULL`; eerst FOREIGN KEY-fout) | ✅ |
+| D16 | Te lange omschrijving, bedrag 100 miljoen, tekst als bedrag, 31 februari | Fout | Alle vier geweigerd door de kolomtypes | ✅ |
