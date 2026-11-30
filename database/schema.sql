@@ -43,14 +43,16 @@ CREATE TABLE vaste_last (
     rekeningnr  INTEGER       NOT NULL REFERENCES rekening (rekeningnr)
 );
 
--- BUDGET (Categorienr, Maand, Limiet)
--- Samengestelde sleutel: één budget per categorie per maand (zoals WERKBONREGEL)
+-- BUDGET (Budgetnr, Maand, Limiet, Categorienr)
+-- Een eigen nummer als sleutel, zoals elke andere tabel.
+-- De regel "één budget per categorie per maand" bewaakt UNIQUE (categorienr, maand).
 CREATE TABLE budget (
-    categorienr INTEGER       NOT NULL REFERENCES categorie (categorienr),
+    budgetnr    INTEGER       PRIMARY KEY,
     -- Patroon: 4 cijfers, een streepje, en een maand van 01 tot 12
     maand       CHAR(7)       NOT NULL CHECK (maand ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'),   -- bv. '2026-11'
     limiet      NUMERIC(10,2) NOT NULL CHECK (limiet > 0),
-    PRIMARY KEY (categorienr, maand)
+    categorienr INTEGER       NOT NULL REFERENCES categorie (categorienr),
+    UNIQUE (categorienr, maand)
 );
 
 -- TRANSACTIE (Transactienr, Datum, Omschrijving, Bedrag, Categorienr, Rekeningnr, Vastelastnr)

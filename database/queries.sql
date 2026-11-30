@@ -125,13 +125,13 @@ DELETE FROM transactie WHERE transactienr = 100;
 -- INSERT INTO transactie VALUES (101, '2026-11-30', 'Fout', -10, 4, 1, NULL);
 -- Onbestaande categorie (FOREIGN KEY):
 -- INSERT INTO transactie VALUES (102, '2026-11-30', 'Fout', 10, 99, 1, NULL);
--- Tweede budget voor dezelfde categorie en maand (PRIMARY KEY categorienr + maand):
--- INSERT INTO budget VALUES (4, '2026-11', 100);
+-- Tweede budget voor dezelfde categorie en maand (UNIQUE categorienr + maand):
+-- INSERT INTO budget VALUES (9, '2026-11', 100, 4);
 -- Een categorie verwijderen die nog gebruikt wordt (FOREIGN KEY):
 -- DELETE FROM categorie WHERE categorienr = 4;
 -- Een dag 31 voor een vaste last (CHECK):
 -- INSERT INTO vaste_last VALUES (9, 'Fout', 10, 31, TRUE, 3, 1);
 -- Een maand die niet de vorm '2026-11' heeft (CHECK):
--- INSERT INTO budget VALUES (5, 'banaan!', 100);
+-- INSERT INTO budget VALUES (9, 'banaan!', 100, 5);
 -- Een kleur die niet de vorm '#285b42' heeft (CHECK):
 -- INSERT INTO categorie VALUES (20, 'Fout', 'uitgave', 'rood');

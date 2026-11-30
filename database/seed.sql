@@ -26,15 +26,15 @@ INSERT INTO vaste_last (vastelastnr, naam, bedrag, dag, actief, categorienr, rek
   (4, 'Streamingdienst', 13.99, 12, TRUE, 7, 1),
   (5, 'Fitness', 29.99, 8, TRUE, 6, 1);
 
-INSERT INTO budget (categorienr, maand, limiet) VALUES
-  (4, '2026-10', 250.00),
-  (5, '2026-10', 60.00),
-  (6, '2026-10', 80.00),
-  (7, '2026-10', 40.00),
-  (4, '2026-11', 250.00),
-  (5, '2026-11', 60.00),
-  (6, '2026-11', 80.00),
-  (7, '2026-11', 40.00);
+INSERT INTO budget (budgetnr, maand, limiet, categorienr) VALUES
+  (1, '2026-10', 250.00, 4),
+  (2, '2026-10', 60.00, 5),
+  (3, '2026-10', 80.00, 6),
+  (4, '2026-10', 40.00, 7),
+  (5, '2026-11', 250.00, 4),
+  (6, '2026-11', 60.00, 5),
+  (7, '2026-11', 80.00, 6),
+  (8, '2026-11', 40.00, 7);
 
 INSERT INTO transactie (transactienr, datum, omschrijving, bedrag, categorienr, rekeningnr, vastelastnr) VALUES
   (1, '2026-10-01', 'Loon', 1890.00, 1, 1, NULL),
