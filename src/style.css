@@ -1,0 +1,81 @@
+/* Moniva — huisstijl met Tailwind CSS 4 (Roast & Co., stap 1, 2 en 6) */
+@import "tailwindcss";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* Eigen huisstijl: elke variabele in @theme wordt een reeks utility-classes */
+@theme {
+  --color-nacht: #101510;
+  --color-bos: #19221b;
+  --color-groen: #285b42;
+  --color-groen-donker: #1f4834;
+  --color-lime: #c4e66a;
+  --color-papier: #f3f5f0;
+  --color-inkt: #19231d;
+  --color-grijs: #6b756c;
+  --color-lijn: #e1e7de;
+  --color-goed: #36875c;
+  --color-let-op: #b7791f;
+  --color-fout: #c94b4b;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Componenten die we vaak hergebruiken (met @apply) */
+@layer components {
+  /* Knoppen: btn (vorm) + een kleur + optioneel een grootte */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-2.5 font-semibold transition;
+  }
+  .btn-groen {
+    @apply border-groen bg-groen text-white hover:border-groen-donker hover:bg-groen-donker;
+  }
+  .btn-lime {
+    @apply border-lime bg-lime text-nacht hover:border-white hover:bg-white;
+  }
+  .btn-licht {
+    @apply border-lijn bg-white text-inkt hover:border-inkt;
+  }
+  .btn-klein {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  /* Een witte kaart */
+  .kaart {
+    @apply min-w-0 rounded-2xl bg-white p-5 ring-1 ring-lijn md:p-6;
+  }
+
+  /* Paginatitels in grote letters, zoals bij Finestar */
+  .paginatitel {
+    @apply font-display text-4xl leading-none font-bold tracking-tight uppercase md:text-5xl;
+  }
+  .kaarttitel {
+    @apply mb-4 font-display text-xl font-bold;
+  }
+  .eyebrow {
+    @apply mb-2 text-xs font-semibold tracking-widest text-grijs uppercase;
+  }
+
+  /* Formuliervelden: rood zodra de gebruiker een ongeldig veld achterliet */
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+  .veld {
+    @apply block w-full rounded-lg border border-lijn bg-white px-3 py-2.5 transition outline-none focus:border-groen focus:ring-4 focus:ring-groen/20 user-invalid:border-fout;
+  }
+
+  /* Een tab in de zijbalk: de stijl volgt uit aria-selected (Roast & Co. 2.2 en 4.2) */
+  .tab {
+    @apply flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-white/70 transition hover:bg-white/10 hover:text-white aria-selected:bg-white/10 aria-selected:text-lime;
+  }
+
+  /* Tabellen */
+  .tabel {
+    @apply w-full text-left text-sm;
+  }
+  .tabel th {
+    @apply border-b border-lijn px-3 py-2 text-xs font-semibold tracking-wider text-grijs uppercase;
+  }
+  .tabel td {
+    @apply border-b border-lijn px-3 py-3;
+  }
+}

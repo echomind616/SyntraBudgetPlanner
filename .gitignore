@@ -1,7 +1,5 @@
+node_modules/
 .DS_Store
 Thumbs.db
-node_modules/
-.vscode/*
-!.vscode/extensions.json
 *.log
 .claude/

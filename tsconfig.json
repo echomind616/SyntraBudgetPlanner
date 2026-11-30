@@ -1,0 +1,28 @@
+{
+  // De instellingen van TypeScript voor Moniva (zie cursus TypeScript, hoofdstuk 2)
+  "compilerOptions": {
+    // Welk JavaScript er uitkomt, en hoe modules werken: zoals Vite het verwacht
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "types": ["vite/client"],
+
+    // Streng nakijken
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Afspraken zodat Vite elk bestand apart kan vertalen
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+
+    // tsc kijkt alleen na, Vite bouwt
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
