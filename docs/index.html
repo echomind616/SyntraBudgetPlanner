@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Moniva – je persoonlijke budgetplanner. Zie in één oogopslag wat je veilig kan uitgeven.">
+  <title>Moniva – laat elke euro tellen</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Google Fonts: Space Grotesk (titels) en Inter (tekst) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-BA1qtDJX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-tkEx0uOX.css">
+</head>
+<body class="bg-papier font-sans text-inkt antialiased">
+
+  <!-- ============ ZIJBALK (op mobiel een balk bovenaan) ============ -->
+  <header class="sticky top-0 z-40 bg-nacht text-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-64">
+    <div class="flex items-center justify-between px-5 py-4 lg:py-6">
+      <a href="#" class="flex items-center gap-2 font-display text-2xl font-bold">
+        <span class="grid size-9 place-items-center rounded-lg bg-lime text-nacht">M</span>
+        moniva
+      </a>
+      <button id="navToggle" type="button" class="rounded-lg border border-white/30 px-3 py-1 text-2xl lg:hidden" aria-controls="navMenu" aria-expanded="false" aria-label="Menu openen of sluiten">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="navMenu" class="hidden px-3 pb-4 lg:block" aria-label="Hoofdmenu">
+      <div class="grid gap-1" role="tablist" aria-orientation="vertical">
+        <button type="button" class="tab" role="tab" id="tab-overzicht" aria-controls="overzicht" aria-selected="true"><i class="bi bi-house" aria-hidden="true"></i> Overzicht</button>
+        <button type="button" class="tab" role="tab" id="tab-transacties" aria-controls="transacties" aria-selected="false"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Transacties</button>
+        <button type="button" class="tab" role="tab" id="tab-budgetten" aria-controls="budgetten" aria-selected="false"><i class="bi bi-pie-chart" aria-hidden="true"></i> Budgetten</button>
+        <button type="button" class="tab" role="tab" id="tab-spaardoelen" aria-controls="spaardoelen" aria-selected="false"><i class="bi bi-piggy-bank" aria-hidden="true"></i> Spaardoelen</button>
+        <button type="button" class="tab" role="tab" id="tab-vastelasten" aria-controls="vastelasten" aria-selected="false"><i class="bi bi-calendar-check" aria-hidden="true"></i> Vaste lasten</button>
+        <button type="button" class="tab" role="tab" id="tab-rapport" aria-controls="rapport" aria-selected="false"><i class="bi bi-bar-chart" aria-hidden="true"></i> Rapport</button>
+        <button type="button" class="tab" role="tab" id="tab-beheer" aria-controls="beheer" aria-selected="false"><i class="bi bi-gear" aria-hidden="true"></i> Beheer</button>
+      </div>
+      <p class="mt-6 px-4 text-xs text-white/50">Demo met fictieve gegevens. Alles blijft in je eigen browser.</p>
+    </nav>
+  </header>
+
+  <main class="px-4 py-6 md:px-8 lg:ml-64 lg:py-10">
+    <div class="mx-auto max-w-6xl">
+
+      <!-- ============ OVERZICHT ============ -->
+      <section id="overzicht" role="tabpanel" aria-labelledby="tab-overzicht">
+        <p id="ov-groet" class="eyebrow">Welkom</p>
+        <h1 class="paginatitel">Je geld, onder controle.</h1>
+        <p class="mt-3 mb-8 text-grijs">Wat je hebt, wat er nog moet betaald worden, en wat je veilig kan uitgeven.</p>
+
+        <div class="grid gap-5 lg:grid-cols-5">
+          <!-- Veilig te besteden: de belangrijkste kaart -->
+          <div class="rounded-2xl bg-bos p-6 text-white md:p-8 lg:col-span-3">
+            <p class="text-xs font-semibold tracking-widest text-lime uppercase">Veilig te besteden</p>
+            <p id="ov-veilig" class="my-3 font-display text-5xl font-bold text-lime md:text-6xl">€0,00</p>
+            <p id="ov-veilig-tekst" class="mb-6 text-white/70">Dit kan je deze maand nog uitgeven zonder je vaste lasten of spaarplan in gevaar te brengen.</p>
+            <dl class="grid gap-2 border-t border-white/15 pt-4 text-sm">
+              <div class="flex justify-between"><dt class="text-white/70">Saldo van je rekeningen</dt><dd id="ov-saldo">€0,00</dd></div>
+              <div class="flex justify-between"><dt class="text-white/70">− Vaste lasten nog te betalen</dt><dd id="ov-vastelasten">€0,00</dd></div>
+              <div class="flex justify-between"><dt class="text-white/70">− Nog te sparen deze maand</dt><dd id="ov-sparen">€0,00</dd></div>
+            </dl>
+          </div>
+
+          <!-- Deze maand -->
+          <div class="kaart lg:col-span-2">
+            <h2 id="ov-maand" class="kaarttitel">Deze maand</h2>
+            <dl class="grid gap-4">
+              <div class="flex items-center justify-between">
+                <dt class="flex items-center gap-2 text-grijs"><i class="bi bi-arrow-down-circle text-goed" aria-hidden="true"></i> Inkomsten</dt>
+                <dd id="ov-inkomsten" class="font-display text-2xl font-bold">€0,00</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="flex items-center gap-2 text-grijs"><i class="bi bi-arrow-up-circle text-fout" aria-hidden="true"></i> Uitgaven</dt>
+                <dd id="ov-uitgaven" class="font-display text-2xl font-bold">€0,00</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="flex items-center gap-2 text-grijs"><i class="bi bi-piggy-bank text-groen" aria-hidden="true"></i> Totaal gespaard</dt>
+                <dd id="ov-gespaard" class="font-display text-2xl font-bold">€0,00</dd>
+              </div>
+            </dl>
+            <button type="button" class="btn btn-groen mt-6 w-full" data-open-tab="transacties"><i class="bi bi-plus-lg" aria-hidden="true"></i> Transactie toevoegen</button>
+          </div>
+        </div>
+
+        <div class="mt-5 grid gap-5 lg:grid-cols-2">
+          <div class="kaart">
+            <h2 class="kaarttitel">Budgetten die aandacht vragen</h2>
+            <ul id="ov-budgetten" class="grid gap-3"></ul>
+          </div>
+          <div class="kaart">
+            <h2 class="kaarttitel">Nog te betalen deze maand</h2>
+            <ul id="ov-openstaand" class="divide-y divide-lijn"></ul>
+          </div>
+        </div>
+
+        <div class="kaart mt-5">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="font-display text-xl font-bold">Laatste transacties</h2>
+            <button type="button" class="text-sm font-semibold text-groen hover:underline" data-open-tab="transacties">Alles bekijken →</button>
+          </div>
+          <ul id="ov-laatste" class="divide-y divide-lijn"></ul>
+        </div>
+      </section>
+
+      <!-- ============ TRANSACTIES ============ -->
+      <section id="transacties" role="tabpanel" aria-labelledby="tab-transacties" hidden>
+        <p class="eyebrow">Inkomsten en uitgaven</p>
+        <h1 class="paginatitel">Transacties</h1>
+        <p class="mt-3 mb-8 text-grijs">Voeg toe, zoek en pas aan. Of het een inkomen of een uitgave is, volgt uit de categorie.</p>
+
+        <div class="grid gap-5 lg:grid-cols-3">
+          <form id="tx-form" class="kaart grid content-start gap-4">
+            <h2 id="tx-titel" class="font-display text-xl font-bold">Nieuwe transactie</h2>
+            <input type="hidden" id="tx-id">
+            <div>
+              <label class="label" for="tx-omschrijving">Omschrijving</label>
+              <input class="veld" type="text" id="tx-omschrijving" maxlength="60" required placeholder="bv. Supermarkt">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="label" for="tx-bedrag">Bedrag (€)</label>
+                <input class="veld" type="number" id="tx-bedrag" min="0.01" step="0.01" required>
+              </div>
+              <div>
+                <label class="label" for="tx-datum">Datum</label>
+                <input class="veld" type="date" id="tx-datum" required>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="tx-categorie">Categorie</label>
+              <select class="veld" id="tx-categorie" required></select>
+            </div>
+            <div>
+              <label class="label" for="tx-rekening">Rekening</label>
+              <select class="veld" id="tx-rekening" required></select>
+            </div>
+            <p id="tx-fout" class="text-sm text-fout" role="alert" hidden></p>
+            <div class="flex gap-2">
+              <button id="tx-knop" type="submit" class="btn btn-groen flex-1">Toevoegen</button>
+              <button id="tx-annuleer" type="button" class="btn btn-licht" hidden>Annuleren</button>
+            </div>
+          </form>
+
+          <div class="kaart lg:col-span-2">
+            <div class="mb-4 grid gap-3 sm:grid-cols-3">
+              <div class="sm:col-span-3">
+                <label class="sr-only" for="tx-zoek">Zoeken</label>
+                <input class="veld" type="search" id="tx-zoek" placeholder="Zoek op omschrijving…">
+              </div>
+              <div>
+                <label class="label" for="tx-filter-soort">Soort</label>
+                <select class="veld" id="tx-filter-soort">
+                  <option value="">Alles</option>
+                  <option value="inkomen">Inkomsten</option>
+                  <option value="uitgave">Uitgaven</option>
+                </select>
+              </div>
+              <div>
+                <label class="label" for="tx-filter-categorie">Categorie</label>
+                <select class="veld" id="tx-filter-categorie"></select>
+              </div>
+              <div>
+                <label class="label" for="tx-filter-maand">Maand</label>
+                <input class="veld" type="month" id="tx-filter-maand">
+              </div>
+            </div>
+            <p id="tx-aantal" class="mb-2 text-sm text-grijs"></p>
+            <div class="relative overflow-x-auto">
+              <table class="tabel">
+                <thead>
+                  <tr><th>Datum</th><th>Omschrijving</th><th>Categorie</th><th class="text-right">Bedrag</th><th><span class="sr-only">Acties</span></th></tr>
+                </thead>
+                <tbody id="tx-lijst"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BUDGETTEN ============ -->
+      <section id="budgetten" role="tabpanel" aria-labelledby="tab-budgetten" hidden>
+        <p class="eyebrow">Limieten per categorie</p>
+        <h1 class="paginatitel">Budgetten</h1>
+        <p class="mt-3 mb-8 text-grijs">Moniva waarschuwt bij 80%, bij 100% en als je erover gaat.</p>
+
+        <div class="grid gap-5 lg:grid-cols-3">
+          <form id="bu-form" class="kaart grid content-start gap-4">
+            <h2 id="bu-titel" class="font-display text-xl font-bold">Nieuw budget</h2>
+            <input type="hidden" id="bu-sleutel">
+            <div>
+              <label class="label" for="bu-categorie">Categorie</label>
+              <select class="veld" id="bu-categorie" required></select>
+            </div>
+            <div>
+              <label class="label" for="bu-maand">Maand</label>
+              <input class="veld" type="month" id="bu-maand" required>
+            </div>
+            <div>
+              <label class="label" for="bu-limiet">Limiet (€)</label>
+              <input class="veld" type="number" id="bu-limiet" min="0.01" step="0.01" required>
+            </div>
+            <p id="bu-fout" class="text-sm text-fout" role="alert" hidden></p>
+            <div class="flex gap-2">
+              <button id="bu-knop" type="submit" class="btn btn-groen flex-1">Toevoegen</button>
+              <button id="bu-annuleer" type="button" class="btn btn-licht" hidden>Annuleren</button>
+            </div>
+          </form>
+
+          <div class="lg:col-span-2">
+            <div class="mb-4 flex flex-wrap items-end gap-3">
+              <div>
+                <label class="label" for="bu-toon-maand">Toon maand</label>
+                <input class="veld" type="month" id="bu-toon-maand">
+              </div>
+            </div>
+            <div id="bu-lijst" class="grid gap-4 sm:grid-cols-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SPAARDOELEN ============ -->
+      <section id="spaardoelen" role="tabpanel" aria-labelledby="tab-spaardoelen" hidden>
+        <p class="eyebrow">Sparen voor wat belangrijk is</p>
+        <h1 class="paginatitel">Spaardoelen</h1>
+        <p class="mt-3 mb-8 text-grijs">Een bijdrage gaat van je rekening naar het spaardoel.</p>
+
+        <div class="grid gap-5 lg:grid-cols-3">
+          <div class="grid content-start gap-5">
+            <form id="sd-form" class="kaart grid gap-4">
+              <h2 id="sd-titel" class="font-display text-xl font-bold">Nieuw spaardoel</h2>
+              <input type="hidden" id="sd-id">
+              <div>
+                <label class="label" for="sd-naam">Naam</label>
+                <input class="veld" type="text" id="sd-naam" maxlength="40" required placeholder="bv. Noodfonds">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="label" for="sd-doel">Doelbedrag (€)</label>
+                  <input class="veld" type="number" id="sd-doel" min="1" step="0.01" required>
+                </div>
+                <div>
+                  <label class="label" for="sd-permaand">Per maand (€)</label>
+                  <input class="veld" type="number" id="sd-permaand" min="0" step="0.01" required>
+                </div>
+              </div>
+              <div>
+                <label class="label" for="sd-datum">Streefdatum</label>
+                <input class="veld" type="date" id="sd-datum" required>
+              </div>
+              <p id="sd-fout" class="text-sm text-fout" role="alert" hidden></p>
+              <div class="flex gap-2">
+                <button id="sd-knop" type="submit" class="btn btn-groen flex-1">Toevoegen</button>
+                <button id="sd-annuleer" type="button" class="btn btn-licht" hidden>Annuleren</button>
+              </div>
+            </form>
+
+            <form id="bd-form" class="kaart grid gap-4">
+              <h2 class="font-display text-xl font-bold">Bijdrage storten</h2>
+              <div>
+                <label class="label" for="bd-doel">Spaardoel</label>
+                <select class="veld" id="bd-doel" required></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="label" for="bd-bedrag">Bedrag (€)</label>
+                  <input class="veld" type="number" id="bd-bedrag" min="0.01" step="0.01" required>
+                </div>
+                <div>
+                  <label class="label" for="bd-rekening">Van rekening</label>
+                  <select class="veld" id="bd-rekening" required></select>
+                </div>
+              </div>
+              <p id="bd-fout" class="text-sm text-fout" role="alert" hidden></p>
+              <button type="submit" class="btn btn-groen">Storten</button>
+            </form>
+          </div>
+
+          <div id="sd-lijst" class="grid content-start gap-4 sm:grid-cols-2 lg:col-span-2"></div>
+        </div>
+      </section>
+
+      <!-- ============ VASTE LASTEN ============ -->
+      <section id="vastelasten" role="tabpanel" aria-labelledby="tab-vastelasten" hidden>
+        <p class="eyebrow">Elke maand terug</p>
+        <h1 class="paginatitel">Vaste lasten</h1>
+        <p class="mt-3 mb-8 text-grijs">Klik op <strong>Betaald</strong> om de betaling als uitgave te boeken.</p>
+
+        <div class="grid gap-5 lg:grid-cols-3">
+          <form id="vl-form" class="kaart grid content-start gap-4">
+            <h2 id="vl-titel" class="font-display text-xl font-bold">Nieuwe vaste last</h2>
+            <input type="hidden" id="vl-id">
+            <div>
+              <label class="label" for="vl-naam">Naam</label>
+              <input class="veld" type="text" id="vl-naam" maxlength="40" required placeholder="bv. Huur">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="label" for="vl-bedrag">Bedrag (€)</label>
+                <input class="veld" type="number" id="vl-bedrag" min="0.01" step="0.01" required>
+              </div>
+              <div>
+                <label class="label" for="vl-dag">Dag van de maand</label>
+                <input class="veld" type="number" id="vl-dag" min="1" max="28" step="1" required>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="vl-categorie">Categorie</label>
+              <select class="veld" id="vl-categorie" required></select>
+            </div>
+            <div>
+              <label class="label" for="vl-rekening">Rekening</label>
+              <select class="veld" id="vl-rekening" required></select>
+            </div>
+            <label class="flex items-center gap-2">
+              <input type="checkbox" id="vl-actief" class="size-4 accent-groen" checked> Actief
+            </label>
+            <p id="vl-fout" class="text-sm text-fout" role="alert" hidden></p>
+            <div class="flex gap-2">
+              <button id="vl-knop" type="submit" class="btn btn-groen flex-1">Toevoegen</button>
+              <button id="vl-annuleer" type="button" class="btn btn-licht" hidden>Annuleren</button>
+            </div>
+          </form>
+
+          <div class="kaart lg:col-span-2">
+            <p id="vl-samenvatting" class="mb-4 text-sm text-grijs"></p>
+            <div class="relative overflow-x-auto">
+              <table class="tabel">
+                <thead>
+                  <tr><th>Dag</th><th>Naam</th><th class="text-right">Bedrag</th><th>Deze maand</th><th><span class="sr-only">Acties</span></th></tr>
+                </thead>
+                <tbody id="vl-lijst"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RAPPORT ============ -->
+      <section id="rapport" role="tabpanel" aria-labelledby="tab-rapport" hidden>
+        <p class="eyebrow">Cijfers uit je eigen gegevens</p>
+        <h1 class="paginatitel">Rapport</h1>
+        <p class="mt-3 mb-8 text-grijs">Kies een maand om te zien waar je geld naartoe ging.</p>
+
+        <div class="mb-5 max-w-xs">
+          <label class="label" for="ra-maand">Maand</label>
+          <input class="veld" type="month" id="ra-maand">
+        </div>
+
+        <div class="grid gap-5 lg:grid-cols-2">
+          <div class="kaart">
+            <h2 id="ra-titel" class="kaarttitel">Uitgaven per categorie</h2>
+            <ul id="ra-categorieen" class="grid gap-4"></ul>
+          </div>
+          <div class="kaart">
+            <h2 class="kaarttitel">Laatste 6 maanden</h2>
+            <div class="relative overflow-x-auto">
+              <table class="tabel">
+                <thead>
+                  <tr><th>Maand</th><th class="text-right">Inkomsten</th><th class="text-right">Uitgaven</th><th class="text-right">Netto</th></tr>
+                </thead>
+                <tbody id="ra-maanden"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BEHEER ============ -->
+      <section id="beheer" role="tabpanel" aria-labelledby="tab-beheer" hidden>
+        <p class="eyebrow">Instellingen</p>
+        <h1 class="paginatitel">Beheer</h1>
+        <p class="mt-3 mb-8 text-grijs">Categorieën, rekeningen en de demogegevens.</p>
+
+        <div class="grid gap-5 xl:grid-cols-2">
+          <div class="kaart">
+            <h2 class="kaarttitel">Categorieën</h2>
+            <form id="ca-form" class="mb-4 grid gap-3 sm:grid-cols-3 sm:items-end">
+              <input type="hidden" id="ca-id">
+              <div>
+                <label class="label" for="ca-naam">Naam</label>
+                <input class="veld" type="text" id="ca-naam" maxlength="30" required>
+              </div>
+              <div>
+                <label class="label" for="ca-soort">Soort</label>
+                <select class="veld" id="ca-soort" required>
+                  <option value="uitgave">Uitgave</option>
+                  <option value="inkomen">Inkomen</option>
+                </select>
+              </div>
+              <div>
+                <label class="label" for="ca-kleur">Kleur</label>
+                <input class="veld h-11 p-1" type="color" id="ca-kleur" value="#285b42">
+              </div>
+              <button id="ca-knop" type="submit" class="btn btn-groen sm:col-span-3">Toevoegen</button>
+            </form>
+            <p id="ca-fout" class="mb-3 text-sm text-fout" role="alert" hidden></p>
+            <ul id="ca-lijst" class="divide-y divide-lijn"></ul>
+          </div>
+
+          <div class="grid content-start gap-5">
+            <div class="kaart">
+              <h2 class="kaarttitel">Rekeningen</h2>
+              <form id="re-form" class="mb-4 grid gap-3 sm:grid-cols-3 sm:items-end">
+                <input type="hidden" id="re-id">
+                <div>
+                  <label class="label" for="re-naam">Naam</label>
+                  <input class="veld" type="text" id="re-naam" maxlength="30" required>
+                </div>
+                <div>
+                  <label class="label" for="re-type">Type</label>
+                  <select class="veld" id="re-type" required>
+                    <option value="betaalrekening">Betaalrekening</option>
+                    <option value="cash">Cash</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label" for="re-begin">Beginsaldo (€)</label>
+                  <input class="veld" type="number" id="re-begin" min="0" step="0.01" required>
+                </div>
+                <button id="re-knop" type="submit" class="btn btn-groen sm:col-span-3">Toevoegen</button>
+              </form>
+              <p id="re-fout" class="mb-3 text-sm text-fout" role="alert" hidden></p>
+              <ul id="re-lijst" class="divide-y divide-lijn"></ul>
+            </div>
+
+            <div class="kaart">
+              <h2 class="kaarttitel">Demogegevens</h2>
+              <p class="mb-4 text-sm text-grijs">Zet alle gegevens terug zoals bij de eerste keer. Wat je zelf toevoegde, verdwijnt.</p>
+              <button id="demo-herstel" type="button" class="btn btn-licht"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Demogegevens herstellen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ MELDING (rechtsonder) ============ -->
+  <div id="melding" class="fixed right-4 bottom-4 left-4 z-50 flex items-start gap-3 rounded-xl bg-nacht px-4 py-3 text-white shadow-2xl sm:left-auto sm:w-96" role="status" hidden>
+    <i id="melding-icoon" class="bi bi-check-circle-fill text-lime" aria-hidden="true"></i>
+    <p id="melding-tekst" class="flex-1 text-sm"></p>
+    <button id="melding-sluit" type="button" class="text-white/60 hover:text-white" aria-label="Melding sluiten"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  </div>
+</body>
+</html>
