@@ -22,7 +22,7 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 | `Intl.NumberFormat`, `toLocaleDateString` | eigen `formatteerBedrag()` en `formatteerDatum()` (zoals `formatteerPrijs` in 3.4) |
 | `Store`-objecten met `listeners`, `Object.fromEntries`, `FormData` | gewone functies, `querySelector`, `.value` |
 | `escapeHtml` met `innerHTML` | **`textContent` en `createElement`** voor alles wat de gebruiker typt (4.4) |
-| landingspagina met scroll-animaties | weggelaten: de app opent meteen op het overzicht |
+| landingspagina met scroll-animaties | een eenvoudige **startpagina zonder scroll-JavaScript**: HTML en Tailwind, één animatie bij het laden |
 | bedragen als kommagetallen | **bedragen in cent** (`bedragInCent`), zoals `prijsInCent` in de TS-cursus |
 
 ## 3. Eenvoudiger en overzichtelijker

@@ -9,14 +9,18 @@ Gebouwd met enkel de leerstof uit **Roast & Co. (stap 1–7)** en **TypeScript (
 
 | Onderdeel | Waar |
 |---|---|
-| De app (één pagina, 7 tabbladen) | `src/` (broncode) → gebouwd naar `index.html` + `assets/` |
+| De startpagina en de app (één pagina, 7 tabbladen) | `src/` (broncode) → gebouwd naar `index.html` + `assets/` |
 | Huisstijl (Tailwind) | `src/style.css` |
 | Afzonderlijke database (PostgreSQL) | `database/schema.sql`, `database/seed.sql`, `database/queries.sql` |
 | Normalisatie en ERD | `database/Moniva_normalisatie.xlsx` en de tekening `database/ERD.svg` |
 | Documentatie | `documentatie/` |
 | Gebouwde site (Live Server en GitHub Pages) | `index.html` en `assets/` in de hoofdmap |
 
+**Startpagina:** de site opent op een startpagina in de stijl van Finestar; *Open de app* brengt je naar het overzicht, het logo in de zijbalk brengt je terug.
+
 **Tabbladen:** Overzicht · Transacties · Budgetten · Spaardoelen · Vaste lasten · Rapport · Beheer
+
+**Eigen gegevens:** *Beheer → Alles wissen* maakt de app leeg, *Demogegevens herstellen* zet de demo terug.
 
 **Businessregels**
 1. **Budgetbewaking.** Na elke uitgave vergelijkt Moniva de uitgaven met het budget van die categorie en maand: *ok*, *bijna* (≥ 80%), *op* (100%) of *over* (> 100%).

@@ -43,6 +43,9 @@ index.html, assets/      gebouwde site (Live Server en GitHub Pages), gemaakt do
 
 ## 3. Hoe de app werkt
 
+### Startpagina en app
+`index.html` bevat twee blokken: `#landing` (de startpagina) en `#app` (de zijbalk en de zeven panelen). Er is er altijd maar één zichtbaar, met het attribuut `hidden`. `toonLanding()` en `toonApp()` in `main.ts` wisselen ze om. Elke knop met `data-open-tab="…"` opent de app op dat tabblad; het logo in de zijbalk gaat terug naar de startpagina. De kaart *Veilig te besteden* op de startpagina toont de echte cijfers (`paginas/landing.ts` gebruikt dezelfde functie `veiligTeBesteden`).
+
 ### Navigatie met tabs (Roast & Co. 4.2)
 De knoppen in de zijbalk hebben `role="tab"` en `aria-controls="…"`. Bij een klik krijgt de gekozen tab `aria-selected="true"`, de andere `false`; het gekozen paneel krijgt `hidden = false`, de andere `hidden = true`. De stijl volgt uit `aria-selected:` in Tailwind. Daarna roept `main.ts` de functie `teken…()` van die pagina op, zodat de cijfers altijd actueel zijn.
 
@@ -50,6 +53,7 @@ De knoppen in de zijbalk hebben `role="tab"` en `aria-controls="…"`. Bij een k
 - `opslag.ts` heeft één object `gegevens` met zeven lijsten, dezelfde als de zeven tabellen van de database.
 - Bij het starten: `JSON.parse(localStorage.getItem(...))` als `unknown`, daarna wordt elke lijst gefilterd met haar eigen type guard (`isRekening`, `isTransactie`, … zie TypeScript 7.3 en 7.5). Een record dat niet klopt, valt weg; de rest blijft. Is er niets of iets onleesbaars, dan worden de demogegevens geladen. Getest: met drie kapotte transacties in localStorage blijft de app werken, zonder fouten in de console.
 - Na elke wijziging: `bewaar()` → `JSON.stringify` → `localStorage`.
+- *Beheer → Alles wissen* (`wisAlles()`) maakt de zeven lijsten leeg, zodat je eigen testgegevens kan invoeren; *Demogegevens herstellen* (`herstelDemo()`) zet de demo terug.
 - Bedragen staan in **cent** (`bedragInCent: 1250`), zoals `prijsInCent` in de TypeScript-cursus. Zo zijn er geen afrondingsfouten. Pas bij het tonen wordt het `€12,50`.
 
 ### Een pagina

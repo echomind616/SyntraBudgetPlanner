@@ -53,6 +53,17 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | C2 | Dubbele categorienaam | "Deze categorie bestaat al." | | ⏳ |
 | C3 | Demogegevens herstellen | Alles terug zoals bij de start | | ⏳ |
 
+## 6b. Startpagina en gegevens wissen
+| # | Test | Verwacht | Resultaat | Status |
+|---|---|---|---|---|
+| L1 | De site openen | Startpagina zichtbaar, app verborgen, *Veilig te besteden* toont het echte bedrag | Startpagina, €1610,09 | ✅ |
+| L2 | *Open de app* of een rij onder *Wat zit erin?* | De app opent op dat tabblad | Rij *Budgetten* opent Budgetten | ✅ |
+| L3 | Logo in de zijbalk | Terug naar de startpagina | Startpagina zichtbaar | ✅ |
+| L4 | Startpagina op 375 px | Geen horizontale scroll | Geen horizontale scroll | ✅ |
+| C4 | *Alles wissen* in Beheer | Bevestiging, daarna zijn alle lijsten leeg; alle 7 tabbladen blijven werken | 0 records, alle tabbladen openen, console leeg | ✅ |
+| C5 | Na *Alles wissen*: *Demogegevens herstellen* | De demo is terug | 2 rekeningen, 8 categorieën, 26 transacties | ✅ |
+| C6 | Na *Alles wissen*: een eigen rekening, categorie en transactie toevoegen | Werkt, cijfers kloppen | | ⏳ |
+
 ## 7. Responsief en technisch
 | # | Test | Verwacht | Resultaat | Status |
 |---|---|---|---|---|

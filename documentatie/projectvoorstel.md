@@ -11,13 +11,14 @@ Veel studenten en starters weten op het einde van de maand niet waar hun geld na
 **Oplossing:** Moniva, een eenvoudige budgetplanner die rekeningen, budgetten, vaste lasten en spaardoelen samenbrengt en daaruit één bedrag berekent: *veilig te besteden*.
 
 ## 2. Functionaliteiten
+- Startpagina in de stijl van Finestar, met de knop *Open de app*
 - Overzicht: veilig te besteden, inkomsten en uitgaven van de maand, budgetwaarschuwingen, vaste lasten die nog betaald moeten worden, laatste transacties
 - Transacties: toevoegen, bekijken, bewerken, verwijderen, zoeken, filteren
 - Budgetten per categorie en maand
 - Spaardoelen met bijdragen
 - Vaste lasten met de knop "Betaald"
 - Rapport per maand en voor de laatste zes maanden
-- Beheer van categorieën en rekeningen, demogegevens herstellen
+- Beheer van categorieën en rekeningen, demogegevens herstellen of alles wissen
 - Formuliervalidatie, foutmeldingen en bevestigingen
 - Twee businessregels: **budgetbewaking** en **veilig te besteden**
 
@@ -51,7 +52,8 @@ Genormaliseerd van een kasboek en een spaarboekje tot **3NV**, zoals in de werkb
 ## 6. Vormgeving: van Finestar naar Moniva
 | Finestar | Moniva |
 |---|---|
-| donkere achtergrond, lichte tekst | donkere zijbalk, lichte werkruimte |
+| donkere achtergrond, lichte tekst | donkere startpagina en zijbalk, lichte werkruimte |
+| genummerde blokken (01, 02, 03) en lijsten met dunne lijnen en een pijl | *Hoe werkt het?* en *Wat zit erin?* op de startpagina |
 | grote titels in hoofdletters | paginatitels in grote hoofdletters (Space Grotesk) |
 | oranje accent | groen en lime |
 | pill-knoppen, dunne randen | idem, met Tailwind-componenten `.btn` en `.kaart` |
