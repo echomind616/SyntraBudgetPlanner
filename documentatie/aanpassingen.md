@@ -39,6 +39,7 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 - **Overschrijvingen tussen rekeningen weg.** Spaargeld gaat via *spaarbijdragen* naar een spaardoel.
 - **Veilig te besteden** heeft nog drie delen: saldo − openstaande vaste lasten − nog te sparen. De "budgetreserveringen" zijn weg, want die waren moeilijk uit te leggen.
 - **Instellingen** (drempel 80%, horizon 30 dagen) zijn vaste waarden geworden.
+- **Beheer zegt waar een categorie of rekening nog gebruikt wordt**, bv. "2 budgetten (oktober 2026, november 2026)" in plaats van "2× gebruikt". De pagina *Budgetten* toont maar één maand tegelijk, dus een budget uit een andere maand was anders onvindbaar.
 
 ## 4. Database (volgens de ERD-opzet van de les)
 | Was | Is nu |

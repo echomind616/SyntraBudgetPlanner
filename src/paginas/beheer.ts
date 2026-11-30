@@ -2,7 +2,7 @@
 import type { RekeningType, Soort } from "../types.ts";
 import { bewaar, gegevens, herstelDemo, nieuwId } from "../opslag.ts";
 import { rekeningSaldo } from "../berekeningen.ts";
-import { formatteerBedrag, naarCent, naarInvoer } from "../formatteer.ts";
+import { formatteerBedrag, formatteerMaand, naarCent, naarInvoer } from "../formatteer.ts";
 import { maak, maakKnop, toonFout, toonMelding, zoek } from "../dom.ts";
 
 /* ---------- Categorieën ---------- */
@@ -25,6 +25,31 @@ function gebruikVanCategorie(id: number): number {
   );
 }
 
+/** "1 budget" of "2 budgetten": enkelvoud of meervoud volgens het aantal. */
+function aantalTekst(aantal: number, enkelvoud: string, meervoud: string): string {
+  return `${aantal} ${aantal === 1 ? enkelvoud : meervoud}`;
+}
+
+/** Waar wordt een categorie nog gebruikt? Bv. "2 budgetten (oktober 2026, november 2026)". */
+function waarGebruiktCategorie(id: number): string {
+  const delen: string[] = [];
+  const transacties = gegevens.transacties.filter((t) => t.categorieId === id).length;
+  if (transacties > 0) {
+    delen.push(aantalTekst(transacties, "transactie", "transacties"));
+  }
+  const budgetten = gegevens.budgetten.filter((b) => b.categorieId === id);
+  if (budgetten.length > 0) {
+    // De maanden erbij, want de pagina Budgetten toont maar één maand tegelijk
+    const maanden = budgetten.map((b) => b.maand).sort().map(formatteerMaand);
+    delen.push(`${aantalTekst(budgetten.length, "budget", "budgetten")} (${maanden.join(", ")})`);
+  }
+  const vasteLasten = gegevens.vasteLasten.filter((v) => v.categorieId === id).length;
+  if (vasteLasten > 0) {
+    delen.push(aantalTekst(vasteLasten, "vaste last", "vaste lasten"));
+  }
+  return delen.join(", ");
+}
+
 function isSoort(waarde: string): waarde is Soort {
   return waarde === "inkomen" || waarde === "uitgave";
 }
@@ -35,9 +60,9 @@ function tekenCategorieen(): void {
     const li = maak("li", "flex items-center gap-3 py-2");
     const bolletje = maak("span", "size-4 shrink-0 rounded-full");
     bolletje.style.backgroundColor = categorie.kleur;
-    const gebruik = gebruikVanCategorie(categorie.id);
+    const waar = waarGebruiktCategorie(categorie.id);
     const tekst = maak("div", "min-w-0 flex-1");
-    tekst.append(maak("p", "font-medium", categorie.naam), maak("p", "text-xs text-grijs", `${categorie.soort} · ${gebruik}× gebruikt`));
+    tekst.append(maak("p", "font-medium", categorie.naam), maak("p", "text-xs text-grijs", `${categorie.soort} · ${waar === "" ? "niet gebruikt" : waar}`));
     li.append(bolletje, tekst, maakKnop("", "bi-pencil", "bewerk", String(categorie.id)), maakKnop("", "bi-trash", "verwijder", String(categorie.id)));
     caLijst.append(li);
   }
@@ -67,6 +92,24 @@ function gebruikVanRekening(id: number): number {
     gegevens.spaarbijdragen.filter((b) => b.rekeningId === id).length +
     gegevens.vasteLasten.filter((v) => v.rekeningId === id).length
   );
+}
+
+/** Waar wordt een rekening nog gebruikt? Bv. "12 transacties, 1 spaarbijdrage". */
+function waarGebruiktRekening(id: number): string {
+  const delen: string[] = [];
+  const transacties = gegevens.transacties.filter((t) => t.rekeningId === id).length;
+  if (transacties > 0) {
+    delen.push(aantalTekst(transacties, "transactie", "transacties"));
+  }
+  const bijdragen = gegevens.spaarbijdragen.filter((b) => b.rekeningId === id).length;
+  if (bijdragen > 0) {
+    delen.push(aantalTekst(bijdragen, "spaarbijdrage", "spaarbijdragen"));
+  }
+  const vasteLasten = gegevens.vasteLasten.filter((v) => v.rekeningId === id).length;
+  if (vasteLasten > 0) {
+    delen.push(aantalTekst(vasteLasten, "vaste last", "vaste lasten"));
+  }
+  return delen.join(", ");
 }
 
 function isRekeningType(waarde: string): waarde is RekeningType {
@@ -158,9 +201,8 @@ export function startBeheer(): void {
       caNaam.focus();
       return;
     }
-    const gebruik = gebruikVanCategorie(categorie.id);
-    if (gebruik > 0) {
-      toonMelding(`"${categorie.naam}" wordt nog ${gebruik}× gebruikt en kan niet verwijderd worden.`, "fout");
+    if (gebruikVanCategorie(categorie.id) > 0) {
+      toonMelding(`"${categorie.naam}" wordt nog gebruikt in ${waarGebruiktCategorie(categorie.id)}. Verwijder die eerst.`, "fout");
     } else if (confirm(`Categorie "${categorie.naam}" verwijderen?`)) {
       gegevens.categorieen = gegevens.categorieen.filter((c) => c.id !== categorie.id);
       bewaar();
@@ -226,9 +268,8 @@ export function startBeheer(): void {
       reNaam.focus();
       return;
     }
-    const gebruik = gebruikVanRekening(rekening.id);
-    if (gebruik > 0) {
-      toonMelding(`"${rekening.naam}" wordt nog ${gebruik}× gebruikt en kan niet verwijderd worden.`, "fout");
+    if (gebruikVanRekening(rekening.id) > 0) {
+      toonMelding(`"${rekening.naam}" wordt nog gebruikt in ${waarGebruiktRekening(rekening.id)}. Verwijder die eerst.`, "fout");
     } else if (confirm(`Rekening "${rekening.naam}" verwijderen?`)) {
       gegevens.rekeningen = gegevens.rekeningen.filter((r) => r.id !== rekening.id);
       bewaar();
