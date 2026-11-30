@@ -1,183 +1,133 @@
 -- =========================================================
 -- Moniva — demonstratiequery's (PostgreSQL)
 -- Uitvoeren:  psql -U postgres -d moniva -f database/queries.sql
--- Referentiemaand in de voorbeelden: november 2026
+-- Of in pgAdmin: één query selecteren en uitvoeren (F5).
+-- De voorbeelden gaan over november 2026.
 -- =========================================================
 
--- 1. Alle transacties (nieuwste eerst) met categorie en rekening
-SELECT t.transaction_id,
-       t.transaction_date,
-       t.transaction_type,
-       t.description,
-       COALESCE(c.category_name, '(overschrijving)') AS categorie,
-       a.account_name                                AS rekening,
-       t.amount
-FROM transactions t
-JOIN accounts a        ON a.account_id = t.account_id
-LEFT JOIN categories c ON c.category_id = t.category_id
-ORDER BY t.transaction_date DESC, t.transaction_id DESC
-LIMIT 20;
+-- 1. Alle transacties, met de naam van de categorie en de rekening (JOIN)
+SELECT t.transactienr, t.datum, t.omschrijving, c.naam AS categorie, c.soort, r.naam AS rekening, t.bedrag
+FROM transactie t
+JOIN categorie c ON c.categorienr = t.categorienr
+JOIN rekening r ON r.rekeningnr = t.rekeningnr
+ORDER BY t.datum DESC, t.transactienr DESC;
 
--- 2. Uitgaven per categorie in november 2026
-SELECT c.category_name,
-       COUNT(*)      AS aantal,
-       SUM(t.amount) AS totaal
-FROM transactions t
-JOIN categories c ON c.category_id = t.category_id
-WHERE t.transaction_type = 'uitgave'
-  AND t.transaction_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
-GROUP BY c.category_name
-ORDER BY totaal DESC;
+-- 2. Totaal inkomsten en uitgaven in november 2026 (GROUP BY op de soort van de categorie)
+SELECT c.soort, SUM(t.bedrag) AS totaal
+FROM transactie t
+JOIN categorie c ON c.categorienr = t.categorienr
+WHERE t.datum BETWEEN '2026-11-01' AND '2026-11-30'
+GROUP BY c.soort;
 
--- 3. Maandelijkse inkomsten
-SELECT TO_CHAR(transaction_date, 'YYYY-MM') AS maand,
-       SUM(amount)                           AS inkomsten
-FROM transactions
-WHERE transaction_type = 'inkomen'
-GROUP BY maand
-ORDER BY maand;
+-- 3. Uitgaven per categorie in november 2026, de grootste eerst
+SELECT c.naam AS categorie, COUNT(*) AS aantal, SUM(t.bedrag) AS uitgegeven
+FROM transactie t
+JOIN categorie c ON c.categorienr = t.categorienr
+WHERE c.soort = 'uitgave'
+  AND t.datum BETWEEN '2026-11-01' AND '2026-11-30'
+GROUP BY c.naam
+ORDER BY uitgegeven DESC;
 
--- 4. Maandelijkse uitgaven, netto en spaarquote (overschrijvingen tellen niet mee)
-SELECT TO_CHAR(transaction_date, 'YYYY-MM')                                           AS maand,
-       SUM(amount) FILTER (WHERE transaction_type = 'inkomen')                        AS inkomsten,
-       SUM(amount) FILTER (WHERE transaction_type = 'uitgave')                        AS uitgaven,
-       SUM(CASE transaction_type WHEN 'inkomen' THEN amount WHEN 'uitgave' THEN -amount ELSE 0 END) AS netto,
-       ROUND(SUM(CASE transaction_type WHEN 'inkomen' THEN amount WHEN 'uitgave' THEN -amount ELSE 0 END)
-             / NULLIF(SUM(amount) FILTER (WHERE transaction_type = 'inkomen'), 0) * 100, 1) AS spaarquote_pct
-FROM transactions
-GROUP BY maand
-ORDER BY maand;
+-- 4. Businessregel 1: budget tegenover de uitgaven in november 2026
+--    (een budget zonder uitgaven toont 0 dankzij LEFT JOIN en COALESCE)
+SELECT c.naam AS categorie,
+       b.limiet,
+       COALESCE(SUM(t.bedrag), 0) AS uitgegeven,
+       b.limiet - COALESCE(SUM(t.bedrag), 0) AS rest,
+       ROUND(COALESCE(SUM(t.bedrag), 0) / b.limiet * 100) AS procent
+FROM budget b
+JOIN categorie c ON c.categorienr = b.categorienr
+LEFT JOIN transactie t ON t.categorienr = b.categorienr
+                      AND t.datum BETWEEN '2026-11-01' AND '2026-11-30'
+WHERE b.maand = '2026-11'
+GROUP BY c.naam, b.limiet
+ORDER BY procent DESC;
 
--- 5. Budget versus uitgaven (businessregel 1) — via de view
-SELECT budget_year, budget_month, category_name, limit_amount, spent, remaining, percent_used, status
-FROM v_budget_status
-ORDER BY budget_year DESC, budget_month DESC, percent_used DESC;
+-- 5. Budgetten die aandacht vragen (80% of meer gebruikt) met HAVING
+SELECT c.naam AS categorie, b.limiet, SUM(t.bedrag) AS uitgegeven
+FROM budget b
+JOIN categorie c ON c.categorienr = b.categorienr
+JOIN transactie t ON t.categorienr = b.categorienr
+                 AND t.datum BETWEEN '2026-11-01' AND '2026-11-30'
+WHERE b.maand = '2026-11'
+GROUP BY c.naam, b.limiet
+HAVING SUM(t.bedrag) >= b.limiet * 0.8;
 
--- 5b. Enkel budgetten die aandacht vragen (>= 80%)
-SELECT category_name, limit_amount, spent, percent_used, status
-FROM v_budget_status
-WHERE budget_year = 2026 AND budget_month = 11 AND status <> 'ok';
+-- 6. Vaste lasten die in november 2026 nog NIET betaald zijn
+--    (er bestaat geen transactie met die vastelastnr in november)
+SELECT v.dag, v.naam, v.bedrag
+FROM vaste_last v
+WHERE v.actief = TRUE
+  AND v.vastelastnr NOT IN (
+      SELECT t.vastelastnr
+      FROM transactie t
+      WHERE t.vastelastnr IS NOT NULL
+        AND t.datum BETWEEN '2026-11-01' AND '2026-11-30'
+  )
+ORDER BY v.dag;
 
--- 6. Komende vaste lasten (komende 30 dagen vanaf 30/11/2026)
-SELECT r.payment_name,
-       r.amount,
-       r.frequency,
-       r.next_due_date,
-       c.category_name,
-       a.account_name
-FROM recurring_payments r
-JOIN categories c ON c.category_id = r.category_id
-JOIN accounts a   ON a.account_id = r.account_id
-WHERE r.is_active
-  AND r.next_due_date BETWEEN DATE '2026-11-30' AND DATE '2026-11-30' + 30
-ORDER BY r.next_due_date;
+-- 7. Voortgang van de spaardoelen
+SELECT s.naam, s.doelbedrag, SUM(b.bedrag) AS gespaard,
+       ROUND(SUM(b.bedrag) / s.doelbedrag * 100) AS procent
+FROM spaardoel s
+JOIN spaarbijdrage b ON b.spaardoelnr = s.spaardoelnr
+GROUP BY s.naam, s.doelbedrag
+ORDER BY procent DESC;
 
--- 7. Voortgang van spaardoelen
-SELECT goal_name, target_amount, saved, remaining, percent, target_date
-FROM v_goal_progress
-ORDER BY percent DESC;
-
--- 8. JOIN rekeningen en transacties: saldo per rekening + aantal bewegingen
-SELECT b.account_name,
-       b.account_type,
-       b.initial_balance,
-       b.current_balance,
-       (SELECT COUNT(*) FROM transactions t
-        WHERE t.account_id = b.account_id OR t.to_account_id = b.account_id) AS aantal_transacties
-FROM v_account_balances b
-ORDER BY b.current_balance DESC;
+-- 8. Saldo per rekening = beginsaldo + inkomsten - uitgaven - spaarbijdragen
+SELECT r.naam,
+       r.beginsaldo
+       + COALESCE((SELECT SUM(t.bedrag) FROM transactie t JOIN categorie c ON c.categorienr = t.categorienr
+                   WHERE t.rekeningnr = r.rekeningnr AND c.soort = 'inkomen'), 0)
+       - COALESCE((SELECT SUM(t.bedrag) FROM transactie t JOIN categorie c ON c.categorienr = t.categorienr
+                   WHERE t.rekeningnr = r.rekeningnr AND c.soort = 'uitgave'), 0)
+       - COALESCE((SELECT SUM(b.bedrag) FROM spaarbijdrage b
+                   WHERE b.rekeningnr = r.rekeningnr), 0) AS saldo
+FROM rekening r
+ORDER BY r.rekeningnr;
 
 -- 9. De vijf grootste uitgaven
-SELECT t.transaction_date, t.description, c.category_name, t.amount
-FROM transactions t
-JOIN categories c ON c.category_id = t.category_id
-WHERE t.transaction_type = 'uitgave'
-ORDER BY t.amount DESC
+SELECT t.datum, t.omschrijving, c.naam AS categorie, t.bedrag
+FROM transactie t
+JOIN categorie c ON c.categorienr = t.categorienr
+WHERE c.soort = 'uitgave'
+ORDER BY t.bedrag DESC
 LIMIT 5;
 
--- 10. Businessregel 2: veilig te besteden op 30/11/2026
---     = beschikbaar saldo (betaalrekening + cash)
---       - openstaande vaste lasten (30 dagen)
---       - nog te sparen deze maand
---       - resterende budgetreserveringen (min. 0, zonder vaste lasten die al meegeteld zijn)
---     Vereenvoudiging: wekelijkse lasten worden hier één keer geteld (de demo heeft er geen).
-WITH params AS (
-    SELECT DATE '2026-11-30' AS ref, DATE '2026-11-30' + 30 AS horizon
-),
-available AS (
-    SELECT SUM(current_balance) AS amount
-    FROM v_account_balances b JOIN accounts a USING (account_id)
-    WHERE a.is_active AND a.account_type <> 'spaarrekening'
-),
-bills AS (
-    SELECT r.category_id, r.amount, r.next_due_date
-    FROM recurring_payments r, params p
-    WHERE r.is_active AND r.next_due_date <= p.horizon
-),
-savings AS (
-    SELECT COALESCE(SUM(GREATEST(LEAST(g.monthly_plan, gp.remaining) - COALESCE(m.this_month, 0), 0)), 0) AS amount
-    FROM savings_goals g
-    JOIN v_goal_progress gp ON gp.goal_id = g.goal_id
-    LEFT JOIN (
-        SELECT sc.goal_id, SUM(t.amount) AS this_month
-        FROM savings_contributions sc
-        JOIN transactions t ON t.transaction_id = sc.transaction_id, params p
-        WHERE DATE_TRUNC('month', t.transaction_date) = DATE_TRUNC('month', p.ref)
-        GROUP BY sc.goal_id
-    ) m ON m.goal_id = g.goal_id
-),
-reservations AS (
-    SELECT COALESCE(SUM(GREATEST(bs.remaining - COALESCE(
-               (SELECT SUM(bl.amount) FROM bills bl, params p
-                WHERE bl.category_id = b.category_id
-                  AND DATE_TRUNC('month', bl.next_due_date) = DATE_TRUNC('month', p.ref)), 0), 0)), 0) AS amount
-    FROM budgets b
-    JOIN v_budget_status bs ON bs.budget_id = b.budget_id, params p
-    WHERE b.budget_year = EXTRACT(YEAR FROM p.ref) AND b.budget_month = EXTRACT(MONTH FROM p.ref)
-)
-SELECT a.amount                                                        AS beschikbaar_saldo,
-       (SELECT COALESCE(SUM(amount), 0) FROM bills)                    AS openstaande_vaste_lasten,
-       s.amount                                                        AS nog_te_sparen,
-       r.amount                                                        AS budgetreserveringen,
-       a.amount - (SELECT COALESCE(SUM(amount), 0) FROM bills) - s.amount - r.amount AS veilig_te_besteden
-FROM available a, savings s, reservations r;
+-- 10. Zoeken op omschrijving (zoals het zoekveld in de app)
+SELECT datum, omschrijving, bedrag
+FROM transactie
+WHERE LOWER(omschrijving) LIKE '%supermarkt%'
+ORDER BY datum;
 
 -- =========================================================
--- CRUD-demonstratie (wordt teruggedraaid met ROLLBACK)
+-- Toevoegen, wijzigen en verwijderen (CRUD)
 -- =========================================================
-BEGIN;
 
--- INSERT: nieuwe uitgave
-INSERT INTO transactions (account_id, category_id, description, amount, transaction_type, transaction_date, payment_method)
-VALUES (1, 5, 'Demo: weekboodschappen', 60.00, 'uitgave', DATE '2026-11-30', 'bankkaart')
-RETURNING transaction_id, description, amount;
+-- Toevoegen: een nieuwe uitgave
+INSERT INTO transactie (transactienr, datum, omschrijving, bedrag, categorienr, rekeningnr, vastelastnr)
+VALUES (100, '2026-11-30', 'Demo: weekboodschappen', 20.00, 4, 1, NULL);
 
--- UPDATE: bedrag aanpassen
-UPDATE transactions SET amount = 75.00 WHERE description = 'Demo: weekboodschappen'
-RETURNING transaction_id, amount;
+-- Wijzigen: het bedrag aanpassen
+UPDATE transactie SET bedrag = 25.00 WHERE transactienr = 100;
 
--- Effect op het budget (businessregel 1)
-SELECT category_name, limit_amount, spent, status FROM v_budget_status
-WHERE category_name = 'Boodschappen' AND budget_year = 2026 AND budget_month = 11;
+-- Bekijken
+SELECT * FROM transactie WHERE transactienr = 100;
 
--- DELETE
-DELETE FROM transactions WHERE description = 'Demo: weekboodschappen' RETURNING transaction_id;
-
-ROLLBACK;
+-- Verwijderen
+DELETE FROM transactie WHERE transactienr = 100;
 
 -- =========================================================
--- Integriteitstests: elk van deze statements MOET falen.
--- Voer ze één voor één uit om de foutmelding te zien.
+-- Integriteit: elk van deze statements MOET een fout geven.
+-- Haal de -- weg en voer ze één voor één uit.
 -- =========================================================
--- Negatief bedrag (CHECK chk_tx_amount):
---   INSERT INTO transactions (account_id, category_id, description, amount, transaction_type, transaction_date) VALUES (1, 5, 'Fout', -10, 'uitgave', CURRENT_DATE);
--- Onbestaande rekening (FOREIGN KEY):
---   INSERT INTO transactions (account_id, category_id, description, amount, transaction_type, transaction_date) VALUES (999, 5, 'Fout', 10, 'uitgave', CURRENT_DATE);
--- Inkomstencategorie bij een uitgave (TRIGGER):
---   INSERT INTO transactions (account_id, category_id, description, amount, transaction_type, transaction_date) VALUES (1, 1, 'Fout', 10, 'uitgave', CURRENT_DATE);
--- Dubbel budget voor dezelfde categorie en maand (UNIQUE):
---   INSERT INTO budgets (user_id, category_id, budget_month, budget_year, limit_amount) VALUES (1, 5, 11, 2026, 100);
--- Categorie verwijderen die nog gebruikt wordt (ON DELETE RESTRICT):
---   DELETE FROM categories WHERE category_id = 5;
--- Dubbel e-mailadres (UNIQUE):
---   INSERT INTO users (name, email) VALUES ('Kopie', 'lotte.vermeulen@voorbeeld.be');
+-- Negatief bedrag (CHECK):
+-- INSERT INTO transactie VALUES (101, '2026-11-30', 'Fout', -10, 4, 1, NULL);
+-- Onbestaande categorie (FOREIGN KEY):
+-- INSERT INTO transactie VALUES (102, '2026-11-30', 'Fout', 10, 99, 1, NULL);
+-- Tweede budget voor dezelfde categorie en maand (PRIMARY KEY categorienr + maand):
+-- INSERT INTO budget VALUES (4, '2026-11', 100);
+-- Een categorie verwijderen die nog gebruikt wordt (FOREIGN KEY):
+-- DELETE FROM categorie WHERE categorienr = 4;
+-- Een dag 31 voor een vaste last (CHECK):
+-- INSERT INTO vaste_last VALUES (9, 'Fout', 10, 31, TRUE, 3, 1);
