@@ -5,22 +5,22 @@ import { budgetStatus, categorieNaam, isInkomen, nieuwsteEerst, zoekBudget, zoek
 import { formatteerBedrag, formatteerDatum, naarCent, naarInvoer, vandaag } from "../formatteer.ts";
 import { legeRegel, maak, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
 
-const form = zoek<HTMLFormElement>("#tx-form");
-const veldId = zoek<HTMLInputElement>("#tx-id");
-const veldOmschrijving = zoek<HTMLInputElement>("#tx-omschrijving");
-const veldBedrag = zoek<HTMLInputElement>("#tx-bedrag");
-const veldDatum = zoek<HTMLInputElement>("#tx-datum");
-const veldCategorie = zoek<HTMLSelectElement>("#tx-categorie");
-const veldRekening = zoek<HTMLSelectElement>("#tx-rekening");
-const fout = zoek<HTMLElement>("#tx-fout");
-const knop = zoek<HTMLButtonElement>("#tx-knop");
-const annuleer = zoek<HTMLButtonElement>("#tx-annuleer");
+const form = zoek("#tx-form", HTMLFormElement);
+const veldId = zoek("#tx-id", HTMLInputElement);
+const veldOmschrijving = zoek("#tx-omschrijving", HTMLInputElement);
+const veldBedrag = zoek("#tx-bedrag", HTMLInputElement);
+const veldDatum = zoek("#tx-datum", HTMLInputElement);
+const veldCategorie = zoek("#tx-categorie", HTMLSelectElement);
+const veldRekening = zoek("#tx-rekening", HTMLSelectElement);
+const fout = zoek("#tx-fout", HTMLElement);
+const knop = zoek("#tx-knop", HTMLButtonElement);
+const annuleer = zoek("#tx-annuleer", HTMLButtonElement);
 
-const zoekVeld = zoek<HTMLInputElement>("#tx-zoek");
-const filterSoort = zoek<HTMLSelectElement>("#tx-filter-soort");
-const filterCategorie = zoek<HTMLSelectElement>("#tx-filter-categorie");
-const filterMaand = zoek<HTMLInputElement>("#tx-filter-maand");
-const lijst = zoek<HTMLElement>("#tx-lijst");
+const zoekVeld = zoek("#tx-zoek", HTMLInputElement);
+const filterSoort = zoek("#tx-filter-soort", HTMLSelectElement);
+const filterCategorie = zoek("#tx-filter-categorie", HTMLSelectElement);
+const filterMaand = zoek("#tx-filter-maand", HTMLInputElement);
+const lijst = zoek("#tx-lijst", HTMLElement);
 
 /** De keuzelijsten vullen met de categorieën en rekeningen die nu bestaan. */
 function vulKeuzes(): void {
@@ -35,7 +35,7 @@ function maakFormulierLeeg(): void {
   form.reset();
   veldId.value = "";
   veldDatum.value = vandaag();
-  zoek<HTMLElement>("#tx-titel").textContent = "Nieuwe transactie";
+  zoek("#tx-titel", HTMLElement).textContent = "Nieuwe transactie";
   knop.textContent = "Toevoegen";
   annuleer.hidden = true;
   toonFout(fout, "");
@@ -49,7 +49,7 @@ function bewerk(transactie: Transactie): void {
   veldDatum.value = transactie.datum;
   veldCategorie.value = String(transactie.categorieId);
   veldRekening.value = String(transactie.rekeningId);
-  zoek<HTMLElement>("#tx-titel").textContent = "Transactie bewerken";
+  zoek("#tx-titel", HTMLElement).textContent = "Transactie bewerken";
   knop.textContent = "Wijziging bewaren";
   annuleer.hidden = false;
   veldOmschrijving.focus();
@@ -109,7 +109,7 @@ function tekenLijst(): void {
   for (const transactie of gevonden) {
     lijst.append(maakRij(transactie));
   }
-  zoek<HTMLElement>("#tx-aantal").textContent = `${gevonden.length} transactie(s)`;
+  zoek("#tx-aantal", HTMLElement).textContent = `${gevonden.length} transactie(s)`;
 }
 
 export function tekenTransacties(): void {

@@ -5,18 +5,18 @@ import { isBetaald, zoekCategorie } from "../berekeningen.ts";
 import { formatteerBedrag, huidigeMaand, naarCent, naarInvoer, vandaag } from "../formatteer.ts";
 import { legeRegel, maak, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
 
-const form = zoek<HTMLFormElement>("#vl-form");
-const veldId = zoek<HTMLInputElement>("#vl-id");
-const veldNaam = zoek<HTMLInputElement>("#vl-naam");
-const veldBedrag = zoek<HTMLInputElement>("#vl-bedrag");
-const veldDag = zoek<HTMLInputElement>("#vl-dag");
-const veldCategorie = zoek<HTMLSelectElement>("#vl-categorie");
-const veldRekening = zoek<HTMLSelectElement>("#vl-rekening");
-const veldActief = zoek<HTMLInputElement>("#vl-actief");
-const fout = zoek<HTMLElement>("#vl-fout");
-const knop = zoek<HTMLButtonElement>("#vl-knop");
-const annuleer = zoek<HTMLButtonElement>("#vl-annuleer");
-const lijst = zoek<HTMLElement>("#vl-lijst");
+const form = zoek("#vl-form", HTMLFormElement);
+const veldId = zoek("#vl-id", HTMLInputElement);
+const veldNaam = zoek("#vl-naam", HTMLInputElement);
+const veldBedrag = zoek("#vl-bedrag", HTMLInputElement);
+const veldDag = zoek("#vl-dag", HTMLInputElement);
+const veldCategorie = zoek("#vl-categorie", HTMLSelectElement);
+const veldRekening = zoek("#vl-rekening", HTMLSelectElement);
+const veldActief = zoek("#vl-actief", HTMLInputElement);
+const fout = zoek("#vl-fout", HTMLElement);
+const knop = zoek("#vl-knop", HTMLButtonElement);
+const annuleer = zoek("#vl-annuleer", HTMLButtonElement);
+const lijst = zoek("#vl-lijst", HTMLElement);
 
 /**
  * Een vaste last betalen: er komt een uitgave bij met vandaag als datum.
@@ -44,7 +44,7 @@ function maakFormulierLeeg(): void {
   form.reset();
   veldId.value = "";
   veldActief.checked = true;
-  zoek<HTMLElement>("#vl-titel").textContent = "Nieuwe vaste last";
+  zoek("#vl-titel", HTMLElement).textContent = "Nieuwe vaste last";
   knop.textContent = "Toevoegen";
   annuleer.hidden = true;
   toonFout(fout, "");
@@ -58,7 +58,7 @@ function bewerk(vasteLast: VasteLast): void {
   veldCategorie.value = String(vasteLast.categorieId);
   veldRekening.value = String(vasteLast.rekeningId);
   veldActief.checked = vasteLast.actief;
-  zoek<HTMLElement>("#vl-titel").textContent = "Vaste last bewerken";
+  zoek("#vl-titel", HTMLElement).textContent = "Vaste last bewerken";
   knop.textContent = "Wijziging bewaren";
   annuleer.hidden = false;
   veldNaam.focus();
@@ -106,7 +106,7 @@ function tekenLijst(): void {
   }
   const actief = gegevens.vasteLasten.filter((v) => v.actief);
   const perMaand = actief.reduce((totaal, v) => totaal + v.bedragInCent, 0);
-  zoek<HTMLElement>("#vl-samenvatting").textContent = `${actief.length} actieve vaste lasten · samen ${formatteerBedrag(perMaand)} per maand`;
+  zoek("#vl-samenvatting", HTMLElement).textContent = `${actief.length} actieve vaste lasten · samen ${formatteerBedrag(perMaand)} per maand`;
 }
 
 export function tekenVasteLasten(): void {

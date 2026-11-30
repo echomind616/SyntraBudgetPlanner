@@ -22,8 +22,8 @@ const paginas = [
 
 /* ---------- Het hamburgermenu (Roast & Co. 4.1) ---------- */
 
-const navToggle = zoek<HTMLButtonElement>("#navToggle");
-const navMenu = zoek<HTMLElement>("#navMenu");
+const navToggle = zoek("#navToggle", HTMLButtonElement);
+const navMenu = zoek("#navMenu", HTMLElement);
 
 navToggle.addEventListener("click", () => {
   const isOpen = !navMenu.classList.toggle("hidden");
@@ -44,7 +44,7 @@ function openPagina(id: string): void {
   for (const tab of tabs) {
     const isGekozen = tab.getAttribute("aria-controls") === id;
     tab.setAttribute("aria-selected", String(isGekozen));
-    zoek<HTMLElement>(`#${tab.getAttribute("aria-controls") ?? ""}`).hidden = !isGekozen;
+    zoek(`#${tab.getAttribute("aria-controls") ?? ""}`, HTMLElement).hidden = !isGekozen;
   }
   // Elke pagina tekent zichzelf opnieuw als je ze opent: zo zijn de cijfers altijd actueel
   paginas.find((pagina) => pagina.id === id)?.teken();
@@ -72,7 +72,7 @@ document.addEventListener("click", (event) => {
   }
 });
 
-zoek<HTMLButtonElement>("#melding-sluit").addEventListener("click", sluitMelding);
+zoek("#melding-sluit", HTMLButtonElement).addEventListener("click", sluitMelding);
 
 /* ---------- Starten ---------- */
 

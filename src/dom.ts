@@ -1,10 +1,14 @@
 // Moniva — hulpfuncties voor de DOM (Roast & Co. stap 4 en 7)
 
-/** Een element zoeken; bestaat het niet, dan een duidelijke fout in de console. */
-export function zoek<Soort extends Element>(selector: string): Soort {
-  const element = document.querySelector<Soort>(selector);
-  if (!element) {
-    throw new Error(`Element ${selector} niet gevonden in index.html`);
+/**
+ * Een element zoeken en nakijken of het van het verwachte soort is (narrowing met instanceof).
+ * Bestaat het niet, of is het een ander soort element, dan een duidelijke fout in de console.
+ * Voorbeeld: zoek("#tx-bedrag", HTMLInputElement)
+ */
+export function zoek<Soort extends Element>(selector: string, soort: new () => Soort): Soort {
+  const element = document.querySelector(selector);
+  if (!(element instanceof soort)) {
+    throw new Error(`Element ${selector} niet gevonden in index.html, of het is geen ${soort.name}`);
   }
   return element;
 }
@@ -64,6 +68,22 @@ export function legeRegel(tekst: string, kolommen = 0): HTMLElement {
   return maak("li", "py-4 text-grijs", tekst);
 }
 
+/**
+ * Een voortgangsbalk die tot een percentage gevuld is.
+ * De vulling groeit zacht van links naar rechts (animatie "vul" in style.css).
+ * Geef een Tailwind-class voor de kleur, of een eigen kleur zoals "#285b42".
+ */
+export function maakBalk(procent: number, kleurClass: string, eigenKleur = ""): HTMLElement {
+  const balk = maak("div", "h-2 overflow-hidden rounded-full bg-papier");
+  const vulling = maak("div", `h-full origin-left rounded-full motion-safe:animate-vul ${kleurClass}`);
+  vulling.style.width = `${Math.min(procent, 100)}%`;
+  if (eigenKleur !== "") {
+    vulling.style.backgroundColor = eigenKleur;
+  }
+  balk.append(vulling);
+  return balk;
+}
+
 /* ---------- Melding rechtsonder ---------- */
 
 export type MeldingSoort = "goed" | "let-op" | "fout";
@@ -75,11 +95,11 @@ const ICONEN = {
 } as const;
 
 export function toonMelding(tekst: string, soort: MeldingSoort = "goed"): void {
-  zoek<HTMLElement>("#melding-tekst").textContent = tekst;
-  zoek<HTMLElement>("#melding-icoon").className = ICONEN[soort];
-  zoek<HTMLElement>("#melding").hidden = false;
+  zoek("#melding-tekst", HTMLElement).textContent = tekst;
+  zoek("#melding-icoon", HTMLElement).className = ICONEN[soort];
+  zoek("#melding", HTMLElement).hidden = false;
 }
 
 export function sluitMelding(): void {
-  zoek<HTMLElement>("#melding").hidden = true;
+  zoek("#melding", HTMLElement).hidden = true;
 }

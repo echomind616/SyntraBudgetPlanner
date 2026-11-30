@@ -1,14 +1,14 @@
 // Moniva — pagina Rapport: uitgaven per categorie en de laatste zes maanden
 import { maandTotalen, uitgavenPerCategorie } from "../berekeningen.ts";
 import { formatteerBedrag, formatteerMaand, huidigeMaand, verschuifMaand } from "../formatteer.ts";
-import { legeRegel, maak, zoek } from "../dom.ts";
+import { legeRegel, maak, maakBalk, zoek } from "../dom.ts";
 
-const kiesMaand = zoek<HTMLInputElement>("#ra-maand");
+const kiesMaand = zoek("#ra-maand", HTMLInputElement);
 
 function tekenCategorieen(maand: string): void {
-  const lijst = zoek<HTMLElement>("#ra-categorieen");
+  const lijst = zoek("#ra-categorieen", HTMLElement);
   lijst.replaceChildren();
-  zoek<HTMLElement>("#ra-titel").textContent = `Uitgaven per categorie · ${formatteerMaand(maand)}`;
+  zoek("#ra-titel", HTMLElement).textContent = `Uitgaven per categorie · ${formatteerMaand(maand)}`;
 
   const regels = uitgavenPerCategorie(maand);
   const totaal = regels.reduce((som, regel) => som + regel.bedragInCent, 0);
@@ -21,12 +21,7 @@ function tekenCategorieen(maand: string): void {
     const li = maak("li", "");
     const kop = maak("div", "mb-1 flex justify-between text-sm");
     kop.append(maak("span", "font-medium", regel.categorie.naam), maak("span", "text-grijs", `${formatteerBedrag(regel.bedragInCent)} · ${procent}%`));
-    const balk = maak("div", "h-2 overflow-hidden rounded-full bg-papier");
-    const vulling = maak("div", "h-full rounded-full");
-    vulling.style.width = `${procent}%`;
-    vulling.style.backgroundColor = regel.categorie.kleur;
-    balk.append(vulling);
-    li.append(kop, balk);
+    li.append(kop, maakBalk(procent, "", regel.categorie.kleur));
     lijst.append(li);
   }
   const som = maak("li", "flex justify-between border-t border-lijn pt-3 font-semibold");
@@ -35,7 +30,7 @@ function tekenCategorieen(maand: string): void {
 }
 
 function tekenMaanden(): void {
-  const tabel = zoek<HTMLElement>("#ra-maanden");
+  const tabel = zoek("#ra-maanden", HTMLElement);
   tabel.replaceChildren();
   // De klassieke for: we hebben het nummer nodig om terug te tellen (Roast & Co. 3.2)
   for (let i = 0; i < 6; i++) {

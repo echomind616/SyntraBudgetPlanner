@@ -18,6 +18,23 @@
   --color-fout: #c94b4b;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Animaties, zoals bij Finestar: inhoud schuift zacht in beeld, balken vullen zich.
+     In de HTML altijd met motion-safe: ervoor, zodat ze uit staan voor wie minder beweging vraagt. */
+  --animate-verschijn: verschijn 0.4s ease-out;
+  --animate-vul: vul 0.7s ease-out;
+
+  @keyframes verschijn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @keyframes vul {
+    from {
+      transform: scaleX(0);
+    }
+  }
 }
 
 /* Componenten die we vaak hergebruiken (met @apply) */

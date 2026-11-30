@@ -3,30 +3,30 @@ import type { Spaardoel } from "../types.ts";
 import { bewaar, gegevens, nieuwId } from "../opslag.ts";
 import { gespaard, rekeningSaldo } from "../berekeningen.ts";
 import { formatteerBedrag, formatteerDatum, naarCent, naarInvoer, vandaag } from "../formatteer.ts";
-import { maak, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
+import { maak, maakBalk, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
 
-const form = zoek<HTMLFormElement>("#sd-form");
-const veldId = zoek<HTMLInputElement>("#sd-id");
-const veldNaam = zoek<HTMLInputElement>("#sd-naam");
-const veldDoel = zoek<HTMLInputElement>("#sd-doel");
-const veldPerMaand = zoek<HTMLInputElement>("#sd-permaand");
-const veldDatum = zoek<HTMLInputElement>("#sd-datum");
-const fout = zoek<HTMLElement>("#sd-fout");
-const knop = zoek<HTMLButtonElement>("#sd-knop");
-const annuleer = zoek<HTMLButtonElement>("#sd-annuleer");
+const form = zoek("#sd-form", HTMLFormElement);
+const veldId = zoek("#sd-id", HTMLInputElement);
+const veldNaam = zoek("#sd-naam", HTMLInputElement);
+const veldDoel = zoek("#sd-doel", HTMLInputElement);
+const veldPerMaand = zoek("#sd-permaand", HTMLInputElement);
+const veldDatum = zoek("#sd-datum", HTMLInputElement);
+const fout = zoek("#sd-fout", HTMLElement);
+const knop = zoek("#sd-knop", HTMLButtonElement);
+const annuleer = zoek("#sd-annuleer", HTMLButtonElement);
 
-const bijdrageForm = zoek<HTMLFormElement>("#bd-form");
-const bijdrageDoel = zoek<HTMLSelectElement>("#bd-doel");
-const bijdrageBedrag = zoek<HTMLInputElement>("#bd-bedrag");
-const bijdrageRekening = zoek<HTMLSelectElement>("#bd-rekening");
-const bijdrageFout = zoek<HTMLElement>("#bd-fout");
+const bijdrageForm = zoek("#bd-form", HTMLFormElement);
+const bijdrageDoel = zoek("#bd-doel", HTMLSelectElement);
+const bijdrageBedrag = zoek("#bd-bedrag", HTMLInputElement);
+const bijdrageRekening = zoek("#bd-rekening", HTMLSelectElement);
+const bijdrageFout = zoek("#bd-fout", HTMLElement);
 
-const lijst = zoek<HTMLElement>("#sd-lijst");
+const lijst = zoek("#sd-lijst", HTMLElement);
 
 function maakFormulierLeeg(): void {
   form.reset();
   veldId.value = "";
-  zoek<HTMLElement>("#sd-titel").textContent = "Nieuw spaardoel";
+  zoek("#sd-titel", HTMLElement).textContent = "Nieuw spaardoel";
   knop.textContent = "Toevoegen";
   annuleer.hidden = true;
   toonFout(fout, "");
@@ -38,7 +38,7 @@ function bewerk(doel: Spaardoel): void {
   veldDoel.value = naarInvoer(doel.doelInCent);
   veldPerMaand.value = naarInvoer(doel.perMaandInCent);
   veldDatum.value = doel.streefdatum;
-  zoek<HTMLElement>("#sd-titel").textContent = "Spaardoel bewerken";
+  zoek("#sd-titel", HTMLElement).textContent = "Spaardoel bewerken";
   knop.textContent = "Wijziging bewaren";
   annuleer.hidden = false;
   veldNaam.focus();
@@ -60,10 +60,7 @@ function maakKaart(doel: Spaardoel): HTMLElement {
   const bedrag = maak("p", "mb-2", "");
   bedrag.append(maak("span", "font-display text-2xl font-bold", formatteerBedrag(opzij)), maak("span", "text-grijs", ` van ${formatteerBedrag(doel.doelInCent)}`));
 
-  const balk = maak("div", "h-2 overflow-hidden rounded-full bg-papier");
-  const vulling = maak("div", `h-full rounded-full ${bereikt ? "bg-lime" : "bg-groen"}`);
-  vulling.style.width = `${procent}%`;
-  balk.append(vulling);
+  const balk = maakBalk(procent, bereikt ? "bg-lime" : "bg-groen");
 
   const tekst = bereikt ? "Doel bereikt! 🎉" : `${procent}% · nog ${formatteerBedrag(doel.doelInCent - opzij)} · plan ${formatteerBedrag(doel.perMaandInCent)} per maand`;
   kaart.append(kop, bedrag, balk, maak("p", "mt-2 text-sm text-grijs", tekst));

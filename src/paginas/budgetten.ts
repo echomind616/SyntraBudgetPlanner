@@ -3,18 +3,18 @@ import type { Budget } from "../types.ts";
 import { bewaar, gegevens } from "../opslag.ts";
 import { budgetStatus, categorieNaam, zoekBudget } from "../berekeningen.ts";
 import { formatteerBedrag, formatteerMaand, huidigeMaand, naarCent, naarInvoer } from "../formatteer.ts";
-import { maak, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
+import { maak, maakBalk, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
 
-const form = zoek<HTMLFormElement>("#bu-form");
-const veldSleutel = zoek<HTMLInputElement>("#bu-sleutel");
-const veldCategorie = zoek<HTMLSelectElement>("#bu-categorie");
-const veldMaand = zoek<HTMLInputElement>("#bu-maand");
-const veldLimiet = zoek<HTMLInputElement>("#bu-limiet");
-const fout = zoek<HTMLElement>("#bu-fout");
-const knop = zoek<HTMLButtonElement>("#bu-knop");
-const annuleer = zoek<HTMLButtonElement>("#bu-annuleer");
-const toonMaand = zoek<HTMLInputElement>("#bu-toon-maand");
-const lijst = zoek<HTMLElement>("#bu-lijst");
+const form = zoek("#bu-form", HTMLFormElement);
+const veldSleutel = zoek("#bu-sleutel", HTMLInputElement);
+const veldCategorie = zoek("#bu-categorie", HTMLSelectElement);
+const veldMaand = zoek("#bu-maand", HTMLInputElement);
+const veldLimiet = zoek("#bu-limiet", HTMLInputElement);
+const fout = zoek("#bu-fout", HTMLElement);
+const knop = zoek("#bu-knop", HTMLButtonElement);
+const annuleer = zoek("#bu-annuleer", HTMLButtonElement);
+const toonMaand = zoek("#bu-toon-maand", HTMLInputElement);
+const lijst = zoek("#bu-lijst", HTMLElement);
 
 /** Een budget heeft geen eigen id: de sleutel is categorie + maand, bv. "4|2026-11". */
 function sleutel(budget: Budget): string {
@@ -39,7 +39,7 @@ function maakFormulierLeeg(): void {
   veldCategorie.disabled = false;
   veldMaand.disabled = false;
   veldMaand.value = toonMaand.value;
-  zoek<HTMLElement>("#bu-titel").textContent = "Nieuw budget";
+  zoek("#bu-titel", HTMLElement).textContent = "Nieuw budget";
   knop.textContent = "Toevoegen";
   annuleer.hidden = true;
   toonFout(fout, "");
@@ -53,7 +53,7 @@ function bewerk(budget: Budget): void {
   // De sleutel (categorie + maand) kan niet wijzigen, alleen de limiet
   veldCategorie.disabled = true;
   veldMaand.disabled = true;
-  zoek<HTMLElement>("#bu-titel").textContent = "Budget bewerken";
+  zoek("#bu-titel", HTMLElement).textContent = "Budget bewerken";
   knop.textContent = "Wijziging bewaren";
   annuleer.hidden = false;
   veldLimiet.focus();
@@ -70,10 +70,7 @@ function maakKaart(budget: Budget): HTMLElement {
   kop.append(titel, maak("span", `rounded-full px-3 py-1 text-xs font-bold ${stijl.badge}`, stijl.label));
 
   const bedragen = maak("p", "mb-2 font-display text-2xl font-bold", formatteerBedrag(overzicht.uitgegeven));
-  const balk = maak("div", "h-2 overflow-hidden rounded-full bg-papier");
-  const vulling = maak("div", `h-full rounded-full ${stijl.balk}`);
-  vulling.style.width = `${Math.min(overzicht.procent, 100)}%`;
-  balk.append(vulling);
+  const balk = maakBalk(overzicht.procent, stijl.balk);
 
   const voet = maak("div", "mt-3 flex items-center justify-between gap-2");
   voet.append(maak("p", "text-sm text-grijs", overzicht.tekst));

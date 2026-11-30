@@ -2,7 +2,7 @@
 import { gegevens } from "../opslag.ts";
 import { budgetStatus, categorieNaam, isInkomen, maandTotalen, nieuwsteEerst, openstaandeVasteLasten, totaalGespaard, veiligTeBesteden } from "../berekeningen.ts";
 import { formatteerBedrag, formatteerDatum, formatteerMaand, huidigeMaand } from "../formatteer.ts";
-import { legeRegel, maak, maakKnop, zoek } from "../dom.ts";
+import { legeRegel, maak, maakBalk, maakKnop, zoek } from "../dom.ts";
 import { betaalVasteLast } from "./vastelasten.ts";
 
 /** Goedemorgen, goedemiddag of goedenavond, volgens het uur. */
@@ -27,25 +27,25 @@ export function tekenOverzicht(): void {
 
   // Veilig te besteden (businessregel 2)
   const veilig = veiligTeBesteden(maand);
-  const veiligBedrag = zoek<HTMLElement>("#ov-veilig");
+  const veiligBedrag = zoek("#ov-veilig", HTMLElement);
   veiligBedrag.textContent = formatteerBedrag(veilig.bedrag);
   veiligBedrag.classList.toggle("text-red-300", veilig.bedrag < 0);
   veiligBedrag.classList.toggle("text-lime", veilig.bedrag >= 0);
-  zoek<HTMLElement>("#ov-veilig-tekst").textContent =
+  zoek("#ov-veilig-tekst", HTMLElement).textContent =
     veilig.bedrag < 0
       ? "Opgelet: je hebt te weinig geld voor je vaste lasten en je spaarplan. Vermijd extra uitgaven."
       : "Dit kan je deze maand nog uitgeven zonder je vaste lasten of spaarplan in gevaar te brengen.";
-  zoek<HTMLElement>("#ov-saldo").textContent = formatteerBedrag(veilig.saldo);
-  zoek<HTMLElement>("#ov-vastelasten").textContent = formatteerBedrag(veilig.vasteLasten);
-  zoek<HTMLElement>("#ov-sparen").textContent = formatteerBedrag(veilig.sparen);
+  zoek("#ov-saldo", HTMLElement).textContent = formatteerBedrag(veilig.saldo);
+  zoek("#ov-vastelasten", HTMLElement).textContent = formatteerBedrag(veilig.vasteLasten);
+  zoek("#ov-sparen", HTMLElement).textContent = formatteerBedrag(veilig.sparen);
 
   // Deze maand
   const totalen = maandTotalen(maand);
-  zoek<HTMLElement>("#ov-groet").textContent = `${groet()} · ${formatteerMaand(maand)}`;
-  zoek<HTMLElement>("#ov-maand").textContent = `Deze maand`;
-  zoek<HTMLElement>("#ov-inkomsten").textContent = formatteerBedrag(totalen.inkomsten);
-  zoek<HTMLElement>("#ov-uitgaven").textContent = formatteerBedrag(totalen.uitgaven);
-  zoek<HTMLElement>("#ov-gespaard").textContent = formatteerBedrag(totaalGespaard());
+  zoek("#ov-groet", HTMLElement).textContent = `${groet()} · ${formatteerMaand(maand)}`;
+  zoek("#ov-maand", HTMLElement).textContent = `Deze maand`;
+  zoek("#ov-inkomsten", HTMLElement).textContent = formatteerBedrag(totalen.inkomsten);
+  zoek("#ov-uitgaven", HTMLElement).textContent = formatteerBedrag(totalen.uitgaven);
+  zoek("#ov-gespaard", HTMLElement).textContent = formatteerBedrag(totaalGespaard());
 
   tekenBudgetWaarschuwingen(maand);
   tekenOpenstaand(maand);
@@ -54,7 +54,7 @@ export function tekenOverzicht(): void {
 
 /** Alleen de budgetten van deze maand die op 80% of meer staan (businessregel 1). */
 function tekenBudgetWaarschuwingen(maand: string): void {
-  const lijst = zoek<HTMLElement>("#ov-budgetten");
+  const lijst = zoek("#ov-budgetten", HTMLElement);
   lijst.replaceChildren();
   const waarschuwingen = gegevens.budgetten
     .filter((budget) => budget.maand === maand)
@@ -70,18 +70,14 @@ function tekenBudgetWaarschuwingen(maand: string): void {
     const li = maak("li", "");
     const kop = maak("div", "mb-1 flex justify-between text-sm");
     kop.append(maak("span", "font-semibold", categorieNaam(overzicht.budget.categorieId)), maak("span", "text-grijs", `${overzicht.procent}%`));
-    const balk = maak("div", "h-2 overflow-hidden rounded-full bg-papier");
-    const vulling = maak("div", `h-full rounded-full ${STATUS_KLEUREN[overzicht.status]}`);
-    vulling.style.width = `${Math.min(overzicht.procent, 100)}%`;
-    balk.append(vulling);
-    li.append(kop, balk, maak("p", "mt-1 text-sm text-grijs", overzicht.tekst));
+    li.append(kop, maakBalk(overzicht.procent, STATUS_KLEUREN[overzicht.status]), maak("p", "mt-1 text-sm text-grijs", overzicht.tekst));
     lijst.append(li);
   }
 }
 
 /** De vaste lasten die deze maand nog betaald moeten worden. */
 function tekenOpenstaand(maand: string): void {
-  const lijst = zoek<HTMLElement>("#ov-openstaand");
+  const lijst = zoek("#ov-openstaand", HTMLElement);
   lijst.replaceChildren();
   const openstaand = openstaandeVasteLasten(maand);
   if (openstaand.length === 0) {
@@ -101,7 +97,7 @@ function tekenOpenstaand(maand: string): void {
 
 /** De vijf nieuwste transacties. */
 function tekenLaatste(): void {
-  const lijst = zoek<HTMLElement>("#ov-laatste");
+  const lijst = zoek("#ov-laatste", HTMLElement);
   lijst.replaceChildren();
   const laatste = [...gegevens.transacties].sort(nieuwsteEerst).slice(0, 5);
   if (laatste.length === 0) {
@@ -121,7 +117,7 @@ function tekenLaatste(): void {
 
 /** Event delegation: één luisteraar voor alle knoppen "Betaald" op deze pagina. */
 export function startOverzicht(): void {
-  zoek<HTMLElement>("#ov-openstaand").addEventListener("click", (event) => {
+  zoek("#ov-openstaand", HTMLElement).addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) {
       return;
     }

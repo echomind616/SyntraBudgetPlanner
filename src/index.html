@@ -44,7 +44,7 @@
     <div class="mx-auto max-w-6xl">
 
       <!-- ============ OVERZICHT ============ -->
-      <section id="overzicht" role="tabpanel" aria-labelledby="tab-overzicht">
+      <section id="overzicht" class="motion-safe:animate-verschijn" role="tabpanel" aria-labelledby="tab-overzicht">
         <p id="ov-groet" class="eyebrow">Welkom</p>
         <h1 class="paginatitel">Je geld, onder controle.</h1>
         <p class="mt-3 mb-8 text-grijs">Wat je hebt, wat er nog moet betaald worden, en wat je veilig kan uitgeven.</p>
@@ -104,7 +104,7 @@
       </section>
 
       <!-- ============ TRANSACTIES ============ -->
-      <section id="transacties" role="tabpanel" aria-labelledby="tab-transacties" hidden>
+      <section id="transacties" class="motion-safe:animate-verschijn" role="tabpanel" aria-labelledby="tab-transacties" hidden>
         <p class="eyebrow">Inkomsten en uitgaven</p>
         <h1 class="paginatitel">Transacties</h1>
         <p class="mt-3 mb-8 text-grijs">Voeg toe, zoek en pas aan. Of het een inkomen of een uitgave is, volgt uit de categorie.</p>
@@ -179,7 +179,7 @@
       </section>
 
       <!-- ============ BUDGETTEN ============ -->
-      <section id="budgetten" role="tabpanel" aria-labelledby="tab-budgetten" hidden>
+      <section id="budgetten" class="motion-safe:animate-verschijn" role="tabpanel" aria-labelledby="tab-budgetten" hidden>
         <p class="eyebrow">Limieten per categorie</p>
         <h1 class="paginatitel">Budgetten</h1>
         <p class="mt-3 mb-8 text-grijs">Moniva waarschuwt bij 80%, bij 100% en als je erover gaat.</p>
@@ -220,7 +220,7 @@
       </section>
 
       <!-- ============ SPAARDOELEN ============ -->
-      <section id="spaardoelen" role="tabpanel" aria-labelledby="tab-spaardoelen" hidden>
+      <section id="spaardoelen" class="motion-safe:animate-verschijn" role="tabpanel" aria-labelledby="tab-spaardoelen" hidden>
         <p class="eyebrow">Sparen voor wat belangrijk is</p>
         <h1 class="paginatitel">Spaardoelen</h1>
         <p class="mt-3 mb-8 text-grijs">Een bijdrage gaat van je rekening naar het spaardoel.</p>
@@ -281,7 +281,7 @@
       </section>
 
       <!-- ============ VASTE LASTEN ============ -->
-      <section id="vastelasten" role="tabpanel" aria-labelledby="tab-vastelasten" hidden>
+      <section id="vastelasten" class="motion-safe:animate-verschijn" role="tabpanel" aria-labelledby="tab-vastelasten" hidden>
         <p class="eyebrow">Elke maand terug</p>
         <h1 class="paginatitel">Vaste lasten</h1>
         <p class="mt-3 mb-8 text-grijs">Klik op <strong>Betaald</strong> om de betaling als uitgave te boeken.</p>
@@ -337,7 +337,7 @@
       </section>
 
       <!-- ============ RAPPORT ============ -->
-      <section id="rapport" role="tabpanel" aria-labelledby="tab-rapport" hidden>
+      <section id="rapport" class="motion-safe:animate-verschijn" role="tabpanel" aria-labelledby="tab-rapport" hidden>
         <p class="eyebrow">Cijfers uit je eigen gegevens</p>
         <h1 class="paginatitel">Rapport</h1>
         <p class="mt-3 mb-8 text-grijs">Kies een maand om te zien waar je geld naartoe ging.</p>
@@ -367,7 +367,7 @@
       </section>
 
       <!-- ============ BEHEER ============ -->
-      <section id="beheer" role="tabpanel" aria-labelledby="tab-beheer" hidden>
+      <section id="beheer" class="motion-safe:animate-verschijn" role="tabpanel" aria-labelledby="tab-beheer" hidden>
         <p class="eyebrow">Instellingen</p>
         <h1 class="paginatitel">Beheer</h1>
         <p class="mt-3 mb-8 text-grijs">Categorieën, rekeningen en de demogegevens.</p>
@@ -436,7 +436,7 @@
   </main>
 
   <!-- ============ MELDING (rechtsonder) ============ -->
-  <div id="melding" class="fixed right-4 bottom-4 left-4 z-50 flex items-start gap-3 rounded-xl bg-nacht px-4 py-3 text-white shadow-2xl sm:left-auto sm:w-96" role="status" hidden>
+  <div id="melding" class="fixed right-4 bottom-4 left-4 z-50 flex items-start gap-3 rounded-xl bg-nacht px-4 py-3 text-white shadow-2xl sm:left-auto sm:w-96 motion-safe:animate-verschijn" role="status" hidden>
     <i id="melding-icoon" class="bi bi-check-circle-fill text-lime" aria-hidden="true"></i>
     <p id="melding-tekst" class="flex-1 text-sm"></p>
     <button id="melding-sluit" type="button" class="text-white/60 hover:text-white" aria-label="Melding sluiten"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
