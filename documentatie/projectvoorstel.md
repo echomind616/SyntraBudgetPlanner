@@ -56,6 +56,7 @@ Genormaliseerd van een kasboek en een spaarboekje tot **3NV**, zoals in de werkb
 | oranje accent | groen en lime |
 | pill-knoppen, dunne randen | idem, met Tailwind-componenten `.btn` en `.kaart` |
 | hover-overgangen | `transition` op knoppen en tabs |
+| inhoud die in beeld schuift bij het scrollen | een paneel schuift zacht in beeld bij het openen van een tab; voortgangsbalken vullen zich (uit bij *minder beweging*) |
 
 ## 7. Publicatie en budget
 GitHub Pages, totaal **€0** (zie de technische documentatie).

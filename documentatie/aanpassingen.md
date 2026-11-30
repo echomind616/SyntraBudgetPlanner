@@ -18,7 +18,7 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 | hash-router (`location.hash`, `hashchange`) | **tabs** met `role="tab"`, `aria-controls` en `hidden` (Roast & Co. 4.2) |
 | Bootstrap-modals voor formulieren | **formulieren in de pagina zelf**; bewerken vult hetzelfde formulier |
 | Bootstrap-toasts | één **meldingsvak** met `hidden` en `textContent` |
-| `requestAnimationFrame`, `IntersectionObserver`, parallax, count-up | geen animaties, alleen Tailwind-`transition` bij hover |
+| `requestAnimationFrame`, `IntersectionObserver`, parallax, count-up | geen JavaScript-animaties: Tailwind-`transition` bij hover en twee kleine CSS-animaties (`@keyframes`) voor de panelen en de voortgangsbalken |
 | `Intl.NumberFormat`, `toLocaleDateString` | eigen `formatteerBedrag()` en `formatteerDatum()` (zoals `formatteerPrijs` in 3.4) |
 | `Store`-objecten met `listeners`, `Object.fromEntries`, `FormData` | gewone functies, `querySelector`, `.value` |
 | `escapeHtml` met `innerHTML` | **`textContent` en `createElement`** voor alles wat de gebruiker typt (4.4) |

@@ -62,6 +62,8 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | R4 | `npm run build` | Geen TypeScript-fouten | Gelukt | ✅ |
 | R5 | Herladen | Gegevens blijven (localStorage) | | ⏳ |
 | R6 | Online versie (GitHub Pages) | Werkt zoals lokaal | | ⏳ |
+| R7 | Kapotte gegevens in localStorage (3 foute transacties, budget met limiet 0, `vasteLasten` geen lijst) | App blijft werken, foute records vallen weg | Overzicht getekend, console leeg | ✅ |
+| R8 | *Minder beweging* aan in het besturingssysteem | Geen animaties | | ⏳ |
 
 ## 8. Database (PostgreSQL 18)
 | # | Test | Verwacht | Resultaat | Status |
@@ -75,3 +77,5 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | D7 | Gebruikte categorie verwijderen | FOREIGN KEY-fout | `budget_categorienr_fkey` | ✅ |
 | D8 | Vaste last op dag 31 | CHECK-fout | `vaste_last_dag_check` | ✅ |
 | D9 | Op de laptop van cursist 2 | Zelfde resultaten | | ⏳ |
+| D10 | Budget met maand `banaan!` | CHECK-fout | `budget_maand_check` | ✅ |
+| D11 | Categorie met kleur `rood` | CHECK-fout | `categorie_kleur_check` | ✅ |

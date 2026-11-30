@@ -17,7 +17,7 @@
 | PostgreSQL | afzonderlijke database | lessen databanken |
 | Normaliseren tot 3NV + ERD | gegevensmodel | Opdracht 2 (werkbon) |
 
-**Bewust niet gebruikt** (nog niet gezien): React, Bootstrap CSS, `fetch`/API, grafiekbibliotheken, animatiebibliotheken, klassen voor de UI, generics buiten `querySelector<…>`, databasetriggers en -views.
+**Bewust niet gebruikt** (nog niet gezien): React, Bootstrap CSS, `fetch`/API, grafiekbibliotheken, animatiebibliotheken, klassen voor de UI, generics buiten de hulpfunctie `zoek()`, databasetriggers en -views.
 
 ## 2. Mappenstructuur
 
@@ -48,7 +48,7 @@ De knoppen in de zijbalk hebben `role="tab"` en `aria-controls="…"`. Bij een k
 
 ### Gegevens
 - `opslag.ts` heeft één object `gegevens` met zeven lijsten, dezelfde als de zeven tabellen van de database.
-- Bij het starten: `JSON.parse(localStorage.getItem(...))` als `unknown`, nagekeken met de type predicate `isGegevens`. Is er niets of iets onleesbaars, dan worden de demogegevens geladen.
+- Bij het starten: `JSON.parse(localStorage.getItem(...))` als `unknown`, daarna wordt elke lijst gefilterd met haar eigen type guard (`isRekening`, `isTransactie`, … zie TypeScript 7.3 en 7.5). Een record dat niet klopt, valt weg; de rest blijft. Is er niets of iets onleesbaars, dan worden de demogegevens geladen. Getest: met drie kapotte transacties in localStorage blijft de app werken, zonder fouten in de console.
 - Na elke wijziging: `bewaar()` → `JSON.stringify` → `localStorage`.
 - Bedragen staan in **cent** (`bedragInCent: 1250`), zoals `prijsInCent` in de TypeScript-cursus. Zo zijn er geen afrondingsfouten. Pas bij het tonen wordt het `€12,50`.
 
@@ -58,6 +58,12 @@ Elke pagina in `src/paginas/` heeft twee functies:
 - `teken…()`: tekent de lijst opnieuw uit de gegevens. Eerst de gegevens wijzigen, dan opnieuw tekenen (Roast & Co. 4.3).
 
 Toevoegen en bewerken gebruiken hetzelfde formulier. Bij *bewerken* worden de velden ingevuld en komt het id in een verborgen veld. Is dat veld leeg, dan is het een nieuw item.
+
+### Elementen zoeken
+`zoek("#tx-bedrag", HTMLInputElement)` in `dom.ts` zoekt een element en kijkt met `instanceof` na of het van het verwachte soort is (narrowing, TypeScript hoofdstuk 6). Ontbreekt het element of is het een ander soort, dan staat er een duidelijke fout in de console.
+
+### Animaties
+Twee kleine animaties in `style.css` (`@keyframes` in `@theme`), zonder JavaScript: een paneel schuift zacht in beeld als je een tab opent (`animate-verschijn`), en de voortgangsbalken vullen zich (`animate-vul`, via de hulpfunctie `maakBalk()` in `dom.ts`). In de HTML staat er altijd `motion-safe:` voor, zodat ze uit staan voor wie in het besturingssysteem minder beweging vraagt.
 
 ### Veiligheid
 Alles wat een gebruiker typt, komt via `textContent` of `createElement` op de pagina, nooit via `innerHTML` (Roast & Co. 4.4, XSS). Getest: `<b>test</b>` verschijnt letterlijk.
@@ -124,7 +130,7 @@ erDiagram
 ### Integriteit
 - **PRIMARY KEY:** op elke tabel. BUDGET heeft een samengestelde sleutel (categorienr + maand): één budget per categorie per maand.
 - **FOREIGN KEY:** 8 relaties. Een categorie of rekening die nog gebruikt wordt, kan niet verwijderd worden. De app doet hetzelfde met een melding.
-- **NOT NULL, UNIQUE en CHECK:** bedragen > 0, dag tussen 1 en 28, soort is `inkomen` of `uitgave`.
+- **NOT NULL, UNIQUE en CHECK:** bedragen > 0, dag tussen 1 en 28, soort is `inkomen` of `uitgave`, een maand heeft de vorm `2026-11` en een kleur de vorm `#285b42` (patroon met de operator `~`).
 
 ### App ↔ database
 | App (`types.ts`) | Database |
@@ -149,5 +155,6 @@ Zie de [README](../README.md): `npm install`, `npm run dev`, de database met `ps
 - Gegevens staan alleen in de browser van de gebruiker (andere browser = andere gegevens).
 - Geen login (de opdracht laat simuleren toe; er is één fictieve gebruiker).
 - Alleen maandelijkse vaste lasten, op dag 1 tot 28.
+- De database controleert niet of een spaarbijdrage groter is dan het saldo van de rekening, en niet of de betaling van een vaste last een uitgavencategorie heeft. Dat kan niet met een gewone CHECK (het gaat over meerdere tabellen); de app controleert het wel.
 - Bedragen worden zonder duizendtalpunt getoond (€1610,09).
 - De demogegevens in de app zijn relatief ("deze maand"); de SQL-testgegevens hebben vaste datums (oktober–november 2026).
