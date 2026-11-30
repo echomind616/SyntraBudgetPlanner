@@ -64,9 +64,9 @@ const RecurringPage = {
         .sort((a, b) => Number(b.active) - Number(a.active) || a.nextDueDate.localeCompare(b.nextDueDate));
 
       root.querySelector("#recurringTable").innerHTML = list.length
-        ? `<table class="table-mv responsive">
+        ? `<div class="table-scroll"><table class="table-mv responsive">
             <thead><tr><th>Naam</th><th>Categorie</th><th>Volgende vervaldag</th><th>Frequentie</th><th class="text-end">Bedrag</th><th>Status</th><th><span class="visually-hidden">Acties</span></th></tr></thead>
-            <tbody>${list.map(RecurringPage.row).join("")}</tbody></table>`
+            <tbody>${list.map(RecurringPage.row).join("")}</tbody></table></div>`
         : UI.emptyState("Niets gevonden", "Geen vaste lasten die aan je zoekopdracht voldoen.");
 
       root.querySelectorAll("[data-pay]").forEach((b) => b.addEventListener("click", () => RecurringPage.pay(b.dataset.pay)));

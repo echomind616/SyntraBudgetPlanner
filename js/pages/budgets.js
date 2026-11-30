@@ -109,13 +109,13 @@ const BudgetsPage = {
   },
 
   compareTable(statuses) {
-    return `<table class="table-mv">
+    return `<div class="table-scroll"><table class="table-mv">
       <thead><tr><th>Categorie</th><th class="text-end">Budget</th><th class="text-end">Uitgegeven</th><th class="text-end">Verschil</th></tr></thead>
       <tbody>${statuses
         .map(
           (s) => `<tr><td>${UI.categoryChip(s.budget.categoryId)}</td><td class="text-end tabular">${Utils.formatEUR(s.limit)}</td><td class="text-end tabular">${Utils.formatEUR(s.spent)}</td><td class="text-end tabular ${s.remaining < 0 ? "text-danger fw-semibold" : "text-success"}">${Utils.formatSigned(s.remaining)}</td></tr>`
         )
-        .join("")}</tbody></table>`;
+        .join("")}</tbody></table></div>`;
   },
 
   openForm(existing = null) {

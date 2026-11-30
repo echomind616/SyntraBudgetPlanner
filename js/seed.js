@@ -25,7 +25,7 @@ const Seed = {
     const user = { id: "usr-1", name: "Lotte Vermeulen", email: "lotte.vermeulen@voorbeeld.be", createdAt: Utils.monthStart(firstMonth) };
 
     const accounts = [
-      { id: "acc-zicht", name: "Zichtrekening", type: "betaalrekening", initialBalance: 1450, currency: "EUR", active: true },
+      { id: "acc-zicht", name: "Zichtrekening", type: "betaalrekening", initialBalance: 420, currency: "EUR", active: true },
       { id: "acc-spaar", name: "Spaarrekening", type: "spaarrekening", initialBalance: 2400, currency: "EUR", active: true },
       { id: "acc-cash", name: "Portemonnee", type: "cash", initialBalance: 80, currency: "EUR", active: true },
     ];
@@ -87,7 +87,7 @@ const Seed = {
       const month = Utils.shiftMonthKey(currentMonth, offset);
       const day = (d) => `${month}-${String(d).padStart(2, "0")}`;
 
-      addTx({ type: "inkomen", description: "Loon", amount: 2150, categoryId: "cat-loon", date: day(1), paymentMethod: "overschrijving" });
+      addTx({ type: "inkomen", description: "Loon", amount: 1890, categoryId: "cat-loon", date: day(1), paymentMethod: "overschrijving" });
       if (offset % 2 === 0) {
         addTx({ type: "inkomen", description: "Freelance webdesign", amount: between(150, 320), categoryId: "cat-bijverdienste", date: day(18), paymentMethod: "overschrijving" });
       }

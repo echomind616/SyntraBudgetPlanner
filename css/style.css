@@ -780,7 +780,7 @@ body.sidebar-collapsed .nav-link-mv { justify-content: center; }
   .table-mv.responsive td.cell-main { grid-column: 1; }
   .table-mv.responsive td.cell-amount { grid-column: 2; grid-row: 1; text-align: right; }
   .table-mv.responsive td.cell-meta { grid-column: 1; font-size: 0.8rem; color: var(--mv-muted); }
-  .table-mv.responsive td.cell-actions { grid-column: 2; grid-row: 2 / span 2; text-align: right; }
+  .table-mv.responsive td.cell-actions { grid-column: 1 / -1; text-align: left; padding-top: 0.35rem; }
   .table-mv.responsive tbody tr:hover { background: transparent; }
 }
 
@@ -789,3 +789,16 @@ body.sidebar-collapsed .nav-link-mv { justify-content: center; }
   .type-switch label { font-size: 0.8rem; }
   .card-mv { padding: 1.1rem; }
 }
+
+/* ---------- Extra: scrollende tabellen & zijbalk-scrollbar ---------- */
+.table-scroll { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll .table-mv td, .table-scroll .table-mv th { white-space: nowrap; }
+.table-scroll .table-mv td.cell-main { white-space: normal; }
+.sidebar-nav { scrollbar-width: thin; scrollbar-color: rgba(243, 245, 240, 0.15) transparent; }
+.min-w-0 { min-width: 0; }
+@media (max-width: 767.98px) {
+  .table-mv.responsive, .table-mv.responsive tbody { display: block; width: 100%; }
+  .table-scroll .table-mv td { white-space: normal; }
+}
+.no-anim .reveal { animation: none; }
+@media (max-width: 1399.98px) { .dash-table .col-account { display: none; } }

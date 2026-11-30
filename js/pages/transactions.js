@@ -122,7 +122,7 @@ const TransactionsPage = {
         </td>
         <td data-hide-mobile>${category}</td>
         <td class="cell-meta tabular">${Utils.formatDate(t.date)}<span class="d-md-none"> · ${Utils.escapeHtml(isTransfer ? "Overschrijving" : Store.categoryName(t.categoryId))}</span></td>
-        <td data-hide-mobile class="small">${Utils.escapeHtml(account)}</td>
+        <td data-hide-mobile class="small col-account">${Utils.escapeHtml(account)}</td>
         <td class="cell-amount text-end tabular ${amountClass}">${amount}</td>
         <td data-hide-mobile>${status}</td>
         ${withActions ? `<td class="cell-actions text-end text-nowrap">
@@ -191,7 +191,7 @@ const TransactionsPage = {
       root.querySelector("#resultCount").textContent = `${list.length} transactie(s) · inkomsten ${Utils.formatEUR(income)} · uitgaven ${Utils.formatEUR(expense)}`;
       const arrow = (key) => (f.sort === key ? `<i class="bi bi-arrow-${f.direction === "asc" ? "up" : "down"}"></i>` : `<i class="bi bi-arrow-down-up opacity-50"></i>`);
       root.querySelector("#txTable").innerHTML = list.length
-        ? `<table class="table-mv responsive">
+        ? `<div class="table-scroll"><table class="table-mv responsive">
              <thead><tr>
                <th>Omschrijving</th><th>Categorie</th>
                <th class="sortable" data-sort="date" tabindex="0">Datum ${arrow("date")}</th>
@@ -200,7 +200,7 @@ const TransactionsPage = {
                <th>Status</th><th><span class="visually-hidden">Acties</span></th>
              </tr></thead>
              <tbody>${list.map((t) => TransactionsPage.row(t)).join("")}</tbody>
-           </table>`
+           </table></div>`
         : UI.emptyState("Geen resultaten", "Er zijn geen transacties die aan je zoekopdracht of filters voldoen.");
 
       root.querySelectorAll("[data-sort]").forEach((th) => {

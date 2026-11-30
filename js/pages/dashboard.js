@@ -209,7 +209,7 @@ Pages.overzicht = {
           <h3 class="card-mv-title">Recente transacties</h3>
           <a href="#transacties" class="small">Alles bekijken →</a>
         </div>
-        ${latest.length ? `<table class="table-mv responsive"><thead><tr><th>Omschrijving</th><th>Categorie</th><th>Datum</th><th>Rekening</th><th class="text-end">Bedrag</th><th>Status</th></tr></thead><tbody>${latest.map((t) => TransactionsPage.row(t, false)).join("")}</tbody></table>` : UI.emptyState("Leeg", "Nog geen transacties.")}
+        ${latest.length ? `<div class="table-scroll"><table class="table-mv responsive dash-table"><thead><tr><th>Omschrijving</th><th>Categorie</th><th>Datum</th><th class="col-account">Rekening</th><th class="text-end">Bedrag</th><th>Status</th></tr></thead><tbody>${latest.map((t) => TransactionsPage.row(t, false)).join("")}</tbody></table></div>` : UI.emptyState("Leeg", "Nog geen transacties.")}
       </div>`;
   },
 

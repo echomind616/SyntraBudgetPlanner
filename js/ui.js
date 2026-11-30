@@ -218,7 +218,7 @@ const UI = {
     const showEvery = points.length > 14 ? Math.ceil(points.length / 8) : 1;
 
     let grid = "";
-    const ticks = 4;
+    const ticks = 5;
     for (let i = 0; i <= ticks; i++) {
       const value = bottom + ((top - bottom) / ticks) * i;
       const yy = y(value);

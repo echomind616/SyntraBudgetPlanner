@@ -56,7 +56,7 @@ const App = {
     try {
       main.innerHTML = "";
       const wrapper = document.createElement("div");
-      if (isNavigation) wrapper.className = "page-enter";
+      wrapper.className = isNavigation ? "page-enter" : "no-anim";
       main.appendChild(wrapper);
       page.render(wrapper, isNavigation);
       if (isNavigation) UI.animate(wrapper);
