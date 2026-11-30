@@ -1,0 +1,68 @@
+# Overzicht van de aanpassingen
+
+De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie is herschreven met enkel de leerstof uit **Roast & Co. (stap 1–7)** en **TypeScript (hoofdstuk 1–8)**. De database volgt de **ERD-opzet van Opdracht 2 (werkbon)**.
+
+## 1. Technologie
+| Was | Is nu | Waarom |
+|---|---|---|
+| Bootstrap 5 (CSS, modals, toasts) | **Tailwind CSS 4.3.3** met `@theme`, `@layer components` en `@apply` | Roast & Co. stap 1–2 |
+| Bootstrap Icons via CDN | **Bootstrap Icons 1.13.1 als npm-pakket** | Roast & Co. stap 6 |
+| gewone JavaScript-bestanden met `<script>` | **TypeScript-modules** met `import`/`export` | Roast & Co. stap 5 en 7 |
+| openen met Live Server | **Vite**: `npm run dev` en `npm run build` | Roast & Co. stap 6 |
+| — | **tsconfig.json** streng (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) | TypeScript H2 |
+
+## 2. Code die we niet gezien hebben: verwijderd of vervangen
+| Verwijderd | Vervangen door |
+|---|---|
+| zelfgemaakte SVG-grafiek | balkjes met een `div` en `style.width` |
+| hash-router (`location.hash`, `hashchange`) | **tabs** met `role="tab"`, `aria-controls` en `hidden` (Roast & Co. 4.2) |
+| Bootstrap-modals voor formulieren | **formulieren in de pagina zelf**; bewerken vult hetzelfde formulier |
+| Bootstrap-toasts | één **meldingsvak** met `hidden` en `textContent` |
+| `requestAnimationFrame`, `IntersectionObserver`, parallax, count-up | geen animaties, alleen Tailwind-`transition` bij hover |
+| `Intl.NumberFormat`, `toLocaleDateString` | eigen `formatteerBedrag()` en `formatteerDatum()` (zoals `formatteerPrijs` in 3.4) |
+| `Store`-objecten met `listeners`, `Object.fromEntries`, `FormData` | gewone functies, `querySelector`, `.value` |
+| `escapeHtml` met `innerHTML` | **`textContent` en `createElement`** voor alles wat de gebruiker typt (4.4) |
+| landingspagina met scroll-animaties | weggelaten: de app opent meteen op het overzicht |
+| bedragen als kommagetallen | **bedragen in cent** (`bedragInCent`), zoals `prijsInCent` in de TS-cursus |
+
+## 3. Eenvoudiger en overzichtelijker
+- **Eén pagina, 7 tabbladen** in plaats van 10 schermen: Overzicht, Transacties, Budgetten, Spaardoelen, Vaste lasten, Rapport, Beheer. Categorieën, rekeningen en instellingen zitten samen in *Beheer*; *Profiel* is weg.
+- **Dashboard veel eenvoudiger:**
+  - Eén grote kaart "Veilig te besteden" met de berekening in drie regels.
+  - Eén kaart "Deze maand": inkomsten, uitgaven en totaal gespaard.
+  - Alleen budgetten die **aandacht vragen** (≥ 80%), niet allemaal.
+  - Alleen vaste lasten die **nog betaald moeten worden**, met de knop "Betaald".
+  - De 5 laatste transacties.
+  - Weg: grafiek, vergelijking met vorige maand in procent, uitgaven per categorie (staat nu in *Rapport*).
+- **Formulier links, lijst rechts** op elke pagina: altijd zichtbaar, geen pop-ups.
+- **Vaste lasten zijn alleen nog maandelijks** (dag 1 tot 28). "Betaald" boekt een uitgave; er is geen ingewikkelde vervaldatum-logica meer.
+- **Overschrijvingen tussen rekeningen weg.** Spaargeld gaat via *spaarbijdragen* naar een spaardoel.
+- **Veilig te besteden** heeft nog drie delen: saldo − openstaande vaste lasten − nog te sparen. De "budgetreserveringen" zijn weg, want die waren moeilijk uit te leggen.
+- **Instellingen** (drempel 80%, horizon 30 dagen) zijn vaste waarden geworden.
+
+## 4. Database (volgens de ERD-opzet van de les)
+| Was | Is nu |
+|---|---|
+| Engelse tabelnamen (`users`, `transactions` …) | **Nederlandse namen** zoals in 3NV: `rekening`, `categorie`, `transactie`, `budget`, `vaste_last`, `spaardoel`, `spaarbijdrage` |
+| 8 tabellen, met `users` | **7 tabellen**: er is maar één (gesimuleerde) gebruiker |
+| `transaction_type` in de transactie | weg: **de soort volgt uit de categorie** (anders een omweg → schending van 3NV) |
+| budget met eigen id | **samengestelde sleutel** `(categorienr, maand)`, zoals WERKBONREGEL |
+| triggers, views, CTE's, `FILTER`, identity-kolommen | weg: enkel `CREATE TABLE`, `PRIMARY KEY`, `REFERENCES`, `NOT NULL`, `UNIQUE`, `CHECK`, `INSERT`, `SELECT … JOIN … GROUP BY` |
+| generatorscript in JavaScript | weg: `seed.sql` is gewone SQL |
+| — | **`Moniva_normalisatie.xlsx`**: Starttabel → 0NV → 1NV → 2NV → 3NV → ERD, in dezelfde opbouw als `Opdracht2_Werkbon_oplossing.xlsx` |
+
+## 5. Mappen en bestanden
+| Was | Is nu |
+|---|---|
+| `app.html` + `index.html` (landingspagina) | **`index.html`** (de app) |
+| `css/`, `js/`, `js/pages/` | **`src/`** en **`src/paginas/`** (TypeScript) |
+| `docs/` = documentatie | **`documentatie/`**; `docs/` is nu de gebouwde site voor GitHub Pages |
+| `assets/favicon.svg` | `public/favicon.svg` (zo verwacht Vite het) |
+
+## 6. Wat je zelf nog moet doen
+1. `npm install` op beide laptops (Node.js LTS nodig).
+2. Starten met `npm run dev` (Live Server werkt niet meer).
+3. GitHub Pages instellen: **Settings → Pages → `main` / `/docs`**.
+4. De ⏳-tests in het [testplan](testplan.md) uitvoeren, ook op de laptop van Angel.
+5. De taakverdeling in het [projectvoorstel](projectvoorstel.md) aanpassen.
+6. **Nakijken** of jullie in de les PostgreSQL gebruikten (op deze computer staat PostgreSQL 18 met de pagila-voorbeelddatabase). Werkten jullie met MySQL, dan moeten enkele details in de SQL aangepast worden.
