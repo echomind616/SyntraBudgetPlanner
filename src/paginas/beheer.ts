@@ -1,6 +1,6 @@
 // Moniva — pagina Beheer: categorieën, rekeningen en de demogegevens
 import type { RekeningType, Soort } from "../types.ts";
-import { bewaar, gegevens, herstelDemo, nieuwId } from "../opslag.ts";
+import { bewaar, gegevens, herstelDemo, nieuwId, wisAlles } from "../opslag.ts";
 import { rekeningSaldo } from "../berekeningen.ts";
 import { formatteerBedrag, formatteerMaand, naarCent, naarInvoer } from "../formatteer.ts";
 import { maak, maakKnop, toonFout, toonMelding, zoek } from "../dom.ts";
@@ -272,6 +272,16 @@ export function startBeheer(): void {
       herstelDemo();
       tekenBeheer();
       toonMelding("De demogegevens zijn hersteld.");
+    }
+  });
+
+  zoek("#alles-wissen", HTMLButtonElement).addEventListener("click", () => {
+    if (confirm("Alle gegevens wissen? Rekeningen, categorieën, transacties, budgetten, spaardoelen en vaste lasten verdwijnen. Dit kan je niet ongedaan maken.")) {
+      wisAlles();
+      caLeeg();
+      reLeeg();
+      tekenBeheer();
+      toonMelding("Alles is gewist. Maak eerst een rekening en een categorie aan.");
     }
   });
 }

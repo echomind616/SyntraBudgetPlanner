@@ -109,14 +109,23 @@ export function bewaar(): void {
 
 /** Alles terugzetten naar de demogegevens. */
 export function herstelDemo(): void {
-  const demo = maakStartgegevens();
-  gegevens.rekeningen = demo.rekeningen;
-  gegevens.categorieen = demo.categorieen;
-  gegevens.transacties = demo.transacties;
-  gegevens.budgetten = demo.budgetten;
-  gegevens.spaardoelen = demo.spaardoelen;
-  gegevens.spaarbijdragen = demo.spaarbijdragen;
-  gegevens.vasteLasten = demo.vasteLasten;
+  vervang(maakStartgegevens());
+}
+
+/** Alles wissen: een lege app, om er je eigen gegevens in te zetten. */
+export function wisAlles(): void {
+  vervang({ rekeningen: [], categorieen: [], transacties: [], budgetten: [], spaardoelen: [], spaarbijdragen: [], vasteLasten: [] });
+}
+
+/** Alle lijsten vervangen en bewaren. Het object `gegevens` zelf blijft hetzelfde, want elke pagina gebruikt het. */
+function vervang(nieuw: Gegevens): void {
+  gegevens.rekeningen = nieuw.rekeningen;
+  gegevens.categorieen = nieuw.categorieen;
+  gegevens.transacties = nieuw.transacties;
+  gegevens.budgetten = nieuw.budgetten;
+  gegevens.spaardoelen = nieuw.spaardoelen;
+  gegevens.spaarbijdragen = nieuw.spaarbijdragen;
+  gegevens.vasteLasten = nieuw.vasteLasten;
   bewaar();
 }
 
