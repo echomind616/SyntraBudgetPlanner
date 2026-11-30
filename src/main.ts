@@ -8,6 +8,7 @@ import { startSpaardoelen, tekenSpaardoelen } from "./paginas/spaardoelen.ts";
 import { startVasteLasten, tekenVasteLasten } from "./paginas/vastelasten.ts";
 import { startRapport, tekenRapport } from "./paginas/rapport.ts";
 import { startBeheer, tekenBeheer } from "./paginas/beheer.ts";
+import { tekenLanding } from "./paginas/landing.ts";
 
 /** Bij elke pagina: het id van het paneel en de functie die het tekent. */
 const paginas = [
@@ -19,6 +20,24 @@ const paginas = [
   { id: "rapport", teken: tekenRapport },
   { id: "beheer", teken: tekenBeheer },
 ];
+
+/* ---------- Startpagina of app ----------
+   Beide staan in index.html; er is er altijd maar één zichtbaar (attribuut hidden). */
+
+const landing = zoek("#landing", HTMLElement);
+const app = zoek("#app", HTMLElement);
+
+function toonLanding(): void {
+  tekenLanding();
+  app.hidden = true;
+  landing.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+function toonApp(): void {
+  landing.hidden = true;
+  app.hidden = false;
+}
 
 /* ---------- Het hamburgermenu (Roast & Co. 4.1) ---------- */
 
@@ -61,15 +80,23 @@ for (const tab of tabs) {
   });
 }
 
-// Knoppen elders op de pagina die een tab openen, bv. "Transactie toevoegen" op het overzicht
+// Knoppen elders op de pagina die een tab openen, bv. "Open de app" op de startpagina
+// of "Transactie toevoegen" op het overzicht
 document.addEventListener("click", (event) => {
   if (!(event.target instanceof Element)) {
     return;
   }
   const knop = event.target.closest<HTMLElement>("[data-open-tab]");
   if (knop) {
+    toonApp();
     openPagina(knop.dataset.openTab ?? "overzicht");
   }
+});
+
+// Het logo in de zijbalk brengt je terug naar de startpagina
+zoek("#naar-landing", HTMLAnchorElement).addEventListener("click", (event) => {
+  event.preventDefault();
+  toonLanding();
 });
 
 zoek("#melding-sluit", HTMLButtonElement).addEventListener("click", sluitMelding);
@@ -84,3 +111,4 @@ startVasteLasten();
 startRapport();
 startBeheer();
 openPagina("overzicht");
+toonLanding();
