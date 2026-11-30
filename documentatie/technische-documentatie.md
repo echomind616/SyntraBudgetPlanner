@@ -22,7 +22,7 @@
 ## 2. Mappenstructuur
 
 ```
-index.html               de enige pagina: zijbalk met tabs + 7 panelen
+src/index.html           de bron van de enige pagina: zijbalk met tabs + 7 panelen
 src/
   main.ts                start: stijl inladen, hamburgermenu, tabs, pagina's starten
   style.css              Tailwind: @theme (kleuren, lettertypes) en componenten (.btn, .kaart, .veld, .tab …)
@@ -38,7 +38,7 @@ src/
 database/
   schema.sql  seed.sql  queries.sql  Moniva_normalisatie.xlsx
 documentatie/
-docs/                    gebouwde site voor GitHub Pages (niet zelf aanpassen)
+index.html, assets/      gebouwde site (Live Server en GitHub Pages), gemaakt door Vite: niet zelf aanpassen
 ```
 
 ## 3. Hoe de app werkt
@@ -135,7 +135,7 @@ Zie de [README](../README.md): `npm install`, `npm run dev`, de database met `ps
 ## 7. Publicatie en kosten
 | Dienst | Kost | Opmerking |
 |---|---|---|
-| GitHub + GitHub Pages | €0 | publieke repository; de map `docs/` op `main` wordt de website |
+| GitHub + GitHub Pages | €0 | publieke repository; `index.html` en `assets/` in de hoofdmap van `main` vormen de website |
 | npm-pakketten (Vite, TypeScript, Tailwind, Bootstrap Icons) | €0 | open source |
 | Google Fonts | €0 | Space Grotesk en Inter |
 | PostgreSQL, pgAdmin, VS Code, Node | €0 | lokaal |

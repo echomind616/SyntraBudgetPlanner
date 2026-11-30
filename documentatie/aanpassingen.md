@@ -8,7 +8,7 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 | Bootstrap 5 (CSS, modals, toasts) | **Tailwind CSS 4.3.3** met `@theme`, `@layer components` en `@apply` | Roast & Co. stap 1–2 |
 | Bootstrap Icons via CDN | **Bootstrap Icons 1.13.1 als npm-pakket** | Roast & Co. stap 6 |
 | gewone JavaScript-bestanden met `<script>` | **TypeScript-modules** met `import`/`export` | Roast & Co. stap 5 en 7 |
-| openen met Live Server | **Vite**: `npm run dev` en `npm run build` | Roast & Co. stap 6 |
+| openen met Live Server | **nog steeds Live Server** op `index.html`, maar de code staat in `src/` en Vite bouwt ze (`npm run watch`) | Roast & Co. stap 6 |
 | — | **tsconfig.json** streng (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) | TypeScript H2 |
 
 ## 2. Code die we niet gezien hebben: verwijderd of vervangen
@@ -54,15 +54,15 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 ## 5. Mappen en bestanden
 | Was | Is nu |
 |---|---|
-| `app.html` + `index.html` (landingspagina) | **`index.html`** (de app) |
+| `app.html` + `index.html` (landingspagina) | **`src/index.html`** (bron) → gebouwd naar **`index.html`** in de hoofdmap |
 | `css/`, `js/`, `js/pages/` | **`src/`** en **`src/paginas/`** (TypeScript) |
-| `docs/` = documentatie | **`documentatie/`**; `docs/` is nu de gebouwde site voor GitHub Pages |
+| `docs/` = documentatie | **`documentatie/`** |
 | `assets/favicon.svg` | `public/favicon.svg` (zo verwacht Vite het) |
 
 ## 6. Wat je zelf nog moet doen
 1. `npm install` op beide laptops (Node.js LTS nodig).
-2. Starten met `npm run dev` (Live Server werkt niet meer).
-3. GitHub Pages instellen: **Settings → Pages → `main` / `/docs`**.
+2. Bekijken met Live Server op `index.html`; tijdens het aanpassen `npm run watch` laten draaien.
+3. GitHub Pages instellen: **Settings → Pages → `main` / `(root)`**.
 4. De ⏳-tests in het [testplan](testplan.md) uitvoeren, ook op de laptop van Angel.
 5. De taakverdeling in het [projectvoorstel](projectvoorstel.md) aanpassen.
 6. De database draait op **PostgreSQL**, zoals in de les (getest met PostgreSQL 18). Voer de scripts uit in pgAdmin of met `psql`, in de volgorde schema → seed → queries.

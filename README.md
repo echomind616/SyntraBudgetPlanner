@@ -9,12 +9,12 @@ Gebouwd met enkel de leerstof uit **Roast & Co. (stap 1–7)** en **TypeScript (
 
 | Onderdeel | Waar |
 |---|---|
-| De app (één pagina, 7 tabbladen) | `index.html`, `src/` |
+| De app (één pagina, 7 tabbladen) | `src/` (broncode) → gebouwd naar `index.html` + `assets/` |
 | Huisstijl (Tailwind) | `src/style.css` |
 | Afzonderlijke database (PostgreSQL) | `database/schema.sql`, `database/seed.sql`, `database/queries.sql` |
 | Normalisatie en ERD | `database/Moniva_normalisatie.xlsx` |
 | Documentatie | `documentatie/` |
-| Gebouwde site (voor GitHub Pages) | `docs/` (wordt gemaakt door `npm run build`) |
+| Gebouwde site (Live Server en GitHub Pages) | `index.html` en `assets/` in de hoofdmap |
 
 **Tabbladen:** Overzicht · Transacties · Budgetten · Spaardoelen · Vaste lasten · Rapport · Beheer
 
@@ -30,20 +30,24 @@ Je hebt **Node.js** (LTS) en **VS Code** nodig.
 npm install
 ```
 
+**Bekijken met Live Server:** rechtsklik op `index.html` in de hoofdmap → *Open with Live Server*. Dat werkt meteen, ook zonder `npm install`.
+
+**Code aanpassen:** de broncode staat in `src/` (ook `src/index.html`). De browser kan TypeScript en Tailwind niet zelf lezen; Vite zet ze om naar de `index.html` en de map `assets/` in de hoofdmap (Roast & Co. stap 6 en 7). Laat daarom tijdens het werken dit commando draaien:
+
 ```powershell
-npm run dev
+npm run watch
 ```
 
-Open daarna de link die in de terminal verschijnt (meestal `http://localhost:5173`).
+Bij elke keer opslaan bouwt Vite de site opnieuw, en Live Server ververst de pagina vanzelf.
 
-> Let op: **Live Server werkt niet meer** voor dit project. De browser kan TypeScript en Tailwind niet zelf lezen; Vite zet ze om (Roast & Co. stap 6 en 7).
+> Pas `index.html` en `assets/` in de hoofdmap **nooit zelf** aan: die worden bij elke build overschreven. Werk altijd in `src/`.
 
 | Commando | Wat het doet |
 |---|---|
-| `npm run dev` | ontwikkelserver, de pagina ververst bij elke wijziging |
-| `npm run check` | TypeScript kijkt alle code na (`tsc`) |
-| `npm run build` | nakijken + de site bouwen in de map `docs/` |
-| `npm run preview` | de gebouwde site lokaal bekijken |
+| `npm run watch` | bouwt opnieuw bij elke wijziging (samen met Live Server) |
+| `npm run build` | TypeScript nakijken + de site één keer bouwen |
+| `npm run check` | alleen TypeScript laten nakijken (`tsc`) |
+| `npm run dev` | alternatief voor Live Server: de ontwikkelserver van Vite |
 
 ## Database
 
@@ -69,8 +73,8 @@ De app is **niet** met de database verbonden (dat vraagt de opdracht niet). De a
 
 ## Online zetten (gratis, GitHub Pages)
 
-1. `npm run build` en commit de map `docs/`.
-2. Op GitHub: **Settings → Pages → Deploy from a branch → `main` / `/docs` → Save**.
+1. `npm run build` en commit `index.html` en `assets/`.
+2. Op GitHub: **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**.
 3. Na ongeveer een minuut staat de site op `https://echomind616.github.io/SyntraBudgetPlanner/`.
 
 ## Documentatie
