@@ -2,7 +2,7 @@
 import type { Transactie } from "../types.ts";
 import { bewaar, gegevens, nieuwId } from "../opslag.ts";
 import { budgetStatus, categorieNaam, isInkomen, nieuwsteEerst, zoekBudget, zoekCategorie } from "../berekeningen.ts";
-import { formatteerBedrag, formatteerDatum, naarCent, naarInvoer, vandaag } from "../formatteer.ts";
+import { formatteerBedrag, formatteerDatum, naarCent, naarInvoer, overEenJaar, vandaag } from "../formatteer.ts";
 import { legeRegel, maak, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
 
 const form = zoek("#tx-form", HTMLFormElement);
@@ -56,12 +56,15 @@ function bewerk(transactie: Transactie): void {
 }
 
 /** Controles die de browser zelf niet doet. Geeft een foutmelding terug, of "" als alles klopt. */
-function controleer(omschrijving: string, bedragInCent: number, categorieId: number, rekeningId: number): string {
+function controleer(omschrijving: string, bedragInCent: number, datum: string, categorieId: number, rekeningId: number): string {
   if (omschrijving === "") {
     return "Geef een omschrijving in.";
   }
   if (!(bedragInCent > 0)) {
     return "Vul een bedrag groter dan €0 in.";
+  }
+  if (datum > overEenJaar()) {
+    return "De datum mag niet meer dan een jaar in de toekomst liggen.";
   }
   if (!zoekCategorie(categorieId)) {
     return "Kies een categorie.";
@@ -129,7 +132,7 @@ export function startTransacties(): void {
     const categorieId = Number(veldCategorie.value);
     const rekeningId = Number(veldRekening.value);
 
-    const melding = controleer(omschrijving, bedragInCent, categorieId, rekeningId);
+    const melding = controleer(omschrijving, bedragInCent, veldDatum.value, categorieId, rekeningId);
     toonFout(fout, melding);
     if (melding !== "") {
       return;

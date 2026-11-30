@@ -55,6 +55,15 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 | query 7 (voortgang spaardoelen) met een gewone `JOIN`: een spaardoel zonder bijdragen verdween uit het resultaat | **`LEFT JOIN` + `COALESCE`**, zoals query 4: zo'n doel staat erbij met €0 en 0% (test D12) |
 | een naam of omschrijving met alleen spaties werd aanvaard | **`CHECK (TRIM(...) <> '')`** op elke naam en omschrijving, zoals de app (test D13) |
 | spaardoel of vaste last verwijderen gaf een fout in de database, terwijl de app het wel toelaat | **`ON DELETE CASCADE`** op de spaarbijdragen en **`ON DELETE SET NULL`** op `transactie.vastelastnr`: de database doet nu hetzelfde als de app (tests D14 en D15) |
+| een spaardoel met meer per maand dan het doelbedrag werd aanvaard | **`CHECK (per_maand <= doelbedrag)`** in de database en dezelfde controle in de app (test F10) |
+
+### Foute invoer in de app (gevonden bij het testen in de browser)
+| Was | Is nu |
+|---|---|
+| twee spaardoelen met dezelfde naam mochten (de database weigert dat met `UNIQUE`) | `spaardoelen.ts` vergelijkt de naam met `.toLowerCase()`, zoals bij categorieën en rekeningen: "Er bestaat al een spaardoel met deze naam." (test F7) |
+| een bedrag van €100 000 000 werd aanvaard (te groot voor `NUMERIC(10,2)`) | elk bedragveld heeft `max="99999999.99"` (test F8) |
+| een transactie in het jaar 2999 werd aanvaard | een transactie mag hoogstens een jaar in de toekomst liggen: nieuwe functie `overEenJaar()` in `formatteer.ts` (test F9) |
+| €500 per maand sparen voor een doel van €100 werd aanvaard | "Het bedrag per maand kan niet groter zijn dan het doelbedrag." (test F10) |
 
 ## 5. Mappen en bestanden
 | Was | Is nu |

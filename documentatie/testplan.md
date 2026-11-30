@@ -1,6 +1,6 @@
 # Testplan en testresultaten — Moniva
 
-✅ geslaagd · ⏳ nog uit te voeren op beide laptops
+✅ geslaagd · ⏳ nog uit te voeren op beide laptops · ❌ fout gevonden
 De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse demogegevens.
 
 ## 1. Transacties
@@ -10,34 +10,34 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | T2 | Uitgave "Boodschappen" €20 toevoegen | Melding, transactie bovenaan de lijst | "Boodschappen: Budget overschreden met €6,20." | ✅ |
 | T3 | Omschrijving `<b>test</b>` | Haakjes letterlijk zichtbaar | Letterlijk getoond | ✅ |
 | T4 | Zoeken op "test" | Alleen die transactie | 1 transactie(s) | ✅ |
-| T5 | Bewerken: bedrag aanpassen | Formulier gevuld, na bewaren nieuwe waarde | | ⏳ |
-| T6 | Verwijderen | Bevestiging, daarna weg | | ⏳ |
-| T7 | Filter Soort / Categorie / Maand | Juiste selectie | | ⏳ |
-| T8 | Bedrag 0 | "Vul een bedrag groter dan €0 in." of browserfout | | ⏳ |
+| T5 | Bewerken: bedrag aanpassen | Formulier gevuld, na bewaren nieuwe waarde | Formulier gevuld (knop "Wijziging bewaren"), €20 → €33,50 bewaard; Annuleren maakt leeg | ✅ |
+| T6 | Verwijderen | Bevestiging, daarna weg | Bevestiging "Transactie … verwijderen?", daarna weg | ✅ |
+| T7 | Filter Soort / Categorie / Maand | Juiste selectie | Inkomsten 3, Boodschappen 11, oktober 14, combinatie 6: gelijk aan de gegevens; zoeken negeert hoofdletters | ✅ |
+| T8 | Bedrag 0 | "Vul een bedrag groter dan €0 in." of browserfout | Browser weigert (min 0,01); ook −5 en 12,345 geweigerd | ✅ |
 
 ## 2. Budgetten (businessregel 1)
 | # | Test | Verwacht | Resultaat | Status |
 |---|---|---|---|---|
 | B1 | Demo deze maand | Boodschappen 94% "Let op" | 94%, nog €13,80 over | ✅ |
 | B2 | Uitgave boven de limiet | Rode balk, "Overschreden" | Zie T2 | ✅ |
-| B3 | Tweede budget voor dezelfde categorie en maand | Foutmelding | | ⏳ |
-| B4 | Budget bewerken en verwijderen | Werkt, transacties blijven | | ⏳ |
-| B5 | Budget precies opgebruikt | "Opgebruikt" | | ⏳ |
+| B3 | Tweede budget voor dezelfde categorie en maand | Foutmelding | "Voor deze categorie bestaat al een budget in deze maand." | ✅ |
+| B4 | Budget bewerken en verwijderen | Werkt, transacties blijven | Bewerken en verwijderen werken, 26 transacties blijven | ✅ |
+| B5 | Budget precies opgebruikt | "Opgebruikt" | Overig €25 van €25: "Opgebruikt", "Budget volledig opgebruikt." | ✅ |
 
 ## 3. Spaardoelen
 | # | Test | Verwacht | Resultaat | Status |
 |---|---|---|---|---|
 | S1 | Bijdrage €75 voor Citytrip | Saldo −75, "nog te sparen" −75, veilig gelijk | €1590,09 → €1590,09 | ✅ |
-| S2 | Bijdrage groter dan nodig of groter dan saldo | Foutmelding | | ⏳ |
-| S3 | Streefdatum in het verleden | Foutmelding | | ⏳ |
-| S4 | Doel verwijderen | Bijdragen weg, saldo terug hoger | | ⏳ |
+| S2 | Bijdrage groter dan nodig of groter dan saldo | Foutmelding | "Er staat niet genoeg geld op die rekening." en "Je hebt nog maar €825,00 nodig" | ✅ |
+| S3 | Streefdatum in het verleden | Foutmelding | Verleden én vandaag geweigerd: "De streefdatum moet in de toekomst liggen." | ✅ |
+| S4 | Doel verwijderen | Bijdragen weg, saldo terug hoger | Noodfonds weg met zijn 3 bijdragen, saldo €869,09 → €1569,09 | ✅ |
 
 ## 4. Vaste lasten (businessregel 2)
 | # | Test | Verwacht | Resultaat | Status |
 |---|---|---|---|---|
 | V1 | "Betaald" voor Gsm (€20) op het overzicht | Saldo −20, openstaand −20, veilig gelijk | €1685,09 → €1665,09; €20 → €0; veilig €1590,09 blijft | ✅ |
-| V2 | Dag 31 ingeven | Geweigerd (1 tot 28) | | ⏳ |
-| V3 | Vaste last op inactief | Telt niet meer mee bij "nog te betalen" | | ⏳ |
+| V2 | Dag 31 ingeven | Geweigerd (1 tot 28) | Browser weigert (max 28); ook 0 en 2,5 geweigerd | ✅ |
+| V3 | Vaste last op inactief | Telt niet meer mee bij "nog te betalen" | Gsm inactief: "nog te betalen" €20 → €0 | ✅ |
 
 ## 5. Overzicht en rapport
 | # | Test | Verwacht | Resultaat | Status |
@@ -50,8 +50,8 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | # | Test | Verwacht | Resultaat | Status |
 |---|---|---|---|---|
 | C1 | Categorie "Loon" (in gebruik) verwijderen | Geweigerd met melding | "Loon wordt nog 2× gebruikt …" | ✅ |
-| C2 | Dubbele categorienaam | "Deze categorie bestaat al." | | ⏳ |
-| C3 | Demogegevens herstellen | Alles terug zoals bij de start | | ⏳ |
+| C2 | Dubbele categorienaam | "Deze categorie bestaat al." | "Deze categorie bestaat al.", ook voor "loon" in kleine letters | ✅ |
+| C3 | Demogegevens herstellen | Alles terug zoals bij de start | Terug naar 26 transacties, 8 budgetten, 2 spaardoelen, 5 vaste lasten | ✅ |
 
 ## 6b. Startpagina en gegevens wissen
 | # | Test | Verwacht | Resultaat | Status |
@@ -71,7 +71,7 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | R2 | Laptop ± 1000 px | Geen horizontale scroll | Alle 7 tabbladen in orde | ✅ |
 | R3 | Console | Geen fouten | Geen fouten | ✅ |
 | R4 | `npm run build` | Geen TypeScript-fouten | Gelukt | ✅ |
-| R5 | Herladen | Gegevens blijven (localStorage) | | ⏳ |
+| R5 | Herladen | Gegevens blijven (localStorage) | Na herladen staan de wijzigingen er nog | ✅ |
 | R6 | Online versie (GitHub Pages) | Werkt zoals lokaal | | ⏳ |
 | R7 | Kapotte gegevens in localStorage (3 foute transacties, budget met limiet 0, `vasteLasten` geen lijst) | App blijft werken, foute records vallen weg | Overzicht getekend, console leeg | ✅ |
 | R8 | *Minder beweging* aan in het besturingssysteem | Geen animaties | | ⏳ |
@@ -95,3 +95,18 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | D14 | Spaardoel Noodfonds (3 bijdragen) verwijderen | Doel en zijn bijdragen weg, zoals in de app | 4 → 1 bijdrage (`ON DELETE CASCADE`; eerst FOREIGN KEY-fout) | ✅ |
 | D15 | Vaste last Huur verwijderen | Betalingen blijven, zonder koppeling, zoals in de app | 26 transacties, 2× huur met `vastelastnr` leeg (`ON DELETE SET NULL`; eerst FOREIGN KEY-fout) | ✅ |
 | D16 | Te lange omschrijving, bedrag 100 miljoen, tekst als bedrag, 31 februari | Fout | Alle vier geweigerd door de kolomtypes | ✅ |
+
+## 9. Foute invoer in de app (getest op 30/11/2026 in Chrome)
+| # | Test | Verwacht | Resultaat | Status |
+|---|---|---|---|---|
+| F1 | Omschrijving of naam met alleen spaties (transactie, spaardoel, vaste last, categorie) | Foutmelding | "Geef een omschrijving in." / "Geef … een naam." | ✅ |
+| F2 | Dubbele rekeningnaam (ook in kleine letters) | Foutmelding | "Er bestaat al een rekening met deze naam." | ✅ |
+| F3 | Negatief beginsaldo | Geweigerd | Browser weigert (min 0) | ✅ |
+| F4 | `<b>test</b>` als omschrijving | Letterlijk getoond | Letterlijk, geen vette tekst | ✅ |
+| F5 | Gebruikte vaste last (Huur) verwijderen | Betalingen blijven, zonder koppeling | 26 transacties, 2× huur zonder koppeling | ✅ |
+| F6 | Budget of vaste last voor een inkomen-categorie | Niet mogelijk | Keuzelijst toont alleen uitgavencategorieën | ✅ |
+| F7 | Tweede spaardoel met de naam "Noodfonds" (ook "NOODFONDS") | Foutmelding (database heeft `UNIQUE`) | Eerst aanvaard; na de fix: "Er bestaat al een spaardoel met deze naam." | ✅ |
+| F8 | Bedrag van €100 000 000 | Geweigerd (database: max €99 999 999,99) | Eerst aanvaard; na de fix weigert de browser (`max="99999999.99"` op elk bedragveld). €99 999 999,99 mag wel | ✅ |
+| F9 | Transactie op 1/1/2999 | Geweigerd | Eerst aanvaard; na de fix: "De datum mag niet meer dan een jaar in de toekomst liggen." Precies 1 jaar mag, 1 jaar + 1 dag niet | ✅ |
+| F10 | Spaardoel met €500 per maand voor een doel van €100 | Geweigerd | Eerst aanvaard; na de fix: "Het bedrag per maand kan niet groter zijn dan het doelbedrag." Gelijk mag wel. Database: `CHECK (per_maand <= doelbedrag)` | ✅ |
+| F11 | Console tijdens alle tests | Geen fouten | Geen fouten | ✅ |

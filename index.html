@@ -199,7 +199,7 @@
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="label" for="tx-bedrag">Bedrag (€)</label>
-                <input class="veld" type="number" id="tx-bedrag" min="0.01" step="0.01" required>
+                <input class="veld" type="number" id="tx-bedrag" min="0.01" max="99999999.99" step="0.01" required>
               </div>
               <div>
                 <label class="label" for="tx-datum">Datum</label>
@@ -277,7 +277,7 @@
             </div>
             <div>
               <label class="label" for="bu-limiet">Limiet (€)</label>
-              <input class="veld" type="number" id="bu-limiet" min="0.01" step="0.01" required>
+              <input class="veld" type="number" id="bu-limiet" min="0.01" max="99999999.99" step="0.01" required>
             </div>
             <p id="bu-fout" class="text-sm text-fout" role="alert" hidden></p>
             <div class="flex gap-2">
@@ -316,11 +316,11 @@
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="label" for="sd-doel">Doelbedrag (€)</label>
-                  <input class="veld" type="number" id="sd-doel" min="1" step="0.01" required>
+                  <input class="veld" type="number" id="sd-doel" min="1" max="99999999.99" step="0.01" required>
                 </div>
                 <div>
                   <label class="label" for="sd-permaand">Per maand (€)</label>
-                  <input class="veld" type="number" id="sd-permaand" min="0" step="0.01" required>
+                  <input class="veld" type="number" id="sd-permaand" min="0" max="99999999.99" step="0.01" required>
                 </div>
               </div>
               <div>
@@ -343,7 +343,7 @@
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="label" for="bd-bedrag">Bedrag (€)</label>
-                  <input class="veld" type="number" id="bd-bedrag" min="0.01" step="0.01" required>
+                  <input class="veld" type="number" id="bd-bedrag" min="0.01" max="99999999.99" step="0.01" required>
                 </div>
                 <div>
                   <label class="label" for="bd-rekening">Van rekening</label>
@@ -376,7 +376,7 @@
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="label" for="vl-bedrag">Bedrag (€)</label>
-                <input class="veld" type="number" id="vl-bedrag" min="0.01" step="0.01" required>
+                <input class="veld" type="number" id="vl-bedrag" min="0.01" max="99999999.99" step="0.01" required>
               </div>
               <div>
                 <label class="label" for="vl-dag">Dag van de maand</label>
@@ -495,7 +495,7 @@
                 </div>
                 <div>
                   <label class="label" for="re-begin">Beginsaldo (€)</label>
-                  <input class="veld" type="number" id="re-begin" min="0" step="0.01" required>
+                  <input class="veld" type="number" id="re-begin" min="0" max="99999999.99" step="0.01" required>
                 </div>
                 <button id="re-knop" type="submit" class="btn btn-groen sm:col-span-3">Toevoegen</button>
               </form>

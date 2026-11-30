@@ -41,6 +41,12 @@ export function vandaag(): string {
   return `${nu.getFullYear()}-${tweeCijfers(nu.getMonth() + 1)}-${tweeCijfers(nu.getDate())}`;
 }
 
+/** De datum van vandaag, maar een jaar later: "2027-11-30". Later mag een transactie niet liggen. */
+export function overEenJaar(): string {
+  const datum = vandaag();
+  return `${Number(datum.slice(0, 4)) + 1}${datum.slice(4)}`;
+}
+
 /** De huidige maand als "2026-11". */
 export function huidigeMaand(): string {
   return vandaag().slice(0, 7);

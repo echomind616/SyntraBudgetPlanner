@@ -78,7 +78,9 @@ CREATE TABLE spaardoel (
     naam        VARCHAR(40)   NOT NULL UNIQUE CHECK (TRIM(naam) <> ''),
     doelbedrag  NUMERIC(10,2) NOT NULL CHECK (doelbedrag > 0),
     per_maand   NUMERIC(10,2) NOT NULL CHECK (per_maand >= 0),
-    streefdatum DATE          NOT NULL
+    streefdatum DATE          NOT NULL,
+    -- per maand sparen kan niet meer zijn dan het hele doel (zoals in de app)
+    CHECK (per_maand <= doelbedrag)
 );
 
 -- SPAARBIJDRAGE (Bijdragenr, Datum, Bedrag, Spaardoelnr, Rekeningnr)
