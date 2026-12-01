@@ -1,0 +1,6 @@
+# Netlify: welke map online komt, en hoe ze gemaakt wordt.
+# "npm run netlify" bouwt de site (TypeScript nakijken + Vite) en zet alleen de website
+# (index.html, favicon.svg, assets/ en tutorial/) in de map netlify-site/.
+[build]
+  command = "npm run netlify"
+  publish = "netlify-site"

@@ -8,6 +8,7 @@
     "watch": "vite build --watch",
     "check": "tsc",
     "build": "tsc && vite build",
+    "netlify": "npm run build && node netlify-map.mjs",
     "preview": "vite preview --outDir .."
   },
   "devDependencies": {
