@@ -80,8 +80,22 @@ Met **Dashboard aanpassen** kies je welke blokken je ziet: saldoverloop, uitgave
 
 De demokleuren van de categorieën zijn vervangen door zes kleuren die op de donkere achtergrond goed te onderscheiden zijn, ook voor wie kleurenblind is (nagekeken met een script: helderheid, contrast en onderscheid tussen buren). Dezelfde kleuren staan in `seed.sql` en in het normalisatiebestand.
 
-### Rondleiding (`tutorial/index.html`)
-Een losse pagina die de app toont in een `<iframe>` van 1280 × 720 en ze zelf bedient, als een schermopname die zichzelf afspeelt. Een script met zeven scènes (de eerste legt op het overzicht uit hoe *veilig te besteden* berekend wordt) zoekt telkens een element in de app, beweegt een getekende aanwijzer ernaartoe en klikt of typt echt (`element.click()`, een `input`-event per letter). Zo toont de rondleiding altijd de app zoals ze nu is. Voor het begin worden de gegevens uit localStorage opzijgezet onder één sleutel en na afloop (of bij het sluiten van de pagina) teruggezet. De pagina hoort niet bij de build van Vite: het is gewone HTML, CSS en JavaScript in één bestand.
+### De twee video's (`tutorial/`)
+Twee losse pagina's die zichzelf afspelen en hetzelfde verhaal vertellen in dezelfde zes stappen: video 1 in de app, video 2 in de database. Ze horen niet bij de build van Vite: het is gewone HTML, CSS en JavaScript.
+
+| Bestand | Wat het doet |
+|---|---|
+| `speler.js`, `speler.css` | De speler die de twee video's delen: de stappen na elkaar afspelen, de stem en de ondertitels, het doek tussen twee stappen (met de lijst van de zes stappen), en de knoppen voor snelheid, geluid, pauze en opnieuw bekijken. |
+| `index.html` | Video 1: de stappen in de app. |
+| `database.html` | Video 2: dezelfde stappen in de database. |
+| `stem.json` | De teksten: per regel wat de stem zegt en wat de ondertitel toont. |
+| `audio/<video>/<nummer>.mp3` | Eén geluidsfragment per regel, gemaakt met `maak-stem.mjs` (ElevenLabs). |
+
+**Hoe de speler werkt.** Elke video roept `startSpeler({...})` aan met haar stappen. Een stap is een `async`-functie die regels van het verhaal afspeelt met `stap("2.1", id, actie)`: de stem van regel 2.1 start, de ondertitel verschijnt, de actie loopt, en de video wacht tot de stem uitgesproken is. Zo lopen beeld en stem altijd gelijk, ook op een andere snelheid. Wachten gebeurt in stukjes van 40 ms (`wacht`), zodat de video op pauze kan en meteen stopt als iemand een andere stap kiest. Ontbreekt een geluidsfragment of houdt de browser geluid tegen, dan speelt de video verder met alleen ondertitels.
+
+**Video 1 (`index.html`)** toont de app in een `<iframe>` van 1280 × 720 en bedient ze zelf, als een schermopname die zichzelf afspeelt. Het script zoekt telkens een element in de app, beweegt een getekende aanwijzer ernaartoe en klikt of typt echt (`element.click()`, een `input`-event per letter). Zo toont de video altijd de app zoals ze nu is. De *camera* is een `<div>` rond het iframe: `zoom(element, 1.5)` zet er een CSS-`transform` op (verschuiven en vergroten) zodat het element in het midden komt, nooit voorbij de rand. De video speelt met vaste testgegevens (dezelfde als `database/seed.sql`, verschoven naar vorige en deze maand), zodat de cijfers kloppen met video 2. Voor het begin worden de gegevens uit localStorage opzijgezet onder één sleutel en na afloop (of bij het sluiten van de pagina) teruggezet. Wie niet bij stap 1 begint, krijgt de vorige stappen eerst zonder wachten afgespeeld achter het doek: zo staat bijvoorbeeld de uitgave van stap 2 er al als stap 3 begint.
+
+**Video 2 (`database.html`)** toont het antwoord op de vraag uit de opdracht *hoe zouden frontend en database later kunnen samenwerken?* Bij elke stap staat links wat de gebruiker in de app doet en welke SQL daarbij hoort, en rechts licht in het echte ERD op welke tabellen en relaties meedoen; de camera zoomt daarop in (`focus`). De pagina laadt `database/ERD.svg` zelf (met `fetch`) en zoekt de onderdelen via `data-tabel="…"` en `data-relatie="…"` in die tekening. Een rij die toegevoegd wordt, reist naar haar tabel; een rij die geweigerd wordt, kleurt rood en keert terug, met de echte foutmelding van PostgreSQL erbij. Het is een simulatie: er wordt niets naar een database gestuurd. De SQL-statements, de uitkomsten (bv. €276,20 voor Boodschappen na de nieuwe uitgave) en de foutmeldingen zijn wel nagekeken op de echte database.
 
 ### Schakelaars
 Een schakelaar is een gewone checkbox met `role="switch"`; de stijl (`.schakelaar` in `style.css`) volgt uit `:checked`, zonder JavaScript. Er zijn er drie soorten:

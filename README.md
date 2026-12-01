@@ -84,8 +84,15 @@ De site staat op **https://moniva-budgetplanner.netlify.app**.
 - `netlify.toml` vertelt Netlify wat er online komt. `npm run netlify` bouwt de site en zet alleen de website (`index.html`, `favicon.svg`, `assets/`, `tutorial/`) in de map `netlify-site/`; de broncode, de database en de documentatie komen niet online.
 - Netlify volgt GitHub niet vanzelf: na een wijziging aan de site moet ze opnieuw naar Netlify (een nieuwe *deploy*). Wie dat automatisch wil, koppelt de repository in het Netlify-dashboard (*Project configuration → Build & deploy → Link repository*); dan bouwt Netlify bij elke push naar `main`.
 
-## Rondleiding
-`tutorial/index.html` is een rondleiding van ongeveer twee minuten die zichzelf afspeelt (snelheid instelbaar van 1× tot 2×): een getekende aanwijzer bedient de **echte app** in een kader, met ondertitels. Open het bestand met Live Server, of online op `https://moniva-budgetplanner.netlify.app/tutorial/`. Met de stippen bovenaan spring je naar een scène (`?scene=3` kan ook). De rondleiding speelt met de demogegevens; je eigen gegevens worden opzijgezet en na afloop teruggezet.
+## De twee video's
+Twee video's die zichzelf afspelen, met een Nederlandse stem en ondertitels. Ze vertellen **hetzelfde verhaal in dezelfde zes stappen**: één gebruiker bekijkt zijn overzicht, voegt een uitgave toe, krijgt de budgetwaarschuwing, betaalt een vaste last en zet er één uit, maakt een fout, en probeert een categorie te verwijderen.
+
+- **Video 1, in de app** (`tutorial/index.html`, ongeveer 3,5 minuten): een getekende aanwijzer bedient de **echte app** in een kader. De camera zoomt in op wat er gebeurt en weer uit. Na de zes stappen volgt nog een stukje *Extra* (zoeken, filteren, dashboard aanpassen).
+- **Video 2, in de database** (`tutorial/database.html`, ongeveer 4 minuten): wat doet de database bij elk van die stappen? Links staat de actie in de app en de SQL die erbij hoort, rechts het echte ERD (`database/ERD.svg`); de camera zoomt in op de tabellen en relaties die meedoen. Het is een **simulatie**: de app is niet met de database verbonden. De SQL, de cijfers en de foutmeldingen komen wel uit onze echte PostgreSQL-database.
+
+Open de bestanden met Live Server, of online op `https://moniva-budgetplanner.netlify.app/tutorial/`. In de balk bovenaan: de snelheid (1× tot 2×), het geluid aan of uit (de ondertitels blijven), pauze, en opnieuw bekijken. Met de stippen spring je naar een stap (`?scene=3` kan ook). Video 1 speelt met vaste testgegevens, zodat de cijfers dezelfde zijn als in video 2 (Boodschappen: €276,20 van €250); je eigen gegevens worden opzijgezet en na afloop teruggezet.
+
+De teksten staan in `tutorial/stem.json`, het geluid in `tutorial/audio/`, en het volledige script in [documentatie/voice-over-script.md](documentatie/voice-over-script.md).
 
 ## Documentatie
 - [Overzicht van de aanpassingen](documentatie/aanpassingen.md)

@@ -73,13 +73,17 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | C5 | Na *Alles wissen*: *Demogegevens herstellen* | De demo is terug | 2 rekeningen, 8 categorieën, 26 transacties | ✅ |
 | C6 | Na *Alles wissen*: een eigen rekening, categorie en transactie toevoegen | Werkt, cijfers kloppen | | ⏳ |
 
-## 6c. Rondleiding
+## 6c. De twee video's
 | # | Test | Verwacht | Resultaat | Status |
 |---|---|---|---|---|
-| W1 | `tutorial/index.html` volledig afspelen | Zeven scènes na elkaar, beginnend op het overzicht; eindkaart; geen fouten in de console | Afgespeeld in ± 1 min 50 s op snelheid 1,2×; de startpagina komt niet in beeld; console leeg | ✅ |
-| W2 | Eigen gegevens vóór de rondleiding | Na afloop staan ze er weer | Eigen rekening en dashboardkeuze teruggezet | ✅ |
-| W3 | Een stip aanklikken of `?scene=3` | De rondleiding start bij die scène | | ⏳ |
-| W4 | Online versie van de rondleiding | Werkt zoals lokaal | | ⏳ |
+| W1 | `tutorial/index.html` volledig afspelen, met geluid | Zes stappen en het stukje Extra na elkaar, beginnend op het overzicht; eindkaart; elk geluidsfragment speelt; geen fouten in de console | Afgespeeld in ± 1 min 50 s op snelheid 2× (± 3,5 min op 1×); 30 van de 30 fragmenten gestart en uitgesproken; console leeg | ✅ |
+| W2 | Eigen gegevens vóór de video | Na afloop staan ze er weer | Eigen gegevens en dashboardkeuze staan er na de eindkaart weer; de tijdelijke sleutel is weg | ✅ |
+| W3 | `?scene=4` (of een stip aanklikken) | De video start bij die stap, met de gegevens van de vorige stappen | Start bij stap 4; de uitgave van stap 2 staat er en de betaling van stap 4 lukt | ✅ |
+| W4 | Online versie van de video's | Werkt zoals lokaal | | ⏳ |
+| W5 | `tutorial/database.html` volledig afspelen, met geluid | Zes stappen, de juiste tabellen en relaties lichten op en de camera zoomt erop in, eindkaart, geen fouten in de console | Afgespeeld in ± 2 min op snelheid 2× (± 4 min op 1×); 29 van de 29 fragmenten gestart en uitgesproken; per stap de verwachte tabellen (bv. stap 2: transactie, categorie, rekening en hun twee relaties); console leeg | ✅ |
+| W7 | De cijfers in video 1 en video 2 | Dezelfde in de twee video's | Boodschappen na de uitgave van €40: €276,20 van €250, overschreden met €26,20, in de app en in de SQL | ✅ |
+| W8 | De video in een laag venster (± 720 px hoog) | Het hele podium blijft in beeld | Podium van 65 tot 713 px in een venster van 722 px | ✅ |
+| W6 | De SQL uit de animatie op de echte database | Zelfde uitkomsten en foutmeldingen | inkomen 1890,00 en uitgave 1116,68 voor november (12 rijen); 276,20 voor Boodschappen; `transactie_bedrag_check`, `budget_categorienr_maand_key`, `budget_categorienr_fkey`; 3 bijdragen mee verwijderd | ✅ |
 
 ## 7. Responsief en technisch
 | # | Test | Verwacht | Resultaat | Status |

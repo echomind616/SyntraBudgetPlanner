@@ -5,10 +5,11 @@
 import { cpSync, mkdirSync, rmSync } from "node:fs";
 
 const DOEL = "netlify-site";
-const WEBSITE = ["index.html", "favicon.svg", "assets", "tutorial"];
+// database/ERD.svg gaat mee, omdat tutorial/database.html die tekening laadt
+const WEBSITE = ["index.html", "favicon.svg", "assets", "tutorial", "database/ERD.svg"];
 
 rmSync(DOEL, { recursive: true, force: true }); // de vorige versie weg
-mkdirSync(DOEL);
+mkdirSync(`${DOEL}/database`, { recursive: true });
 for (const naam of WEBSITE) {
   cpSync(naam, `${DOEL}/${naam}`, { recursive: true });
 }

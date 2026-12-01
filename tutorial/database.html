@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moniva – de database in beweging</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="speler.css">
+<style>
+  /* Alleen voor deze video: links de actie en de SQL, rechts het ERD */
+  .blok { position: absolute; left: 24px; width: 400px; padding: 18px 20px; border-radius: 8px; background: var(--paneel); box-shadow: 0 0 0 1px var(--lijn); }
+  .blok .kop { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grijs); }
+  .blok .kop i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  #app-blok { top: 24px; height: 268px; }
+  #app-blok h2 { font: 400 26px/1.05 "Anton", sans-serif; text-transform: uppercase; }
+  #velden { display: grid; gap: 5px; margin-top: 12px; font-size: 14px; }
+  #velden div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 5px; border-bottom: 1px solid var(--lijn); }
+  #velden dt { color: var(--grijs); }
+  #velden dd { font-weight: 600; text-align: right; }
+  /* De melding en het antwoord van de database zijn geen kaartjes in een kaart: alleen een gekleurde streep links */
+  #melding { margin-top: 14px; padding: 2px 0 2px 12px; font-size: 13px; font-weight: 600; box-shadow: inset 3px 0 0 currentColor; opacity: 0; transform: translateY(8px); transition: opacity 0.3s var(--zacht), transform 0.3s var(--zacht); }
+  #melding.aan { opacity: 1; transform: none; }
+  #melding.fout { color: var(--fout); }
+  #melding.goed { color: var(--goed); }
+
+  #sql-blok { top: 308px; height: 388px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  #sql { font: 400 12.5px/1.6 "JetBrains Mono", Consolas, monospace; white-space: pre-wrap; color: var(--licht); overflow: hidden; }
+  #sql b { color: var(--accent); font-weight: 600; }
+  #sql::after { content: "▍"; color: var(--accent); animation: knipper 1s steps(2) infinite; }
+  #sql.klaar::after { content: ""; }
+  @keyframes knipper { 50% { opacity: 0; } }
+  #uitkomst { margin-top: 10px; padding: 2px 0 2px 12px; font: 600 12px/1.5 "JetBrains Mono", Consolas, monospace; white-space: pre-line; opacity: 0; transform: translateY(8px); transition: opacity 0.3s var(--zacht), transform 0.3s var(--zacht); }
+  #uitkomst.aan { opacity: 1; transform: none; }
+  #uitkomst.goed { color: var(--goed); box-shadow: inset 3px 0 0 var(--goed); }
+  #uitkomst.fout { color: var(--fout); box-shadow: inset 3px 0 0 var(--fout); }
+
+  /* Rechts: het ERD zelf (database/ERD.svg), op een licht blad. De camera kan erop in- en uitzoomen. */
+  #erd { position: absolute; left: 448px; top: 24px; width: 808px; height: 672px; border-radius: 8px; background: #f7f5f0; overflow: hidden; }
+  #camera { position: absolute; left: 14px; top: 14px; width: 780px; height: 644px; transform-origin: 0 0; transition: transform var(--zoom, 0.9s) cubic-bezier(0.65, 0, 0.35, 1); }
+  #camera.stil { transition: none; }
+  #camera svg { display: block; width: 100%; height: 100%; }
+  #erd [data-tabel], #erd [data-relatie] { transition: opacity 0.35s var(--zacht); }
+  /* Is er een focus, dan worden de tabellen en lijnen die niet meedoen doffer */
+  #erd.focus [data-tabel]:not(.aan), #erd.focus [data-relatie]:not(.aan) { opacity: 0.22; }
+  #erd [data-tabel] > rect:first-of-type { transition: stroke 0.3s, stroke-width 0.3s; }
+  #erd [data-tabel].aan > rect:first-of-type { stroke: #d28f3f; stroke-width: 3; }
+  #erd [data-tabel].geweigerd > rect:first-of-type { stroke: #c9382f; stroke-width: 4; }
+  /* Een lijn die meedoet: dikker, en de streepjes lopen van de ene tabel naar de andere */
+  #erd [data-relatie].aan { stroke-width: 4; stroke-dasharray: 10 7; animation: stroom 0.7s linear infinite; }
+  #erd [data-relatie].geweigerd { stroke: #c9382f; }
+  @keyframes stroom { to { stroke-dashoffset: -17; } }
+  #erd text.flits { fill: #ac7431; font-weight: 700; }
+
+  /* De rij die naar een tabel reist */
+  .rij { position: absolute; z-index: 4; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--nacht); font: 600 12px "JetBrains Mono", Consolas, monospace; white-space: nowrap; pointer-events: none; box-shadow: 0 6px 20px #0008; opacity: 0; }
+  .rij.fout { background: var(--fout); }
+  /* Een kort kaartje bij een tabel, bv. "actief: true → false" */
+  .label { position: absolute; z-index: 4; padding: 6px 12px; border-radius: 6px; background: var(--nacht); color: var(--licht); font: 600 12px "JetBrains Mono", Consolas, monospace; white-space: nowrap; pointer-events: none; box-shadow: 0 0 0 1px var(--accent), 0 6px 20px #0008; opacity: 0; transform: translateY(8px); transition: opacity 0.3s var(--zacht), transform 0.3s var(--zacht); }
+  .label.aan { opacity: 1; transform: none; }
+  .label.fout { box-shadow: 0 0 0 1px var(--fout), 0 6px 20px #0008; color: var(--fout); }
+
+  /* ERD.svg brengt haar eigen stijl mee (.titel in hoofdletters), en die geldt dan voor de hele pagina.
+     De titel in de balk van de speler heet ook .titel: die houden we hier gewoon. */
+  .speler .titel { text-transform: none; letter-spacing: normal; }
+  /* De ondertitel staat hier onder het ERD, niet in het midden van het podium */
+  #ondertitel { left: 852px; max-width: 720px; }
+  @media (prefers-reduced-motion: reduce) { #erd [data-relatie].aan { animation: none; } #sql::after { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="speler">
+  <p class="titel"><b id="scene-naam">De database in beweging</b><span id="scene-nummer"></span></p>
+  <div class="stippen" id="stippen" aria-label="Kies een stap"></div>
+  <button class="knop" id="snelheid" type="button" title="Wissel tussen 1×, 1,2×, 1,5× en 2×">Snelheid 1×</button>
+  <button class="knop" id="geluid" type="button" aria-pressed="true" title="De stem aan of uit; de ondertitels blijven">Geluid aan</button>
+  <button class="knop" id="pauze" type="button" aria-pressed="false">Pauze</button>
+  <button class="knop accent" id="opnieuw" type="button" title="De video van het begin opnieuw afspelen">&#8635; Opnieuw bekijken</button>
+  <a class="knop" href="index.html">App-video</a>
+  <a class="knop" href="../index.html">Open de app</a>
+</div>
+
+<div class="zaal" id="zaal">
+  <div id="podium">
+    <section class="blok" id="app-blok" aria-label="Wat de gebruiker doet">
+      <p class="kop"><i></i>In de app</p>
+      <h2 id="actie-titel"></h2>
+      <dl id="velden"></dl>
+      <p id="melding"></p>
+    </section>
+    <section class="blok" id="sql-blok" aria-label="De SQL die daarbij hoort">
+      <p class="kop"><i></i>In de database</p>
+      <pre id="sql" class="klaar"></pre>
+      <p id="uitkomst"></p>
+    </section>
+    <!-- Hier komt database/ERD.svg: dezelfde tekening als in de documentatie -->
+    <div id="erd" role="img" aria-label="Het ERD van Moniva: zeven tabellen en acht relaties"><div id="camera"></div></div>
+
+    <p id="ondertitel" aria-live="polite"></p>
+    <div id="doek" aria-hidden="true"><p id="doek-nummer"></p><h2 id="doek-naam"></h2><ol id="doek-stappen"></ol></div>
+
+    <div class="kaart" id="startkaart">
+      <p class="boven">Video 2 van 2 · in de database</p>
+      <h1>Dezelfde <span>zes stappen</span></h1>
+      <p>Wat doet de database bij elke stap van de gebruiker uit video 1? Een <b>simulatie</b>: de app bewaart haar gegevens in de browser en is niet met de database verbonden. Dit toont welke SQL elke actie zou zijn, met onze echte tabellen, regels en foutmeldingen uit PostgreSQL.</p>
+      <div class="rij-knoppen"><button class="knop accent" id="start" type="button">Start de video</button><a class="knop" href="index.html">Eerst video 1: in de app</a></div>
+    </div>
+    <div class="kaart" id="eindkaart" hidden>
+      <p class="boven">Einde van video 2</p>
+      <h1>Zeven tabellen, <span>één verhaal</span></h1>
+      <p>Elke actie in de app is in de database een <b>SELECT</b>, <b>INSERT</b>, <b>UPDATE</b> of <b>DELETE</b>. De sleutels houden de tabellen aan elkaar, en de regels weigeren wat niet klopt. De SQL staat in <b>database/queries.sql</b>.</p>
+      <div class="rij-knoppen"><button class="knop" id="nogeens" type="button">&#8635; Opnieuw bekijken</button><a class="knop" href="index.html">Dezelfde stappen in de app</a><a class="knop accent" href="../index.html">Open de app</a></div>
+    </div>
+    <div class="kaart" id="foutkaart" hidden>
+      <h1>Even <span>anders openen</span></h1>
+      <p>Deze pagina laadt de tekening <b>database/ERD.svg</b>, en dat mag de browser alleen via een server. Open dit bestand met <b>Live Server</b> in VS Code, of bekijk de online versie.</p>
+    </div>
+  </div>
+</div>
+
+<script src="speler.js"></script>
+<script>
+// Moniva — video 2: de database in beweging.
+// Dezelfde zes stappen als video 1 (index.html), maar nu wat de database bij elke stap doet:
+// wat de gebruiker doet → welke SQL dat is → wat er in de tabellen gebeurt.
+// Het podium is het echte ERD (database/ERD.svg). Elke tabel heeft daarin data-tabel="…" en elke lijn
+// data-relatie="…": zo weet het script wat het moet laten oplichten en waarop de camera inzoomt.
+// Alle SQL, cijfers en foutmeldingen komen uit onze PostgreSQL-database (schema.sql + seed.sql).
+// De speler zelf (stappen, stem, ondertitels, doek, snelheid, pauze) staat in speler.js.
+//   ?scene=3   springt meteen naar stap 3
+
+const erd = $("erd"), camera = $("camera");
+
+/* ---------- Links: de actie in de app ---------- */
+
+/** Wat de gebruiker doet: een titel en de velden die hij invult of ziet. */
+function actie(titel, velden) {
+  $("actie-titel").textContent = titel;
+  $("velden").replaceChildren(...velden.map(([naam, waarde]) => {
+    const rij = document.createElement("div");
+    rij.append(Object.assign(document.createElement("dt"), { textContent: naam }), Object.assign(document.createElement("dd"), { textContent: waarde }));
+    return rij;
+  }));
+  $("melding").className = "";
+}
+/** De melding die de app daarna toont. */
+function melding(tekst, soort) {
+  $("melding").textContent = tekst;
+  $("melding").className = `aan ${soort}`;
+}
+
+/* ---------- Links: de SQL ---------- */
+
+const SLEUTELWOORDEN = /\b(INSERT INTO|VALUES|SELECT|FROM|JOIN|ON|WHERE|AND|GROUP BY|UPDATE|SET|NOT|DELETE|AS|SUM|BETWEEN|IN|IS NOT NULL)\b/g;
+
+/** De SQL letter per letter laten verschijnen; de sleutelwoorden krijgen de accentkleur. */
+async function typSql(tekst, id) {
+  const veld = $("sql");
+  $("uitkomst").className = "";
+  veld.classList.remove("klaar");
+  for (let lengte = 0; lengte <= tekst.length; lengte += 3) {
+    kleur(veld, tekst.slice(0, lengte));
+    await wacht(22, id);
+  }
+  kleur(veld, tekst);
+  veld.classList.add("klaar");
+  await wacht(450, id);
+}
+function kleur(veld, tekst) {
+  veld.replaceChildren();
+  let vorige = 0;
+  for (const treffer of tekst.matchAll(SLEUTELWOORDEN)) {
+    veld.append(tekst.slice(vorige, treffer.index), Object.assign(document.createElement("b"), { textContent: treffer[0] }));
+    vorige = treffer.index + treffer[0].length;
+  }
+  veld.append(tekst.slice(vorige));
+}
+/** Het antwoord van de database: groen als het lukte, rood bij een fout. */
+function uitkomst(tekst, soort) {
+  $("uitkomst").textContent = tekst;
+  $("uitkomst").className = `aan ${soort}`;
+}
+
+/* ---------- Rechts: het ERD en de camera ---------- */
+
+const tabel = (naam) => erd.querySelector(`[data-tabel="${naam}"]`);
+const relatie = (naam) => erd.querySelector(`[data-relatie="${naam}"]`);
+
+/** Alles op het ERD weer gewoon: geen oplichtende tabellen, geen kaartjes. */
+function wisErd() {
+  for (const element of erd.querySelectorAll(".aan, .geweigerd")) element.classList.remove("aan", "geweigerd");
+  for (const element of erd.querySelectorAll("text.flits")) element.classList.remove("flits");
+  for (const element of podium.querySelectorAll(".rij, .label")) element.remove();
+  erd.classList.remove("focus");
+}
+
+/**
+ * De tabellen en lijnen die meedoen laten oplichten, en de camera zoomt erop in; de rest wordt doffer.
+ * Zonder namen: alles weer gewoon en de camera zoomt uit tot het hele ERD in beeld is.
+ */
+async function focus(tabellen, relaties, id) {
+  wisErd();
+  erd.classList.toggle("focus", tabellen.length > 0);
+  for (const naam of tabellen) tabel(naam).classList.add("aan");
+  for (const naam of relaties) relatie(naam).classList.add("aan");
+
+  // Waar staan de tabellen op het blad? De camera is al verschoven en vergroot, dus we rekenen terug.
+  const blad = camera.getBoundingClientRect(), schaal = blad.width / camera.offsetWidth;
+  const B = camera.offsetWidth, H = camera.offsetHeight;
+  let factor = 1, x = 0, y = 0;
+  if (tabellen.length > 0) {
+    const randen = tabellen.map((naam) => tabel(naam).getBoundingClientRect());
+    const links = (Math.min(...randen.map((r) => r.left)) - blad.left) / schaal, rechts = (Math.max(...randen.map((r) => r.right)) - blad.left) / schaal;
+    const boven = (Math.min(...randen.map((r) => r.top)) - blad.top) / schaal, onder = (Math.max(...randen.map((r) => r.bottom)) - blad.top) / schaal;
+    // Zo groot als past, met wat lucht errond (en onderaan plaats voor de ondertitel), maar nooit meer dan 1,7 keer
+    factor = Math.max(1, Math.min(1.7, 0.84 * B / (rechts - links), 0.66 * H / (onder - boven)));
+    x = Math.min(0, Math.max(B - B * factor, B / 2 - (links + rechts) / 2 * factor));
+    y = Math.min(0, Math.max(H - H * factor, H * 0.42 - (boven + onder) / 2 * factor));
+  }
+  const nieuw = `translate(${x}px, ${y}px) scale(${factor})`;
+  if (camera.style.transform === nieuw) return;
+  camera.classList.toggle("stil", meteen || rustig());
+  camera.style.transform = nieuw;
+  await wacht(950, id);
+}
+
+/** Waar staat een element op het podium? Het podium is verkleind, dus we rekenen terug naar 1280 × 720. */
+function plek(element) {
+  const p = podium.getBoundingClientRect(), r = element.getBoundingClientRect(), schaal = p.width / podium.offsetWidth;
+  return { x: (r.left - p.left + r.width / 2) / schaal, y: (r.top - p.top + r.height / 2) / schaal, onder: (r.bottom - p.top) / schaal };
+}
+
+/**
+ * Een rij reist van de SQL naar een tabel. Lukt het, dan verdwijnt ze in de tabel.
+ * Wordt ze geweigerd, dan kleurt ze rood, krijgt de tabel een rode rand en keert de rij terug.
+ */
+async function rijNaar(naamTabel, tekst, id, gelukt = true) {
+  const doel = tabel(naamTabel);
+  if (meteen || rustig()) {
+    if (!gelukt) doel.classList.add("geweigerd");
+    return;
+  }
+  const rij = Object.assign(document.createElement("div"), { className: "rij", textContent: tekst });
+  podium.append(rij);
+  const van = plek($("uitkomst")), naar = plek(doel);
+  rij.style.left = `${van.x - rij.offsetWidth / 2}px`;
+  rij.style.top = `${van.y - 60}px`;
+  const dx = naar.x - van.x, dy = naar.y - (van.y - 60) - rij.offsetHeight / 2;
+  const duur = 900 / tempo;
+  await rij.animate([{ opacity: 0, transform: "translate(0, 0) scale(0.8)" }, { opacity: 1, offset: 0.15 }, { opacity: 1, transform: `translate(${dx}px, ${dy}px)` }], { duration: duur, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }).finished;
+  if (id !== beurt) { rij.remove(); throw new Gestopt(); }
+  if (gelukt) {
+    await rij.animate([{ opacity: 1, transform: `translate(${dx}px, ${dy}px)` }, { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(0.5)` }], { duration: 300 / tempo, fill: "forwards" }).finished;
+  } else {
+    rij.classList.add("fout");
+    doel.classList.add("geweigerd");
+    await rij.animate([0, -10, 10, -8, 8, 0].map((x) => ({ transform: `translate(${dx + x}px, ${dy}px)` })), { duration: 420 / tempo }).finished;
+    await rij.animate([{ opacity: 1, transform: `translate(${dx}px, ${dy}px)` }, { opacity: 0, transform: "translate(0, 0) scale(0.8)" }], { duration: 700 / tempo, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }).finished;
+  }
+  rij.remove();
+}
+
+/** Een kaartje onder een tabel, bv. "actief: true → false". */
+function label(naamTabel, tekst, soort = "") {
+  const kaartje = Object.assign(document.createElement("div"), { className: `label ${soort}`, textContent: tekst });
+  podium.append(kaartje);
+  const p = plek(tabel(naamTabel));
+  kaartje.style.left = `${Math.max(456, Math.min(1248 - kaartje.offsetWidth, p.x - kaartje.offsetWidth / 2))}px`;
+  kaartje.style.top = `${Math.min(p.onder + 8, 590)}px`;
+  requestAnimationFrame(() => kaartje.classList.add("aan"));
+}
+/** Eén attribuut in een tabel laten oplichten, bv. "Actief". */
+function flits(naamTabel, begin) {
+  for (const tekst of tabel(naamTabel).querySelectorAll("text")) {
+    if (tekst.textContent.startsWith(begin)) tekst.classList.add("flits");
+  }
+}
+
+/* ---------- De zes stappen van het verhaal ----------
+   stap("2.1", id, actie): de stem van regel 2.1 start, de ondertitel verschijnt, de actie loopt,
+   en de video wacht tot de stem uitgesproken is. De teksten staan in stem.json. */
+
+// Stap 1 — de gebruiker opent zijn overzicht: de database rekent de totalen uit (SELECT)
+async function overzicht(id) {
+  actie("Het overzicht openen", [["Maand", "november 2026"]]);
+  await stap("1.1", id, () => wacht(2600, id));
+  await stap("1.2", id, async () => {
+    await focus(["transactie", "categorie"], ["categorie-transactie"], id);
+    await typSql("SELECT c.soort,\n       SUM(t.bedrag) AS totaal\nFROM transactie t\nJOIN categorie c\n  ON c.categorienr = t.categorienr\nWHERE t.datum BETWEEN '2026-11-01'\n                  AND '2026-11-30'\nGROUP BY c.soort;", id);
+    uitkomst("inkomen | 1890.00\nuitgave | 1116.68", "goed");
+    actie("Het overzicht openen", [["Maand", "november 2026"], ["Inkomsten", "€1.890,00"], ["Uitgaven", "€1.116,68"]]);
+    await wacht(800, id);
+  });
+  await stap("1.3", id, async () => {
+    flits("categorie", "Soort"); flits("transactie", "Bedrag");
+    label("categorie", "soort: inkomen of uitgave"); label("transactie", "12 rijen → 2 groepen");
+    await wacht(3000, id);
+  });
+}
+
+// Stap 2 — hij voegt een uitgave toe: één INSERT, met twee vreemde sleutels
+async function uitgave(id) {
+  actie("Transactie toevoegen", [["Omschrijving", "Supermarkt"], ["Bedrag", "€40,00"], ["Categorie", "Boodschappen"], ["Rekening", "Zichtrekening"]]);
+  await stap("2.1", id, () => wacht(2200, id));
+  await stap("2.2", id, async () => {
+    await focus(["transactie"], [], id);
+    await typSql("INSERT INTO transactie\n  (transactienr, datum, omschrijving,\n   bedrag, categorienr, rekeningnr)\nVALUES\n  (27, '2026-11-28', 'Supermarkt',\n   40.00, 4, 1);", id);
+    await rijNaar("transactie", "27 · Supermarkt · 40.00", id);
+    uitkomst("INSERT 0 1  →  1 rij toegevoegd", "goed");
+    melding("Transactie toegevoegd.", "goed");
+    await wacht(800, id);
+  });
+  await stap("2.3", id, async () => {
+    await focus(["transactie", "categorie", "rekening"], ["categorie-transactie", "rekening-transactie"], id);
+    flits("transactie", "Categorienr"); flits("transactie", "Rekeningnr");
+    label("categorie", "4 = Boodschappen"); label("rekening", "1 = Zichtrekening");
+    await wacht(3000, id);
+  });
+  await stap("2.4", id, () => wacht(2500, id));
+}
+
+// Stap 3 — de budgetwaarschuwing: drie tabellen naast elkaar (JOIN) en optellen (SUM)
+async function budget(id) {
+  actie("Meteen na het bewaren", [["Categorie", "Boodschappen"], ["Maand", "november 2026"], ["Budget", "€250,00"]]);
+  await stap("3.1", id, () => wacht(2400, id));
+  await stap("3.2", id, async () => {
+    await focus(["budget", "categorie", "transactie"], ["categorie-budget", "categorie-transactie"], id);
+    await wacht(1600, id);
+  });
+  await stap("3.3", id, async () => {
+    await typSql("SELECT c.naam, b.limiet,\n       SUM(t.bedrag) AS uitgegeven\nFROM budget b\nJOIN categorie c\n  ON c.categorienr = b.categorienr\nJOIN transactie t\n  ON t.categorienr = b.categorienr\nWHERE b.maand = '2026-11'\n  AND c.naam = 'Boodschappen'\n  AND t.datum BETWEEN '2026-11-01'\n                  AND '2026-11-30'\nGROUP BY c.naam, b.limiet;", id);
+    uitkomst("Boodschappen | 250.00 | 276.20", "goed");
+    label("transactie", "5 rijen samen: 276.20");
+    label("budget", "limiet: 250.00");
+    await wacht(1500, id);
+  });
+  await stap("3.4", id, async () => {
+    melding("Boodschappen: Budget overschreden met €26,20.", "fout");
+    await wacht(2500, id);
+  });
+}
+
+// Stap 4 — vaste lasten: betalen is een INSERT met een extra nummer, uitzetten is een UPDATE
+async function vasteLasten(id) {
+  actie("Vaste last betalen", [["Vaste last", "Gsm-abonnement"], ["Bedrag", "€20,00"], ["Elke maand op de", "20e"]]);
+  await stap("4.1", id, () => wacht(2200, id));
+  await stap("4.2", id, async () => {
+    await focus(["transactie", "vaste_last"], ["vaste_last-transactie"], id);
+    await typSql("INSERT INTO transactie\n  (transactienr, datum, omschrijving,\n   bedrag, categorienr, rekeningnr,\n   vastelastnr)\nVALUES\n  (28, '2026-11-28', 'Gsm-abonnement',\n   20.00, 7, 1, 3);", id);
+    await rijNaar("transactie", "28 · Gsm-abonnement · 20.00", id);
+    uitkomst("INSERT 0 1  →  1 rij toegevoegd", "goed");
+    flits("transactie", "Vastelastnr");
+    label("vaste_last", "3 = Gsm-abonnement");
+    melding("Gsm-abonnement is betaald.", "goed");
+    await wacht(800, id);
+  });
+  await stap("4.3", id, () => wacht(3000, id));
+  await stap("4.4", id, async () => {
+    await typSql("SELECT v.naam, v.bedrag\nFROM vaste_last v\nWHERE v.actief = TRUE\n  AND v.vastelastnr NOT IN (\n    SELECT t.vastelastnr\n    FROM transactie t\n    WHERE t.vastelastnr IS NOT NULL\n      AND t.datum BETWEEN '2026-11-01'\n                      AND '2026-11-30');", id);
+    uitkomst("(0 rijen)  →  alles is betaald", "goed");
+    await wacht(2000, id);
+  });
+
+  await stap("4.5", id, async () => {
+    actie("Schakelaar Actief uit", [["Vaste last", "Fitness"], ["Bedrag", "€29,99"], ["Actief", "aan → uit"]]);
+    kleur($("sql"), ""); $("uitkomst").className = "";
+    await focus(["vaste_last"], [], id);
+    await wacht(1200, id);
+  });
+  await stap("4.6", id, async () => {
+    await typSql("UPDATE vaste_last\nSET actief = NOT actief\nWHERE vastelastnr = 5;", id);
+    flits("vaste_last", "Actief");
+    label("vaste_last", "actief: true → false");
+    uitkomst("UPDATE 1  →  1 rij gewijzigd", "goed");
+    melding("\"Fitness\" staat op inactief en telt niet meer mee.", "goed");
+    await wacht(1000, id);
+  });
+  await stap("4.7", id, () => wacht(2500, id));
+  await stap("4.8", id, () => wacht(2500, id));
+}
+
+// Stap 5 — een fout: de database weigert wat niet klopt (UNIQUE en CHECK)
+async function fout(id) {
+  actie("Een tweede budget", [["Categorie", "Boodschappen"], ["Maand", "november 2026"], ["Limiet", "€100,00"]]);
+  await stap("5.1", id, async () => {
+    await focus(["budget"], [], id);
+    await typSql("INSERT INTO budget\n  (budgetnr, maand, limiet, categorienr)\nVALUES\n  (9, '2026-11', 100, 4);", id);
+  });
+  await stap("5.2", id, async () => {
+    await rijNaar("budget", "9 · 2026-11 · 100", id, false);
+    uitkomst("ERROR: duplicate key value violates\nunique constraint\n\"budget_categorienr_maand_key\"", "fout");
+    flits("budget", "Maand");
+    label("budget", "UNIQUE (categorienr, maand)", "fout");
+    melding("Voor deze categorie bestaat al een budget in deze maand.", "fout");
+    await wacht(1500, id);
+  });
+  await stap("5.3", id, async () => {
+    actie("Een foute invoer", [["Omschrijving", "Fout"], ["Bedrag", "−€10,00"], ["Categorie", "Boodschappen"]]);
+    kleur($("sql"), ""); $("uitkomst").className = "";
+    await focus(["transactie"], [], id);
+    await wacht(800, id);
+  });
+  await stap("5.4", id, async () => {
+    await typSql("INSERT INTO transactie\n  (transactienr, datum, omschrijving,\n   bedrag, categorienr, rekeningnr)\nVALUES\n  (29, '2026-11-28', 'Fout',\n   -10, 4, 1);", id);
+    await rijNaar("transactie", "29 · Fout · -10", id, false);
+    uitkomst("ERROR: new row for relation \"transactie\"\nviolates check constraint\n\"transactie_bedrag_check\"", "fout");
+    flits("transactie", "Bedrag");
+    label("transactie", "CHECK (bedrag > 0)", "fout");
+    melding("Vul een bedrag groter dan €0 in.", "fout");
+    await wacht(1500, id);
+  });
+  await stap("5.5", id, () => wacht(2500, id));
+}
+
+// Stap 6 — verwijderen: de ene relatie weigert (RESTRICT), de andere neemt de rijen mee (CASCADE)
+async function verwijderen(id) {
+  actie("Categorie verwijderen", [["Categorie", "Boodschappen"], ["Nog gebruikt in", "9 transacties, 2 budgetten"]]);
+  await stap("6.1", id, () => wacht(2200, id));
+  await stap("6.2", id, async () => {
+    await focus(["categorie", "budget", "transactie"], ["categorie-budget", "categorie-transactie"], id);
+    await typSql("DELETE FROM categorie\nWHERE categorienr = 4;", id);
+    tabel("categorie").classList.add("geweigerd");
+    relatie("categorie-budget").classList.add("geweigerd");
+    uitkomst("ERROR: update or delete on table\n\"categorie\" violates foreign key\nconstraint \"budget_categorienr_fkey\"\non table \"budget\"", "fout");
+    label("budget", "verwijst nog naar categorie 4", "fout");
+    melding("\"Boodschappen\" wordt nog gebruikt. Verwijder die eerst.", "fout");
+    await wacht(2000, id);
+  });
+  await stap("6.3", id, async () => {
+    actie("Spaardoel verwijderen", [["Spaardoel", "Noodfonds"], ["Bijdragen", "3 stortingen, samen €700,00"]]);
+    await focus(["spaardoel", "spaarbijdrage"], ["spaardoel-spaarbijdrage"], id);
+    await typSql("DELETE FROM spaardoel\nWHERE spaardoelnr = 1;", id);
+    uitkomst("DELETE 1  →  en 3 bijdragen mee weg", "goed");
+    label("spaarbijdrage", "3 rijen mee verwijderd");
+    melding("Spaardoel verwijderd. Het geld staat weer op je rekening.", "goed");
+    await wacht(1500, id);
+  });
+  await stap("6.4", id, () => wacht(2500, id));
+  // Tot slot zoomt de camera uit: het hele ERD in beeld
+  await stap("6.5", id, async () => {
+    await focus([], [], id);
+    await wacht(2000, id);
+  });
+}
+
+/* ---------- Starten ---------- */
+
+/** Alles leeg en de camera uitgezoomd: zo begint elke stap. */
+function leeg() {
+  wisErd();
+  camera.classList.add("stil");
+  camera.style.transform = "translate(0px, 0px) scale(1)";
+  actie("", []);
+  kleur($("sql"), "");
+  $("uitkomst").className = "";
+}
+
+startSpeler({
+  video: "database",
+  scenes: [
+    { kort: "Overzicht", naam: "Het overzicht bekijken", fn: overzicht },
+    { kort: "Uitgave", naam: "Een uitgave toevoegen", fn: uitgave },
+    { kort: "Budget", naam: "De budgetwaarschuwing", fn: budget },
+    { kort: "Vaste lasten", naam: "Vaste lasten betalen en uitzetten", fn: vasteLasten },
+    { kort: "Een fout", naam: "Een fout maken", fn: fout },
+    { kort: "Verwijderen", naam: "Een categorie verwijderen", fn: verwijderen },
+  ],
+  // De tekening één keer laden en in de pagina zetten, zodat we haar onderdelen kunnen laten oplichten
+  bereidVoor: async () => {
+    if (camera.childElementCount === 0) {
+      const antwoord = await fetch("../database/ERD.svg");
+      if (!antwoord.ok) throw new Error(`ERD.svg niet gevonden (${antwoord.status})`);
+      camera.innerHTML = await antwoord.text(); // ons eigen bestand, geen invoer van een gebruiker
+    }
+    leeg();
+  },
+  voorElkeScene: leeg,
+  zetSnelheid: (tempo) => podium.style.setProperty("--zoom", `${0.9 / tempo}s`),
+});
+</script>
+</body>
+</html>

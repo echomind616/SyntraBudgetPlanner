@@ -44,21 +44,21 @@
   <!-- Elke lijn begint bij de tabel met de PK (één) en eindigt bij de tabel met de FK (veel) -->
   <g stroke="#ac7431" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#een)" marker-end="url(#nul-of-meer)">
     <!-- CATEGORIE 1 — N BUDGET -->
-    <path d="M180 380 V 210"/>
+    <path data-relatie="categorie-budget" d="M180 380 V 210"/>
     <!-- CATEGORIE 1 — N VASTE_LAST -->
-    <path d="M320 410 H 390 V 250 H 460"/>
+    <path data-relatie="categorie-vaste_last" d="M320 410 H 390 V 250 H 460"/>
     <!-- CATEGORIE 1 — N TRANSACTIE -->
-    <path d="M320 470 H 460"/>
+    <path data-relatie="categorie-transactie" d="M320 470 H 460"/>
     <!-- VASTE_LAST 1 — N TRANSACTIE (optioneel) -->
-    <path d="M600 288 V 380" stroke-dasharray="6 4" marker-start="url(#nul-of-een)"/>
+    <path data-relatie="vaste_last-transactie" d="M600 288 V 380" stroke-dasharray="6 4" marker-start="url(#nul-of-een)"/>
     <!-- REKENING 1 — N TRANSACTIE -->
-    <path d="M880 446 H 740"/>
+    <path data-relatie="rekening-transactie" d="M880 446 H 740"/>
     <!-- REKENING 1 — N VASTE_LAST -->
-    <path d="M1020 380 V 189 H 740"/>
+    <path data-relatie="rekening-vaste_last" d="M1020 380 V 189 H 740"/>
     <!-- REKENING 1 — N SPAARBIJDRAGE -->
-    <path d="M1020 512 V 650"/>
+    <path data-relatie="rekening-spaarbijdrage" d="M1020 512 V 650"/>
     <!-- SPAARDOEL 1 — N SPAARBIJDRAGE -->
-    <path d="M740 727 H 880"/>
+    <path data-relatie="spaardoel-spaarbijdrage" d="M740 727 H 880"/>
   </g>
 
   <!-- Leeswoord per relatie -->
@@ -77,7 +77,7 @@
   <!-- Stijl per tabel: kop 34px, rij 22px -->
 
   <!-- BUDGET -->
-  <g transform="translate(40 78)">
+  <g data-tabel="budget" transform="translate(40 78)">
     <rect width="280" height="132" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
     <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
     <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">BUDGET</text>
@@ -92,7 +92,7 @@
   </g>
 
   <!-- CATEGORIE -->
-  <g transform="translate(40 380)">
+  <g data-tabel="categorie" transform="translate(40 380)">
     <rect width="280" height="132" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
     <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
     <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">CATEGORIE</text>
@@ -106,7 +106,7 @@
   </g>
 
   <!-- VASTE_LAST -->
-  <g transform="translate(460 90)">
+  <g data-tabel="vaste_last" transform="translate(460 90)">
     <rect width="280" height="198" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
     <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
     <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">VASTE_LAST</text>
@@ -125,7 +125,7 @@
   </g>
 
   <!-- TRANSACTIE -->
-  <g transform="translate(460 380)">
+  <g data-tabel="transactie" transform="translate(460 380)">
     <rect width="280" height="198" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
     <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
     <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">TRANSACTIE</text>
@@ -145,7 +145,7 @@
   </g>
 
   <!-- REKENING -->
-  <g transform="translate(880 380)">
+  <g data-tabel="rekening" transform="translate(880 380)">
     <rect width="280" height="132" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
     <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
     <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">REKENING</text>
@@ -159,7 +159,7 @@
   </g>
 
   <!-- SPAARDOEL -->
-  <g transform="translate(460 650)">
+  <g data-tabel="spaardoel" transform="translate(460 650)">
     <rect width="280" height="154" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
     <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
     <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">SPAARDOEL</text>
@@ -174,7 +174,7 @@
   </g>
 
   <!-- SPAARBIJDRAGE -->
-  <g transform="translate(880 650)">
+  <g data-tabel="spaarbijdrage" transform="translate(880 650)">
     <rect width="280" height="154" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
     <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
     <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">SPAARBIJDRAGE</text>
