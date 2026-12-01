@@ -76,7 +76,7 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 ## 6. Wat je zelf nog moet doen
 1. `npm install` op beide laptops (Node.js LTS nodig).
 2. Bekijken met Live Server op `index.html`; tijdens het aanpassen `npm run watch` laten draaien.
-3. GitHub Pages instellen: **Settings → Pages → `main` / `(root)`**.
+3. De site staat online op Netlify: https://moniva-budgetplanner.netlify.app (zie de README).
 4. De ⏳-tests in het [testplan](testplan.md) uitvoeren, ook op de laptop van Angel.
 5. De taakverdeling in het [projectvoorstel](projectvoorstel.md) aanpassen.
 6. De database draait op **PostgreSQL**, zoals in de les (getest met PostgreSQL 18). Voer de scripts uit in pgAdmin of met `psql`, in de volgorde schema → seed → queries.

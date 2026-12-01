@@ -41,7 +41,7 @@ src/
 database/
   schema.sql  seed.sql  queries.sql  Moniva_normalisatie.xlsx
 documentatie/
-index.html, assets/      gebouwde site (Live Server en GitHub Pages), gemaakt door Vite: niet zelf aanpassen
+index.html, assets/      gebouwde site (voor Live Server), gemaakt door Vite: niet zelf aanpassen
 ```
 
 ## 3. Hoe de app werkt
@@ -202,9 +202,9 @@ Bij elke build zet `vite.config.ts` een versienummer achter de css en de js in `
 
 | Dienst | Kost | Opmerking |
 |---|---|---|
-| Netlify (tweede publieke URL: https://moniva-budgetplanner.netlify.app) | €0 | gratis plan met een maandelijkse limiet op builds en verkeer; `netlify.toml` zegt wat er online komt: alleen de website (`npm run netlify` zet ze in `netlify-site/`), niet de broncode of de database |
+| Netlify (de publieke URL: https://moniva-budgetplanner.netlify.app) | €0 | gratis plan met een maandelijkse limiet op builds en verkeer; `netlify.toml` zegt wat er online komt: alleen de website (`npm run netlify` zet ze in `netlify-site/`), niet de broncode of de database |
 | Supabase (de database ook online, optioneel) | €0 | gratis plan; een project dat een tijd niet gebruikt wordt, gaat in pauze en moet je in het dashboard weer starten. De app is er niet mee verbonden |
-| GitHub + GitHub Pages | €0 | publieke repository; `index.html` en `assets/` in de hoofdmap van `main` vormen de website |
+| GitHub | €0 | publieke repository voor de code en de samenwerking. GitHub Pages gebruiken we niet meer: de site staat alleen op Netlify |
 | npm-pakketten (Vite, TypeScript, Tailwind, Bootstrap Icons) | €0 | open source |
 | GSAP 3.15.1 met ScrollTrigger en SplitText | €0 | gratis *standard no charge license* (https://gsap.com/standard-license), ook voor de plugins |
 | Google Fonts | €0 | Anton en Inter Tight |

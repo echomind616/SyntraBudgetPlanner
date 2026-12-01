@@ -14,7 +14,7 @@ Gebouwd met enkel de leerstof uit **Roast & Co. (stap 1–7)** en **TypeScript (
 | Afzonderlijke database (PostgreSQL) | `database/schema.sql`, `database/seed.sql`, `database/queries.sql` |
 | Normalisatie en ERD | `database/Moniva_normalisatie.xlsx` en de tekening `database/ERD.svg` |
 | Documentatie | `documentatie/` |
-| Gebouwde site (Live Server en GitHub Pages) | `index.html` en `assets/` in de hoofdmap |
+| Gebouwde site (voor Live Server; Netlify bouwt ze zelf) | `index.html` en `assets/` in de hoofdmap |
 
 **Startpagina:** de site opent op een startpagina in de stijl van Finestar; *Open de app* brengt je naar het overzicht, het logo in de zijbalk brengt je terug.
 
@@ -77,17 +77,15 @@ psql -U postgres -d moniva -f database/queries.sql
 
 De app is **niet** met de database verbonden (dat vraagt de opdracht niet). De app bewaart haar gegevens in `localStorage`; de database heeft dezelfde structuur en dezelfde testgegevens.
 
-## Online zetten (gratis, GitHub Pages)
+## Online (gratis, Netlify)
 
-1. `npm run build` en commit `index.html` en `assets/`.
-2. Op GitHub: **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**.
-3. Na ongeveer een minuut staat de site op `https://echomind616.github.io/SyntraBudgetPlanner/`.
+De site staat op **https://moniva-budgetplanner.netlify.app**.
 
-## Ook op Netlify
-De site staat ook op `https://moniva-budgetplanner.netlify.app`. `npm run netlify` bouwt de site en zet alleen de website (`index.html`, `favicon.svg`, `assets/`, `tutorial/`) in de map `netlify-site/`; `netlify.toml` vertelt Netlify dat het die map moet publiceren.
+- `netlify.toml` vertelt Netlify wat er online komt. `npm run netlify` bouwt de site en zet alleen de website (`index.html`, `favicon.svg`, `assets/`, `tutorial/`) in de map `netlify-site/`; de broncode, de database en de documentatie komen niet online.
+- Netlify volgt GitHub niet vanzelf: na een wijziging aan de site moet ze opnieuw naar Netlify (een nieuwe *deploy*). Wie dat automatisch wil, koppelt de repository in het Netlify-dashboard (*Project configuration → Build & deploy → Link repository*); dan bouwt Netlify bij elke push naar `main`.
 
 ## Rondleiding
-`tutorial/index.html` is een rondleiding van ongeveer twee minuten die zichzelf afspeelt (snelheid instelbaar van 1× tot 2×): een getekende aanwijzer bedient de **echte app** in een kader, met ondertitels. Open het bestand met Live Server, of online op `https://echomind616.github.io/SyntraBudgetPlanner/tutorial/`. Met de stippen bovenaan spring je naar een scène (`?scene=3` kan ook). De rondleiding speelt met de demogegevens; je eigen gegevens worden opzijgezet en na afloop teruggezet.
+`tutorial/index.html` is een rondleiding van ongeveer twee minuten die zichzelf afspeelt (snelheid instelbaar van 1× tot 2×): een getekende aanwijzer bedient de **echte app** in een kader, met ondertitels. Open het bestand met Live Server, of online op `https://moniva-budgetplanner.netlify.app/tutorial/`. Met de stippen bovenaan spring je naar een scène (`?scene=3` kan ook). De rondleiding speelt met de demogegevens; je eigen gegevens worden opzijgezet en na afloop teruggezet.
 
 ## Documentatie
 - [Overzicht van de aanpassingen](documentatie/aanpassingen.md)

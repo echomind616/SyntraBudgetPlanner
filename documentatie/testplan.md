@@ -89,7 +89,7 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | R3 | Console | Geen fouten | Geen fouten | ✅ |
 | R4 | `npm run build` | Geen TypeScript-fouten | Gelukt | ✅ |
 | R5 | Herladen | Gegevens blijven (localStorage) | Na herladen staan de wijzigingen er nog | ✅ |
-| R6 | Online versie (GitHub Pages) | Werkt zoals lokaal | | ⏳ |
+| R6 | Online versie (Netlify) in de eigen browser nalopen | Werkt zoals lokaal | | ⏳ |
 | R13 | Online versie op Netlify | Site en rondleiding laden; broncode en database zijn niet bereikbaar | `/`, `/tutorial/` en de assets geven 200; `/src/main.ts`, `/database/schema.sql` en `/package.json` geven 404 | ✅ |
 | R7 | Kapotte gegevens in localStorage (3 foute transacties, budget met limiet 0, `vasteLasten` geen lijst) | App blijft werken, foute records vallen weg | Overzicht getekend, console leeg | ✅ |
 | R8 | *Minder beweging* aan in het besturingssysteem | Geen animaties | | ⏳ |

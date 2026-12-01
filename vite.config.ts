@@ -1,6 +1,6 @@
 // Vite: zet TypeScript en Tailwind om naar gewone HTML, CSS en JavaScript (Roast & Co., stap 6)
 // De broncode staat in src/. De gebouwde site komt in de hoofdmap, zodat
-// Live Server en GitHub Pages gewoon index.html kunnen openen.
+// Live Server gewoon index.html kan openen. (Netlify bouwt de site zelf, zie netlify.toml.)
 import { defineConfig, type Plugin } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -24,7 +24,7 @@ export default defineConfig({
   plugins: [tailwindcss(), versie()],
   root: "src",
   publicDir: "../public",
-  // Relatieve paden: werkt met Live Server én op GitHub Pages
+  // Relatieve paden: werkt met Live Server en op Netlify
   base: "./",
   build: {
     outDir: "..",
