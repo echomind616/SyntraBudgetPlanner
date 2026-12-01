@@ -10,14 +10,14 @@ INSERT INTO rekening (rekeningnr, naam, type, beginsaldo) VALUES
   (2, 'Portemonnee', 'cash', 60.00);
 
 INSERT INTO categorie (categorienr, naam, soort, kleur) VALUES
-  (1, 'Loon', 'inkomen', '#285b42'),
-  (2, 'Bijverdienste', 'inkomen', '#36875c'),
-  (3, 'Wonen', 'uitgave', '#1f4834'),
-  (4, 'Boodschappen', 'uitgave', '#8fb339'),
-  (5, 'Vervoer', 'uitgave', '#4e7c63'),
-  (6, 'Ontspanning', 'uitgave', '#b7791f'),
-  (7, 'Abonnementen', 'uitgave', '#6e8f5e'),
-  (8, 'Overig', 'uitgave', '#8a9488');
+  (1, 'Loon', 'inkomen', '#9887ef'),
+  (2, 'Bijverdienste', 'inkomen', '#eb6263'),
+  (3, 'Wonen', 'uitgave', '#338ced'),
+  (4, 'Boodschappen', 'uitgave', '#e76624'),
+  (5, 'Vervoer', 'uitgave', '#00a888'),
+  (6, 'Ontspanning', 'uitgave', '#d28e05'),
+  (7, 'Abonnementen', 'uitgave', '#e24d8b'),
+  (8, 'Overig', 'uitgave', '#0aac23');
 
 INSERT INTO vaste_last (vastelastnr, naam, bedrag, dag, actief, categorienr, rekeningnr) VALUES
   (1, 'Huur studio', 690.00, 1, TRUE, 3, 1),

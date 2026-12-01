@@ -117,6 +117,12 @@ SELECT * FROM transactie WHERE transactienr = 100;
 -- Verwijderen
 DELETE FROM transactie WHERE transactienr = 100;
 
+-- Een schakelaar omzetten: een vaste last op inactief zetten en weer actief maken
+-- (in de app: de schakelaar "Actief" op de pagina Vaste lasten). NOT keert TRUE en FALSE om.
+UPDATE vaste_last SET actief = NOT actief WHERE vastelastnr = 3;
+SELECT vastelastnr, naam, actief FROM vaste_last ORDER BY vastelastnr;
+UPDATE vaste_last SET actief = NOT actief WHERE vastelastnr = 3;
+
 -- =========================================================
 -- Integriteit: elk van deze statements MOET een fout geven.
 -- Haal de -- weg en voer ze één voor één uit.
