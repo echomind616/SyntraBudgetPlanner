@@ -17,7 +17,7 @@
 | PostgreSQL | afzonderlijke database | lessen databanken |
 | Normaliseren tot 3NV + ERD | gegevensmodel | Opdracht 2 (werkbon) |
 
-**Bewust niet gebruikt** (nog niet gezien): React, Bootstrap CSS, `fetch`/API, grafiekbibliotheken, animatiebibliotheken, klassen voor de UI, generics buiten de hulpfunctie `zoek()`, databasetriggers en -views.
+**Bewust niet gebruikt** (nog niet gezien): React, Bootstrap CSS, `fetch`/API, grafiekbibliotheken, klassen voor de UI, generics buiten de hulpfunctie `zoek()`, databasetriggers en -views.
 
 ## 2. Mappenstructuur
 
@@ -30,6 +30,9 @@ src/
   formatteer.ts          bedragen (cent → "€12,50") en datums
   startgegevens.ts       fictieve demogegevens
   opslag.ts              localStorage: laden (met controle) en bewaren
+  grafieken.ts             de twee grafieken van het overzicht, als SVG
+  voorkeuren.ts            welke blokken van het overzicht aan staan
+  animaties.ts             de animaties van de startpagina (GSAP)
   berekeningen.ts        alle berekeningen + de twee businessregels
   dom.ts                 hulpfuncties: zoek, maak, maakKnop, vulKeuzelijst, toonMelding
   paginas/
@@ -63,6 +66,31 @@ Elke pagina in `src/paginas/` heeft twee functies:
 
 Toevoegen en bewerken gebruiken hetzelfde formulier. Bij *bewerken* worden de velden ingevuld en komt het id in een verborgen veld. Is dat veld leeg, dan is het een nieuw item.
 
+### Dashboard: grafieken en *Dashboard aanpassen*
+Het overzicht heeft twee grafieken, getekend als SVG in `src/grafieken.ts`, zonder grafiekbibliotheek:
+
+| Blok | Wat het toont | Waarom het nuttig is | Berekening |
+|---|---|---|---|
+| **Saldoverloop** | een lijn met het saldo van alle rekeningen per dag, de laatste 30 dagen | je ziet of je saldo stijgt of daalt, wat er in 30 dagen veranderde en op welke dag het het laagst stond | `saldoVerloop()` in `berekeningen.ts`: voor elke dag `totaalSaldo(datum)` |
+| **Uitgaven per categorie** | een ring met de vijf grootste categorieën (de rest als *Andere*), het totaal in het midden en een lijst met bedrag en aandeel | je ziet waar je geld naartoe ging en hoeveel procent van je inkomsten je uitgaf | `uitgavenPerCategorieSinds()` en `totalenSinds()` |
+
+Ga je met de muis of je vinger over het saldoverloop, dan toont een aanwijzer de datum en het saldo van die dag (`pointermove` op een doorzichtig vlak over de grafiek). In de ring is elk deel een `<circle>` waarvan maar een stuk van de rand getekend wordt (`stroke-dasharray`); de bedragen staan altijd ook als tekst in de lijst ernaast, zodat je de kleur niet nodig hebt om ze te lezen.
+
+Met **Dashboard aanpassen** kies je welke blokken je ziet: saldoverloop, uitgaven per categorie, budgetten die aandacht vragen, nog te betalen en laatste transacties. Elk blok heeft in de HTML `data-blok="…"`, elke schakelaar `data-blok-schakelaar="…"`. De keuze staat in `src/voorkeuren.ts` en wordt bewaard in localStorage onder een eigen sleutel (`moniva-dashboard`). Het is een voorkeur van de gebruiker, geen gegeven van de budgetplanner: daarom staat ze niet in de database.
+
+De demokleuren van de categorieën zijn vervangen door zes kleuren die op de donkere achtergrond goed te onderscheiden zijn, ook voor wie kleurenblind is (nagekeken met een script: helderheid, contrast en onderscheid tussen buren). Dezelfde kleuren staan in `seed.sql` en in het normalisatiebestand.
+
+### Rondleiding (`tutorial/index.html`)
+Een losse pagina die de app toont in een `<iframe>` van 1280 × 720 en ze zelf bedient, als een schermopname die zichzelf afspeelt. Een script met zeven scènes (de eerste legt op het overzicht uit hoe *veilig te besteden* berekend wordt) zoekt telkens een element in de app, beweegt een getekende aanwijzer ernaartoe en klikt of typt echt (`element.click()`, een `input`-event per letter). Zo toont de rondleiding altijd de app zoals ze nu is. Voor het begin worden de gegevens uit localStorage opzijgezet onder één sleutel en na afloop (of bij het sluiten van de pagina) teruggezet. De pagina hoort niet bij de build van Vite: het is gewone HTML, CSS en JavaScript in één bestand.
+
+### Schakelaars
+Een schakelaar is een gewone checkbox met `role="switch"`; de stijl (`.schakelaar` in `style.css`) volgt uit `:checked`, zonder JavaScript. Er zijn er drie soorten:
+- **Actief** per vaste last (in de lijst en in het formulier): wijzigt het veld `actief`, in de database de kolom `vaste_last.actief BOOLEAN`. Een inactieve vaste last telt niet mee bij *nog te betalen* en dus niet bij *veilig te besteden*. In SQL: `UPDATE vaste_last SET actief = NOT actief WHERE vastelastnr = 3;`
+- **Toon ook inactieve** boven de lijst: een filter, zoals `WHERE actief = TRUE`.
+- **Alleen wat aandacht vraagt** op Budgetten: een filter op de status van businessregel 1, zoals query 5 met `HAVING`.
+
+De schakelaars in de lijst worden gemaakt door `maakSchakelaar()` in `dom.ts` en afgehandeld met één `change`-luisteraar op de tabel (event delegation).
+
 ### Elementen zoeken
 `zoek("#tx-bedrag", HTMLInputElement)` in `dom.ts` zoekt een element en kijkt met `instanceof` na of het van het verwachte soort is (narrowing, TypeScript hoofdstuk 6). Ontbreekt het element of is het een ander soort, dan staat er een duidelijke fout in de console.
 
@@ -70,7 +98,21 @@ Toevoegen en bewerken gebruiken hetzelfde formulier. Bij *bewerken* worden de ve
 Alle kleuren en lettertypes staan één keer in `@theme` in `style.css`: `nacht`, `paneel`, `paneel-licht` (achtergronden), `licht` en `grijs` (tekst), `lijn`, `accent` en de statuskleuren `goed`, `let-op` en `fout`. Elke variabele wordt een reeks Tailwind-classes (`bg-paneel`, `text-accent` …). De waarden zijn gemeten in de stylesheet van de Finestar-template. Anton heeft maar één dikte; daarom staat er nergens `font-bold` bij `font-display`.
 
 ### Animaties
-Twee kleine animaties in `style.css` (`@keyframes` in `@theme`), zonder JavaScript: een paneel schuift zacht in beeld als je een tab opent (`animate-verschijn`), en de voortgangsbalken vullen zich (`animate-vul`, via de hulpfunctie `maakBalk()` in `dom.ts`). In de HTML staat er altijd `motion-safe:` voor, zodat ze uit staan voor wie in het besturingssysteem minder beweging vraagt. Op de startpagina schuiven blokken met de class `onthul` in beeld terwijl je scrolt: dat is alleen CSS (`animation-timeline: view()`), in een `@supports`-blok, zodat een browser die het niet kent het blok gewoon toont.
+Er zijn twee soorten, en ze staan allemaal uit voor wie in het besturingssysteem *minder beweging* vraagt.
+
+**In de app: alleen CSS.** Twee kleine animaties in `style.css` (`@keyframes` in `@theme`): een paneel schuift zacht in beeld als je een tab opent (`animate-verschijn`), en de voortgangsbalken vullen zich (`animate-vul`, via `maakBalk()` in `dom.ts`). In de HTML staat er altijd `motion-safe:` voor.
+
+**Op de startpagina: GSAP**, de animatiebibliotheek die de Finestar-template zelf gebruikt. GSAP staat niet in de cursus; we hebben het bewust toegevoegd om de bewegingen van Finestar te kunnen vertalen. Alles staat in één bestand, `src/animaties.ts`, en de pagina werkt ook zonder dat bestand.
+
+| Functie in `animaties.ts` | Wat je ziet | Hoe |
+|---|---|---|
+| `heroIntro()` | bij het laden groeien de kolomlijnen, daarna komen de letters, de titel en de knoppen | `gsap.from()` met `stagger`; de titel wordt met `SplitText` in regels gesplitst |
+| `letterKolommen()` | de grote letters M-O-N-I-V-A schuiven om en om op en neer terwijl je scrolt (parallax) | `ScrollTrigger` met `scrub: true` |
+| `statement()` | de woorden van de grote zin worden één voor één helder | `SplitText` in woorden + `scrub` |
+| `titels()` en `onthulBlokken()` | titels en blokken schuiven in beeld zodra ze zichtbaar worden | `ScrollTrigger` met `once: true`; een blok krijgt in de HTML de class `onthul` |
+| `telCijfersOp()` | de vier bedragen tellen op van €0 | GSAP animeert een gewoon object `{ cent: 0 }`; het bedrag staat in `data-cent` |
+
+`gsap.from()` beschrijft de *beginstand*: de pagina zelf staat in de eindstand. Faalt het script, dan is alles gewoon zichtbaar. `gsap.matchMedia()` zorgt dat niets start bij *minder beweging*. Het script is door GSAP gegroeid van 37 kB naar 160 kB (59 kB gecomprimeerd).
 
 ### Veiligheid
 Alles wat een gebruiker typt, komt via `textContent` of `createElement` op de pagina, nooit via `innerHTML` (Roast & Co. 4.4, XSS). Getest: `<b>test</b>` verschijnt letterlijk.
@@ -156,6 +198,7 @@ Bij elke build zet `vite.config.ts` een versienummer achter de css en de js in `
 |---|---|---|
 | GitHub + GitHub Pages | €0 | publieke repository; `index.html` en `assets/` in de hoofdmap van `main` vormen de website |
 | npm-pakketten (Vite, TypeScript, Tailwind, Bootstrap Icons) | €0 | open source |
+| GSAP 3.15.1 met ScrollTrigger en SplitText | €0 | gratis *standard no charge license* (https://gsap.com/standard-license), ook voor de plugins |
 | Google Fonts | €0 | Anton en Inter Tight |
 | PostgreSQL, pgAdmin, VS Code, Node | €0 | lokaal |
 | **Totaal** | **€0** | |

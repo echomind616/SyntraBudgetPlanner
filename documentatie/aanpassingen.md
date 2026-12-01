@@ -18,11 +18,11 @@ De eerste versie gebruikte technieken die we nog niet gezien hebben. Deze versie
 | hash-router (`location.hash`, `hashchange`) | **tabs** met `role="tab"`, `aria-controls` en `hidden` (Roast & Co. 4.2) |
 | Bootstrap-modals voor formulieren | **formulieren in de pagina zelf**; bewerken vult hetzelfde formulier |
 | Bootstrap-toasts | één **meldingsvak** met `hidden` en `textContent` |
-| `requestAnimationFrame`, `IntersectionObserver`, parallax, count-up | geen JavaScript-animaties: Tailwind-`transition` bij hover en twee kleine CSS-animaties (`@keyframes`) voor de panelen en de voortgangsbalken |
+| `requestAnimationFrame`, `IntersectionObserver`, parallax, count-up | twee grafieken op het overzicht, zelf getekend als SVG (geen grafiekbibliotheek); in de app alleen CSS (`transition` en twee `@keyframes`); op de startpagina **GSAP met ScrollTrigger en SplitText**, in één bestand `src/animaties.ts` |
 | `Intl.NumberFormat`, `toLocaleDateString` | eigen `formatteerBedrag()` en `formatteerDatum()` (zoals `formatteerPrijs` in 3.4) |
 | `Store`-objecten met `listeners`, `Object.fromEntries`, `FormData` | gewone functies, `querySelector`, `.value` |
 | `escapeHtml` met `innerHTML` | **`textContent` en `createElement`** voor alles wat de gebruiker typt (4.4) |
-| landingspagina met scroll-animaties | een **startpagina in de compositie van Finestar, zonder scroll-JavaScript**: HTML en Tailwind, met scroll-animaties in alleen CSS |
+| landingspagina met scroll-animaties | een **startpagina in de compositie van Finestar**: HTML en Tailwind, met de animaties van GSAP (intro, parallax, onthullen, optellen) |
 | bedragen als kommagetallen | **bedragen in cent** (`bedragInCent`), zoals `prijsInCent` in de TS-cursus |
 
 ## 3. Eenvoudiger en overzichtelijker

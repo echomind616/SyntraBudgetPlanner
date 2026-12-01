@@ -81,6 +81,9 @@ De app is **niet** met de database verbonden (dat vraagt de opdracht niet). De a
 2. Op GitHub: **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**.
 3. Na ongeveer een minuut staat de site op `https://echomind616.github.io/SyntraBudgetPlanner/`.
 
+## Rondleiding
+`tutorial/index.html` is een rondleiding van ongeveer twee minuten die zichzelf afspeelt (snelheid instelbaar van 1× tot 2×): een getekende aanwijzer bedient de **echte app** in een kader, met ondertitels. Open het bestand met Live Server, of online op `https://echomind616.github.io/SyntraBudgetPlanner/tutorial/`. Met de stippen bovenaan spring je naar een scène (`?scene=3` kan ook). De rondleiding speelt met de demogegevens; je eigen gegevens worden opzijgezet en na afloop teruggezet.
+
 ## Documentatie
 - [Overzicht van de aanpassingen](documentatie/aanpassingen.md)
 - [Technische documentatie](documentatie/technische-documentatie.md)

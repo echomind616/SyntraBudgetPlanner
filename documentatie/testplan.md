@@ -23,6 +23,7 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | B3 | Tweede budget voor dezelfde categorie en maand | Foutmelding | | ⏳ |
 | B4 | Budget bewerken en verwijderen | Werkt, transacties blijven | | ⏳ |
 | B5 | Budget precies opgebruikt | "Opgebruikt" | | ⏳ |
+| B6 | Schakelaar *Alleen wat aandacht vraagt* | Alleen budgetten op 80% of meer; is er geen, dan een melding | 4 kaarten → "Geen budgetten die aandacht vragen in december 2026." | ✅ |
 
 ## 3. Spaardoelen
 | # | Test | Verwacht | Resultaat | Status |
@@ -35,9 +36,11 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 ## 4. Vaste lasten (businessregel 2)
 | # | Test | Verwacht | Resultaat | Status |
 |---|---|---|---|---|
-| V1 | "Betaald" voor Gsm (€20) op het overzicht | Saldo −20, openstaand −20, veilig gelijk | €1685,09 → €1665,09; €20 → €0; veilig €1590,09 blijft | ✅ |
+| V1 | "Betalen" voor Gsm (€20) op het overzicht | Saldo −20, openstaand −20, veilig gelijk | €1685,09 → €1665,09; €20 → €0; veilig €1590,09 blijft | ✅ |
 | V2 | Dag 31 ingeven | Geweigerd (1 tot 28) | | ⏳ |
-| V3 | Vaste last op inactief | Telt niet meer mee bij "nog te betalen" | | ⏳ |
+| V3 | Schakelaar *Actief* uitzetten in de lijst | Status *Inactief*, telt niet meer mee bij "nog te betalen"; weer aanzetten herstelt dat | Huur studio: `actief` false en weer true, melding getoond | ✅ |
+| V4 | Schakelaar *Toon ook inactieve* uit | Inactieve vaste lasten verdwijnen uit de lijst | 5 rijen → 4 rijen | ✅ |
+| V5 | Knop *Betalen* in de kolom *Deze maand* | Transactie erbij, status wordt *Betaald* | 16 → 17 transacties, 4 → 3 open | ✅ |
 
 ## 5. Overzicht en rapport
 | # | Test | Verwacht | Resultaat | Status |
@@ -45,6 +48,12 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | O1 | Inkomsten en uitgaven november | Gelijk aan SQL-query 2 | €1890,00 en €1116,68, ook in SQL | ✅ |
 | O2 | Saldo | Gelijk aan SQL-query 8 | €1705,09 (1694,09 + 11,00) | ✅ |
 | O3 | Rapport: uitgaven per categorie | Som = uitgaven van de maand | | ⏳ |
+| O4 | Saldoverloop: het laatste punt | Gelijk aan *Saldo van je rekeningen* | €2231,77 in beide | ✅ |
+| O5 | Saldoverloop: met de muis over de grafiek | Aanwijzer met datum en saldo van die dag | 19/11/2026 · €1146,17 | ✅ |
+| O6 | Uitgaven per categorie | Vijf delen, de lijst telt op tot het totaal in het midden | 739,50 + 237,75 + 92,49 + 39,50 + 33,99 = €1143,23; 53% van de inkomsten | ✅ |
+| O7 | *Dashboard aanpassen*: schakelaar *Saldoverloop* uit | Het blok verdwijnt, het andere blok krijgt de hele breedte | Verborgen; kaart van 396 px naar 938 px | ✅ |
+| O8 | Herladen na O7 | De keuze is onthouden | Blok nog verborgen, schakelaar uit | ✅ |
+| O9 | Overzicht op 500 px met beide grafieken | Geen horizontale scroll | Geen horizontale scroll | ✅ |
 
 ## 6. Beheer
 | # | Test | Verwacht | Resultaat | Status |
@@ -64,6 +73,14 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | C5 | Na *Alles wissen*: *Demogegevens herstellen* | De demo is terug | 2 rekeningen, 8 categorieën, 26 transacties | ✅ |
 | C6 | Na *Alles wissen*: een eigen rekening, categorie en transactie toevoegen | Werkt, cijfers kloppen | | ⏳ |
 
+## 6c. Rondleiding
+| # | Test | Verwacht | Resultaat | Status |
+|---|---|---|---|---|
+| W1 | `tutorial/index.html` volledig afspelen | Zeven scènes na elkaar, beginnend op het overzicht; eindkaart; geen fouten in de console | Afgespeeld in ± 1 min 50 s op snelheid 1,2×; de startpagina komt niet in beeld; console leeg | ✅ |
+| W2 | Eigen gegevens vóór de rondleiding | Na afloop staan ze er weer | Eigen rekening en dashboardkeuze teruggezet | ✅ |
+| W3 | Een stip aanklikken of `?scene=3` | De rondleiding start bij die scène | | ⏳ |
+| W4 | Online versie van de rondleiding | Werkt zoals lokaal | | ⏳ |
+
 ## 7. Responsief en technisch
 | # | Test | Verwacht | Resultaat | Status |
 |---|---|---|---|---|
@@ -76,7 +93,9 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | R7 | Kapotte gegevens in localStorage (3 foute transacties, budget met limiet 0, `vasteLasten` geen lijst) | App blijft werken, foute records vallen weg | Overzicht getekend, console leeg | ✅ |
 | R8 | *Minder beweging* aan in het besturingssysteem | Geen animaties | | ⏳ |
 | R9 | Nieuwe huisstijl (donker, Anton, amber): alle 7 tabbladen en de startpagina op 375 px | Geen horizontale scroll, alles leesbaar | Geen horizontale scroll; transactie toevoegen werkt | ✅ |
-| R10 | Scroll-animaties op de startpagina in Chrome, Edge en Firefox | Blokken schuiven in beeld, of staan er gewoon | | ⏳ |
+| R10 | Animaties op de startpagina (GSAP) in Chrome | Intro speelt, cijfers tellen op, blokken schuiven in beeld, geen fouten in de console | Na 3 s alles zichtbaar; €372,98 → €1943,29; console leeg; ook op 500 px | ✅ |
+| R11 | Zelfde in Edge en Firefox | Zelfde gedrag | | ⏳ |
+| R12 | *Minder beweging* aan: startpagina | Alles staat er meteen, niets beweegt | Alles meteen zichtbaar, console leeg | ✅ |
 
 ## 8. Database (PostgreSQL 18)
 | # | Test | Verwacht | Resultaat | Status |

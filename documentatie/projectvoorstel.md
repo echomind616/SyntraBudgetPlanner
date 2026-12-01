@@ -29,6 +29,7 @@ Veel studenten en starters weten op het einde van de maand niet waar hun geld na
 | Tailwind CSS 4 + Bootstrap Icons | geleerd in Roast & Co. stap 1–2; eigen huisstijl met `@theme` | `src/style.css` |
 | TypeScript | geleerd in Roast & Co. stap 7 en de TS-cursus H1–8; fouten vinden vóór de code draait | alle code in `src/*.ts` |
 | Vite + npm | Roast & Co. stap 6: ontwikkelserver en build | `npm run dev`, `npm run build` |
+| GSAP (aanvullend hulpmiddel, niet uit de cursus) | de animaties van Finestar vertalen: Finestar gebruikt GSAP zelf; gratis licentie | alleen op de startpagina, in `src/animaties.ts` |
 | localStorage + JSON | gegevens bewaren zonder server (Roast & Co. 4.4) | `src/opslag.ts` |
 | PostgreSQL | relationele database uit de lessen | `database/` |
 | Git + GitHub + GitHub Pages | versiebeheer, samenwerking, gratis publicatie | commit per stap |
@@ -61,7 +62,7 @@ Genormaliseerd van een kasboek, een spaarboekje en een budgetplan tot **3NV**, z
 | één amber accent (`#d28f3f`) | hetzelfde accent, voor knoppen, het belangrijkste bedrag en de gekozen tab; groen, geel en rood alleen voor de status van een budget |
 | pil-knoppen met een rond pijltje, dunne randen, kleine afgeronde hoeken | `.btn`, `.btn-icoon` en `.kaart` in `style.css` |
 | trage, zachte hover-overgangen | `transition duration-300` op knoppen, tabs en rijen |
-| inhoud die in beeld schuift bij het scrollen | blokken op de startpagina schuiven in beeld bij het scrollen (alleen CSS); een paneel schuift in beeld bij het openen van een tab; voortgangsbalken vullen zich. Alles staat uit bij *minder beweging* |
+| intro bij het laden, parallax-letters, tekst die oplicht en inhoud die in beeld schuift bij het scrollen, cijfers die optellen | dezelfde bewegingen op de startpagina, met GSAP (zoals Finestar); in de app blijft het rustig: een paneel schuift in beeld en balken vullen zich. Alles staat uit bij *minder beweging* |
 
 ## 7. Publicatie en budget
 GitHub Pages, totaal **€0** (zie de technische documentatie).
