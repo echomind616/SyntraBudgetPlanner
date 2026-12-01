@@ -1,18 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="1200" height="880" font-family="Inter, system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="'Inter Tight', Inter, system-ui, sans-serif">
   <title>ERD Moniva — 7 entiteiten, 8 relaties (3NV)</title>
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap");
-    .display { font-family: "Space Grotesk", system-ui, sans-serif; }
-    .titel { text-transform: uppercase; letter-spacing: -0.02em; }
+    @import url("https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter+Tight:wght@400;500;600;700&amp;display=swap");
+    /* Anton heeft maar één dikte: daarom font-weight 400, ook waar het element 700 vraagt */
+    .display { font-family: "Anton", "Arial Narrow", Impact, sans-serif; font-weight: 400; }
+    .titel { text-transform: uppercase; letter-spacing: 0.01em; }
     .kop { letter-spacing: 0.06em; }
   </style>
-  <rect width="1200" height="880" fill="#f7f5f0"/>
+  <rect width="1200" height="900" fill="#f7f5f0"/>
 
   <!-- Titel en legende -->
-  <text x="40" y="40" class="display titel" font-size="28" font-weight="700" fill="#1a1a1a">ERD Moniva</text>
+  <text x="40" y="40" class="display titel" font-size="28" font-weight="700" fill="#0b0d12">ERD Moniva</text>
   <text x="40" y="64" font-size="14" fill="#6b665e">7 entiteiten, 8 relaties (1 — N) · resultaat van de normalisatie tot 3NV</text>
-  <g font-size="12" fill="#1a1a1a">
-    <rect x="760" y="26" width="28" height="18" rx="9" fill="#f5a524"/><text x="766" y="39" font-weight="700">PK</text><text x="796" y="39">primaire sleutel</text>
+  <g font-size="12" fill="#0b0d12">
+    <rect x="760" y="26" width="28" height="18" rx="9" fill="#d28f3f"/><text x="766" y="39" font-weight="700">PK</text><text x="796" y="39">primaire sleutel</text>
     <rect x="910" y="26" width="28" height="18" rx="9" fill="#e9e3d8"/><text x="917" y="39" font-weight="700">FK</text><text x="946" y="39">vreemde sleutel</text>
   </g>
 
@@ -20,28 +21,28 @@
        auto-start-reverse draait het symbool aan het begin van een lijn om, zodat beide kanten kloppen. -->
   <defs>
     <marker id="een" viewBox="-30 -10 32 20" refX="0" refY="0" markerWidth="32" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse" overflow="visible">
-      <path d="M-8 -7 V 7 M-14 -7 V 7" stroke="#c2560c" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M-8 -7 V 7 M-14 -7 V 7" stroke="#ac7431" stroke-width="2" fill="none" stroke-linecap="round"/>
     </marker>
     <marker id="nul-of-een" viewBox="-30 -10 32 20" refX="0" refY="0" markerWidth="32" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse" overflow="visible">
-      <path d="M-8 -7 V 7" stroke="#c2560c" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <circle cx="-18" cy="0" r="4.5" fill="#f7f5f0" stroke="#c2560c" stroke-width="2"/>
+      <path d="M-8 -7 V 7" stroke="#ac7431" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="-18" cy="0" r="4.5" fill="#f7f5f0" stroke="#ac7431" stroke-width="2"/>
     </marker>
     <marker id="nul-of-meer" viewBox="-30 -10 32 20" refX="0" refY="0" markerWidth="32" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse" overflow="visible">
-      <path d="M-14 0 L0 -8 M-14 0 L0 8 M-14 0 H0" stroke="#c2560c" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <circle cx="-20" cy="0" r="4.5" fill="#f7f5f0" stroke="#c2560c" stroke-width="2"/>
+      <path d="M-14 0 L0 -8 M-14 0 L0 8 M-14 0 H0" stroke="#ac7431" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="-20" cy="0" r="4.5" fill="#f7f5f0" stroke="#ac7431" stroke-width="2"/>
     </marker>
   </defs>
 
   <!-- Legende van de symbolen -->
-  <g font-size="12" fill="#1a1a1a">
-    <line x1="760" y1="58" x2="790" y2="58" stroke="#c2560c" stroke-width="2" marker-end="url(#een)"/><text x="798" y="62">precies één</text>
-    <line x1="900" y1="58" x2="930" y2="58" stroke="#c2560c" stroke-width="2" marker-end="url(#nul-of-een)"/><text x="938" y="62">nul of één</text>
-    <line x1="1040" y1="58" x2="1070" y2="58" stroke="#c2560c" stroke-width="2" marker-end="url(#nul-of-meer)"/><text x="1078" y="62">nul of meer</text>
+  <g font-size="12" fill="#0b0d12">
+    <line x1="760" y1="58" x2="790" y2="58" stroke="#ac7431" stroke-width="2" marker-end="url(#een)"/><text x="798" y="62">precies één</text>
+    <line x1="900" y1="58" x2="930" y2="58" stroke="#ac7431" stroke-width="2" marker-end="url(#nul-of-een)"/><text x="938" y="62">nul of één</text>
+    <line x1="1040" y1="58" x2="1070" y2="58" stroke="#ac7431" stroke-width="2" marker-end="url(#nul-of-meer)"/><text x="1078" y="62">nul of meer</text>
   </g>
 
   <!-- ================= RELATIES (eerst, zodat de tabellen erboven liggen) ================= -->
   <!-- Elke lijn begint bij de tabel met de PK (één) en eindigt bij de tabel met de FK (veel) -->
-  <g stroke="#c2560c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#een)" marker-end="url(#nul-of-meer)">
+  <g stroke="#ac7431" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#een)" marker-end="url(#nul-of-meer)">
     <!-- CATEGORIE 1 — N BUDGET -->
     <path d="M180 380 V 210"/>
     <!-- CATEGORIE 1 — N VASTE_LAST -->
@@ -78,12 +79,12 @@
   <!-- BUDGET -->
   <g transform="translate(40 78)">
     <rect width="280" height="132" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
-    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#111111"/>
-    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#f5a524">BUDGET</text>
-    <g font-size="13" fill="#1a1a1a">
-      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#f5a524"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
+    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
+    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">BUDGET</text>
+    <g font-size="13" fill="#0b0d12">
+      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#d28f3f"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
       <text x="74" y="55" font-weight="600">Budgetnr</text>
-      <text x="74" y="77">Maand</text>
+      <text x="74" y="77">Maand (één budget per categorie per maand)</text>
       <text x="74" y="99">Limiet</text>
       <rect x="40" y="108" width="26" height="17" rx="8.5" fill="#e9e3d8"/><text x="45" y="121" font-size="11" font-weight="700">FK</text>
       <text x="74" y="121" font-style="italic">Categorienr</text>
@@ -93,10 +94,10 @@
   <!-- CATEGORIE -->
   <g transform="translate(40 380)">
     <rect width="280" height="132" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
-    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#111111"/>
-    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#f5a524">CATEGORIE</text>
-    <g font-size="13" fill="#1a1a1a">
-      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#f5a524"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
+    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
+    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">CATEGORIE</text>
+    <g font-size="13" fill="#0b0d12">
+      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#d28f3f"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
       <text x="74" y="55" font-weight="600">Categorienr</text>
       <text x="74" y="77">Naam</text>
       <text x="74" y="99">Soort (inkomen / uitgave)</text>
@@ -107,10 +108,10 @@
   <!-- VASTE_LAST -->
   <g transform="translate(460 90)">
     <rect width="280" height="198" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
-    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#111111"/>
-    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#f5a524">VASTE_LAST</text>
-    <g font-size="13" fill="#1a1a1a">
-      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#f5a524"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
+    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
+    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">VASTE_LAST</text>
+    <g font-size="13" fill="#0b0d12">
+      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#d28f3f"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
       <text x="74" y="55" font-weight="600">Vastelastnr</text>
       <text x="74" y="77">Naam</text>
       <text x="74" y="99">Bedrag</text>
@@ -126,10 +127,10 @@
   <!-- TRANSACTIE -->
   <g transform="translate(460 380)">
     <rect width="280" height="198" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
-    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#111111"/>
-    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#f5a524">TRANSACTIE</text>
-    <g font-size="13" fill="#1a1a1a">
-      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#f5a524"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
+    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
+    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">TRANSACTIE</text>
+    <g font-size="13" fill="#0b0d12">
+      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#d28f3f"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
       <text x="74" y="55" font-weight="600">Transactienr</text>
       <text x="74" y="77">Datum</text>
       <text x="74" y="99">Omschrijving</text>
@@ -146,10 +147,10 @@
   <!-- REKENING -->
   <g transform="translate(880 380)">
     <rect width="280" height="132" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
-    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#111111"/>
-    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#f5a524">REKENING</text>
-    <g font-size="13" fill="#1a1a1a">
-      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#f5a524"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
+    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
+    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">REKENING</text>
+    <g font-size="13" fill="#0b0d12">
+      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#d28f3f"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
       <text x="74" y="55" font-weight="600">Rekeningnr</text>
       <text x="74" y="77">Naam</text>
       <text x="74" y="99">Type (betaalrekening / cash)</text>
@@ -160,10 +161,10 @@
   <!-- SPAARDOEL -->
   <g transform="translate(460 650)">
     <rect width="280" height="154" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
-    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#111111"/>
-    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#f5a524">SPAARDOEL</text>
-    <g font-size="13" fill="#1a1a1a">
-      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#f5a524"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
+    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
+    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">SPAARDOEL</text>
+    <g font-size="13" fill="#0b0d12">
+      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#d28f3f"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
       <text x="74" y="55" font-weight="600">Spaardoelnr</text>
       <text x="74" y="77">Naam</text>
       <text x="74" y="99">Doelbedrag</text>
@@ -175,10 +176,10 @@
   <!-- SPAARBIJDRAGE -->
   <g transform="translate(880 650)">
     <rect width="280" height="154" rx="16" fill="#ffffff" stroke="#e9e3d8" stroke-width="1"/>
-    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#111111"/>
-    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#f5a524">SPAARBIJDRAGE</text>
-    <g font-size="13" fill="#1a1a1a">
-      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#f5a524"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
+    <path d="M0 16 a16 16 0 0 1 16 -16 h248 a16 16 0 0 1 16 16 v18 h-280 z" fill="#0b0d12"/>
+    <text x="14" y="23" class="display kop" font-size="15" font-weight="700" fill="#d28f3f">SPAARBIJDRAGE</text>
+    <g font-size="13" fill="#0b0d12">
+      <rect x="10" y="42" width="28" height="17" rx="8.5" fill="#d28f3f"/><text x="15" y="55" font-size="11" font-weight="700">PK</text>
       <text x="74" y="55" font-weight="600">Bijdragenr</text>
       <text x="74" y="77">Datum</text>
       <text x="74" y="99">Bedrag</text>
@@ -189,5 +190,9 @@
     </g>
   </g>
 
-  <text x="40" y="860" font-size="12" fill="#6b665e">Stippellijn = optionele relatie: een transactie is de betaling van 0 of 1 vaste last. Volledige uitwerking: Moniva_normalisatie.xlsx (tabbladen 0NV → ERD) en schema.sql.</text>
+  <g font-size="12" fill="#6b665e">
+    <text x="40" y="846">Stippellijn = optionele relatie: een transactie is de betaling van 0 of 1 vaste last. Wordt de vaste last verwijderd, dan blijft de betaling bewaard (ON DELETE SET NULL).</text>
+    <text x="40" y="864">Wordt een spaardoel verwijderd, dan verdwijnen ook zijn bijdragen (ON DELETE CASCADE). Alle andere verwijzingen weigeren het verwijderen zolang ze gebruikt worden.</text>
+    <text x="40" y="882">Volledige uitwerking: Moniva_normalisatie.xlsx (tabbladen 0NV → ERD) en schema.sql.</text>
+  </g>
 </svg>
