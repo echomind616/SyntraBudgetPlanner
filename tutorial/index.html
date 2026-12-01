@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moniva – rondleiding</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Dezelfde huisstijl als de app (zie src/style.css) */
+  :root {
+    color-scheme: dark;
+    --nacht: #0b0d12; --paneel: #141821; --paneel-licht: #262b36;
+    --licht: #edeff2; --grijs: #a3a9b6; --lijn: #e2e5ea33; --accent: #d28f3f;
+    --zacht: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #05060a; color: var(--licht); font: 14px/1.5 "Inter Tight", system-ui, sans-serif; overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---- De balk van de speler ---- */
+  .speler { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 10px 16px; background: var(--nacht); border-bottom: 1px solid var(--lijn); }
+  .speler .titel { flex: 1 1 240px; min-width: 0; }
+  .speler .titel b { font: 400 18px "Anton", sans-serif; text-transform: uppercase; letter-spacing: 0.03em; margin-right: 10px; }
+  .speler .titel span { color: var(--grijs); }
+  .stippen { display: flex; gap: 6px; }
+  .stippen button { width: 26px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--paneel-licht); transition: background 0.3s; }
+  .stippen button.geweest { background: var(--grijs); }
+  .stippen button[aria-current="true"] { background: var(--accent); }
+  .knop { border: 1px solid var(--lijn); border-radius: 999px; background: transparent; padding: 7px 16px; font-weight: 600; font-size: 13px; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  .knop:hover { border-color: var(--licht); }
+  .knop.accent { background: var(--accent); border-color: var(--accent); color: var(--nacht); }
+  a.knop { text-decoration: none; color: inherit; display: inline-block; }
+
+  /* ---- Het podium: altijd 1280 × 720, verkleind tot het in het venster past ---- */
+  .zaal { position: relative; display: grid; place-items: center; overflow: hidden; }
+  #podium { position: relative; width: 1280px; height: 720px; flex: none; transform-origin: center; background: var(--nacht); border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--lijn), 0 30px 80px #000a; }
+  #app { width: 1280px; height: 720px; border: 0; display: block; }
+  /* Een doorzichtige laag: tijdens de rondleiding bedient alleen het script de app */
+  #scherm { position: absolute; inset: 0; z-index: 2; }
+
+  /* De getekende muisaanwijzer */
+  #muis { position: absolute; z-index: 5; left: 640px; top: 420px; width: 22px; height: 22px; pointer-events: none; transition: left var(--reis, 0.42s) cubic-bezier(0.65, 0, 0.35, 1), top var(--reis, 0.42s) cubic-bezier(0.65, 0, 0.35, 1); filter: drop-shadow(0 2px 4px #000a); }
+  #muis::after { content: ""; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; transform: scale(0.4); }
+  #muis.klik::after { animation: klik 0.45s var(--zacht); }
+  @keyframes klik { from { opacity: 1; transform: scale(0.4); } to { opacity: 0; transform: scale(1.6); } }
+
+  /* De kader die iets aanwijst */
+  #kader { position: absolute; z-index: 4; pointer-events: none; border: 2px solid var(--accent); border-radius: 10px; box-shadow: 0 0 0 9999px #0b0d1299; opacity: 0; transition: opacity 0.32s var(--zacht), left 0.32s var(--zacht), top 0.32s var(--zacht), width 0.32s var(--zacht), height 0.32s var(--zacht); }
+  #kader.aan { opacity: 1; }
+
+  /* De ondertitel, zoals bij een video */
+  #ondertitel { position: absolute; z-index: 6; left: 50%; bottom: 26px; transform: translate(-50%, 12px); max-width: 880px; padding: 12px 22px; border-radius: 8px; background: #0b0d12f2; border: 1px solid var(--lijn); font-size: 19px; line-height: 1.35; text-align: center; opacity: 0; transition: opacity 0.32s var(--zacht), transform 0.32s var(--zacht); }
+  #ondertitel.aan { opacity: 1; transform: translate(-50%, 0); }
+  #ondertitel b { color: var(--accent); font-weight: 600; }
+
+  /* Het doek tussen twee scènes: het beeld dooft uit, de titel van de volgende scène verschijnt, het beeld komt terug */
+  #doek { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; background: var(--nacht); opacity: 0; pointer-events: none; transition: opacity var(--doof, 0.4s) var(--zacht); }
+  #doek.aan { opacity: 1; }
+  #doek p { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  #doek h2 { margin: 0; font: 400 72px/1 "Anton", sans-serif; text-transform: uppercase; }
+  #doek p, #doek h2 { transform: translateY(14px); opacity: 0; transition: transform 0.5s var(--zacht), opacity 0.5s var(--zacht); }
+  #doek.aan p, #doek.aan h2 { transform: none; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { #doek, #doek p, #doek h2 { transition: none; } }
+
+  /* Begin- en eindkaart */
+  .kaart { position: absolute; inset: 0; z-index: 7; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; background: var(--nacht); transition: opacity 0.5s var(--zacht); }
+  .kaart[hidden] { display: none; }
+  .kaart h1 { margin: 0; font: 400 92px/0.95 "Anton", sans-serif; text-transform: uppercase; }
+  .kaart h1 span { color: var(--accent); }
+  .kaart p { margin: 0; max-width: 620px; color: var(--grijs); font-size: 19px; }
+  .kaart .rij { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .kaart .knop { font-size: 16px; padding: 12px 26px; }
+</style>
+</head>
+<body>
+
+<!-- De speler: naam van de scène, een stip per scène, en de knoppen -->
+<div class="speler">
+  <p class="titel" style="margin:0"><b id="scene-naam">Rondleiding</b><span id="scene-nummer"></span></p>
+  <div class="stippen" id="stippen" aria-label="Kies een scène"></div>
+  <button class="knop" id="snelheid" type="button" title="Wissel tussen 1×, 1,2×, 1,5× en 2×">Snelheid 1,2×</button>
+  <button class="knop" id="pauze" type="button" aria-pressed="false">Pauze</button>
+  <button class="knop accent" id="opnieuw" type="button" title="De rondleiding van het begin opnieuw afspelen">&#8635; Opnieuw bekijken</button>
+  <a class="knop" href="../index.html">Open de app</a>
+</div>
+
+<div class="zaal" id="zaal">
+  <div id="podium">
+    <iframe id="app" title="De echte app Moniva, bediend door de rondleiding" tabindex="-1"></iframe>
+    <div id="scherm"></div>
+    <div id="kader"></div>
+    <svg id="muis" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 1 L2 17 L6.5 13 L9.5 20 L12.5 18.7 L9.6 12 L16 12 Z" fill="#edeff2" stroke="#0b0d12" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    <p id="ondertitel" aria-live="polite"></p>
+    <div id="doek" aria-hidden="true"><p id="doek-nummer"></p><h2 id="doek-naam"></h2></div>
+
+    <div class="kaart" id="startkaart">
+      <h1>Moniva in <span>twee minuten</span></h1>
+      <p>Een rondleiding door de echte app. Ze begint op het overzicht en legt uit hoe het werkt; de aanwijzer klikt en typt zelf. Je eigen gegevens worden bewaard en na afloop teruggezet.</p>
+      <div class="rij"><button class="knop accent" id="start" type="button">Start de rondleiding</button></div>
+    </div>
+    <div class="kaart" id="eindkaart" hidden>
+      <h1>Laat elke euro <span>tellen.</span></h1>
+      <p>Dat was Moniva: transacties, budgetten, vaste lasten en spaardoelen, samengebracht in één bedrag dat je veilig kan besteden.</p>
+      <div class="rij"><button class="knop" id="nogeens" type="button">&#8635; Opnieuw bekijken</button><a class="knop accent" href="../index.html">Open de app</a></div>
+    </div>
+    <div class="kaart" id="foutkaart" hidden>
+      <h1>Even <span>anders openen</span></h1>
+      <p>De rondleiding bedient de echte app, en dat mag de browser alleen via een server. Open dit bestand met <b>Live Server</b> in VS Code, of bekijk de online versie.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Moniva — de rondleiding: een script dat de ECHTE app bedient, als een schermopname die zichzelf afspeelt.
+// De app draait in een <iframe>. Het script zoekt een element in die app, beweegt de getekende aanwijzer
+// ernaartoe en klikt of typt. Elke scène is een async functie; wacht() houdt rekening met pauze en stoppen.
+//   ?scene=3   springt meteen naar scène 3 (de vorige scènes worden zonder wachten afgespeeld)
+
+const $ = (id) => document.getElementById(id);
+const frame = $("app"), podium = $("podium"), muis = $("muis"), kader = $("kader"), ondertitel = $("ondertitel");
+
+const SCENES = [
+  { naam: "Het overzicht: zo werkt het", fn: overzicht },
+  { naam: "Een transactie toevoegen", fn: transactie },
+  { naam: "Zoeken en filteren", fn: zoeken },
+  { naam: "Budgetten", fn: budgetten },
+  { naam: "Vaste lasten", fn: vasteLasten },
+  { naam: "Je dashboard aanpassen", fn: dashboard },
+  { naam: "Beheer: veilig verwijderen", fn: beheer },
+];
+
+/* ---------- Je eigen gegevens bewaren en terugzetten ----------
+   De rondleiding speelt met de demogegevens. Wat er al in localStorage stond, zetten we opzij
+   onder één sleutel, en zetten we terug als de rondleiding klaar is of de pagina sluit. */
+const SLEUTELS = ["moniva-gegevens", "moniva-dashboard"];
+const KLUIS = "moniva-rondleiding-kluis";
+
+function zetTerug() {
+  const kluis = localStorage.getItem(KLUIS);
+  if (kluis === null) return;
+  const bewaard = JSON.parse(kluis);
+  for (const sleutel of SLEUTELS) {
+    if (bewaard[sleutel] === null || bewaard[sleutel] === undefined) localStorage.removeItem(sleutel);
+    else localStorage.setItem(sleutel, bewaard[sleutel]);
+  }
+  localStorage.removeItem(KLUIS);
+}
+function zetOpzij() {
+  if (localStorage.getItem(KLUIS) !== null) return; // staat al opzij (een vorige rondleiding is nog bezig)
+  const bewaard = {};
+  for (const sleutel of SLEUTELS) bewaard[sleutel] = localStorage.getItem(sleutel);
+  localStorage.setItem(KLUIS, JSON.stringify(bewaard));
+}
+zetTerug(); // sloot de vorige rondleiding niet netjes af, dan eerst herstellen
+addEventListener("pagehide", zetTerug);
+
+/* ---------- De speler ---------- */
+let beurt = 0;          // dit getal verhogen stopt de tijdlijn die bezig is
+let gepauzeerd = false;
+let meteen = false;     // true terwijl we zonder wachten naar een scène springen
+
+/* De snelheid: elke wachttijd wordt gedeeld door het tempo. De knop wisselt tussen 1×, 1,2×, 1,5× en 2×. */
+const TEMPOS = [1, 1.2, 1.5, 2];
+let tempo = 1.2;
+function zetTempo(nieuw) {
+  tempo = nieuw;
+  $("snelheid").textContent = `Snelheid ${String(tempo).replace(".", ",")}×`;
+  podium.style.setProperty("--reis", `${0.62 / tempo}s`);  // hoe lang de aanwijzer onderweg is
+  podium.style.setProperty("--doof", `${0.55 / tempo}s`);  // hoe lang het doek erover doet
+}
+const rustig = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+class Gestopt extends Error {}
+async function wacht(ms, id) {
+  if (meteen) return;
+  let rest = (rustig() ? Math.min(ms, 400) : ms) / tempo;
+  while (rest > 0) {
+    await new Promise((klaar) => setTimeout(klaar, 40));
+    if (id !== beurt) throw new Gestopt();
+    if (!gepauzeerd) rest -= 40;
+  }
+}
+
+/** De app opnieuw laden met verse demogegevens. */
+function laadApp() {
+  for (const sleutel of SLEUTELS) localStorage.removeItem(sleutel);
+  return new Promise((klaar, mislukt) => {
+    frame.addEventListener("load", () => {
+      try {
+        doc().defaultView.confirm = () => true; // de rondleiding bevestigt zelf
+        zoek('#landing [data-open-tab="overzicht"]').click(); // de startpagina overslaan: we beginnen op het overzicht
+        klaar();
+      } catch (fout) { mislukt(fout); }
+    }, { once: true });
+    // location.replace in plaats van frame.src: zo komt er geen extra stap in de geschiedenis van de browser,
+    // en brengt de terugknop je in één keer weg van (of terug naar) de rondleiding
+    frame.contentWindow.location.replace(`../index.html?rondleiding=${Date.now()}`);
+  });
+}
+const doc = () => frame.contentDocument;
+const zoek = (selector) => {
+  const element = doc().querySelector(selector);
+  if (!element) throw new Error(`Rondleiding: ${selector} niet gevonden in de app`);
+  return element;
+};
+
+/** Waar staat een element op het podium? (De app staat op 1280 × 720, net als het podium.) */
+function plek(element) {
+  const r = element.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2, r };
+}
+/** Staat een element nog niet (helemaal) in beeld, dan schuift de pagina er zacht naartoe. Anders gebeurt er niets. */
+async function inBeeld(element, id) {
+  const r = element.getBoundingClientRect();
+  if (r.top >= 60 && r.bottom <= 610) return; // al zichtbaar, boven de ondertitel
+  element.scrollIntoView({ block: "center", behavior: meteen || rustig() ? "instant" : "smooth" });
+  await wacht(800, id);
+}
+async function wijs(element, id) {
+  await inBeeld(element, id);
+  const { x, y } = plek(element);
+  muis.style.left = `${Math.max(4, Math.min(1258, x))}px`;
+  muis.style.top = `${Math.max(4, Math.min(698, y))}px`;
+  await wacht(720, id);
+}
+async function klik(element, id, zichtbaar = element) {
+  await wijs(zichtbaar, id);
+  muis.classList.remove("klik"); void muis.offsetWidth; muis.classList.add("klik");
+  await wacht(180, id);
+  element.click();
+  await wacht(350, id);
+}
+/** Letter per letter typen in een echt invoerveld; de app krijgt bij elke letter een input-event. */
+async function typ(veld, tekst, id) {
+  await wijs(veld, id);
+  veld.focus();
+  veld.value = "";
+  for (const teken of tekst) {
+    veld.value += teken;
+    veld.dispatchEvent(new (doc().defaultView.Event)("input", { bubbles: true }));
+    await wacht(55, id);
+  }
+  await wacht(200, id);
+}
+async function kies(lijst, waarde, id) {
+  await wijs(lijst, id);
+  lijst.value = waarde;
+  lijst.dispatchEvent(new (doc().defaultView.Event)("change", { bubbles: true }));
+  await wacht(300, id);
+}
+/** Een kader rond een element zetten en de rest dimmen. */
+async function toon(element, ms, id) {
+  await inBeeld(element, id);
+  const { r } = plek(element);
+  Object.assign(kader.style, { left: `${r.left - 8}px`, top: `${r.top - 8}px`, width: `${r.width + 16}px`, height: `${r.height + 16}px` });
+  kader.classList.add("aan");
+  await wacht(ms, id);
+  kader.classList.remove("aan");
+  await wacht(250, id);
+}
+/** De ondertitel. Tekst tussen *sterretjes* krijgt de accentkleur. */
+function zeg(tekst) {
+  ondertitel.replaceChildren();
+  tekst.split("*").forEach((deel, index) => ondertitel.append(index % 2 === 1 ? Object.assign(document.createElement("b"), { textContent: deel }) : deel));
+  ondertitel.classList.toggle("aan", tekst !== "");
+}
+const schakelaar = (invoer) => invoer.nextElementSibling ?? invoer; // de zichtbare baan naast de verborgen checkbox
+async function sluitMelding(id) {
+  await wacht(2600, id);
+  if (!zoek("#melding").hidden) zoek("#melding-sluit").click();
+}
+
+/* ---------- De scènes ---------- */
+
+async function overzicht(id) {
+  doc().defaultView.scrollTo({ top: 0, behavior: "instant" });
+  zeg("Dit is je *overzicht*: alles wat je moet weten, op één scherm.");
+  await wacht(2600, id);
+
+  // Zo werkt het: de som achter "veilig te besteden", regel per regel
+  zeg("Het belangrijkste getal: wat je deze maand nog *veilig kan besteden*.");
+  await toon(zoek("#ov-veilig"), 2600, id);
+  zeg("Het begint met het *saldo* van al je rekeningen samen.");
+  await toon(zoek("#ov-saldo").parentElement, 2400, id);
+  zeg("Daar gaan de *vaste lasten* af die deze maand nog moeten komen.");
+  await toon(zoek("#ov-vastelasten").parentElement, 2600, id);
+  zeg("En wat je deze maand nog wilt *sparen* voor je doelen.");
+  await toon(zoek("#ov-sparen").parentElement, 2600, id);
+  zeg("Wat overblijft, kan je uitgeven *zonder in de problemen te komen*.");
+  await toon(zoek("#ov-veilig").parentElement, 2800, id);
+
+  zeg("Ernaast: je *inkomsten*, je *uitgaven* en wat je al spaarde.");
+  await toon(zoek("#ov-maand").parentElement, 2600, id);
+
+  zeg("Het *saldoverloop* toont je saldo per dag. Ga erover voor de datum en het bedrag.");
+  const vlak = zoek("#ov-saldo-grafiek rect");
+  await inBeeld(vlak, id);
+  const { r } = plek(vlak);
+  for (const deel of [0.25, 0.45, 0.65, 0.85]) {
+    const x = r.left + r.width * deel, y = r.top + r.height * 0.45;
+    muis.style.left = `${x}px`; muis.style.top = `${y}px`;
+    await wacht(650, id);
+    vlak.dispatchEvent(new (doc().defaultView.PointerEvent)("pointermove", { clientX: x, clientY: y, bubbles: true }));
+    await wacht(550, id);
+  }
+  vlak.dispatchEvent(new (doc().defaultView.PointerEvent)("pointerleave", {}));
+  zeg("De ring toont waar je geld naartoe ging, *per categorie*.");
+  await toon(zoek('[data-blok="uitgaven"]'), 2600, id);
+  zeg("Onderaan staat wat *aandacht vraagt*: budgetten die bijna op zijn en wat je nog moet betalen.");
+  await toon(zoek('[data-blok="openstaand"]'), 2600, id);
+}
+
+async function transactie(id) {
+  zeg("Een uitgave noteren doe je bij *Transacties*.");
+  await klik(zoek("#tab-transacties"), id);
+  await typ(zoek("#tx-omschrijving"), "Weekboodschappen", id);
+  await typ(zoek("#tx-bedrag"), "210", id);
+  await kies(zoek("#tx-categorie"), "4", id);
+  await kies(zoek("#tx-rekening"), "1", id);
+  zeg("Bij het bewaren kijkt Moniva meteen naar het *budget* van die categorie.");
+  await klik(zoek("#tx-knop"), id);
+  await toon(zoek("#melding"), 2800, id);
+  zeg("Businessregel 1: een waarschuwing vanaf *80%* van het budget.");
+  await sluitMelding(id);
+}
+
+async function zoeken(id) {
+  zeg("Zoeken gebeurt *tijdens het typen*.");
+  await typ(zoek("#tx-zoek"), "super", id);
+  await wacht(1400, id);
+  zeg("En je filtert op soort, categorie of maand.");
+  await kies(zoek("#tx-filter-soort"), "inkomen", id);
+  const veld = zoek("#tx-zoek");
+  veld.value = ""; veld.dispatchEvent(new (doc().defaultView.Event)("input", { bubbles: true }));
+  await wacht(2000, id);
+  await kies(zoek("#tx-filter-soort"), "", id);
+}
+
+async function budgetten(id) {
+  zeg("Bij *Budgetten* zie je per categorie hoeveel er op is.");
+  await klik(zoek("#tab-budgetten"), id);
+  await wacht(1800, id);
+  zeg("Met de schakelaar zie je *alleen wat aandacht vraagt*.");
+  const invoer = zoek("#bu-alleen-aandacht");
+  await klik(invoer, id, schakelaar(invoer));
+  await wacht(2400, id);
+  await klik(invoer, id, schakelaar(invoer));
+}
+
+async function vasteLasten(id) {
+  zeg("*Vaste lasten* komen elke maand terug.");
+  await klik(zoek("#tab-vastelasten"), id);
+  await wacht(1200, id);
+  zeg("Eén klik op *Betalen* boekt de uitgave en zet de status op betaald.");
+  await klik(zoek('#vl-lijst button[data-actie="betaal"]'), id);
+  await sluitMelding(id);
+  zeg("Met de schakelaar zet je een vaste last *aan of uit*.");
+  const rijen = [...doc().querySelectorAll('#vl-lijst input[data-actie="actief"]')];
+  const laatste = rijen[rijen.length - 1];
+  await klik(laatste, id, schakelaar(laatste));
+  zeg("Een inactieve vaste last telt niet meer mee bij *veilig te besteden*.");
+  await sluitMelding(id);
+}
+
+async function dashboard(id) {
+  zeg("Terug op het overzicht is het bedrag *opnieuw berekend*.");
+  await klik(zoek("#tab-overzicht"), id);
+  await toon(zoek("#ov-veilig").parentElement, 2400, id);
+  zeg("Met *Dashboard aanpassen* kies je zelf welke blokken je ziet.");
+  await klik(zoek("#ov-aanpassen summary"), id);
+  const uit = zoek('[data-blok-schakelaar="laatste"]');
+  await klik(uit, id, schakelaar(uit));
+  await wacht(1200, id);
+  zeg("Je keuze wordt *onthouden*, ook na het herladen.");
+  await klik(uit, id, schakelaar(uit));
+  await wacht(1200, id);
+  zoek("#ov-aanpassen").open = false;
+}
+
+async function beheer(id) {
+  zeg("In *Beheer* staan je categorieën en rekeningen.");
+  await klik(zoek("#tab-beheer"), id);
+  await wacht(1200, id);
+  zeg("Een categorie die nog gebruikt wordt, kan je *niet verwijderen*.");
+  await klik(zoek('#ca-lijst button[data-actie="verwijder"]'), id);
+  await toon(zoek("#melding"), 3000, id);
+  zeg("Net als een *vreemde sleutel* in de database: eerst wat ernaar verwijst.");
+  await sluitMelding(id);
+}
+
+/* ---------- Het doek tussen twee scènes ---------- */
+
+/** Het beeld dooft uit, de titel van de scène verschijnt, en het beeld komt terug. */
+async function wissel(nummer, id) {
+  if (meteen) return;
+  sluitDoek(nummer);                   // uitdoven
+  await wacht(1500, id);
+  $("doek").classList.remove("aan");   // en weer opkomen
+  await wacht(650, id);
+}
+/** Het doek dichtdoen met de titel van een scène erop. */
+function sluitDoek(nummer) {
+  zeg("");
+  kader.classList.remove("aan");
+  $("doek-nummer").textContent = `Scène ${nummer + 1} van ${SCENES.length}`;
+  $("doek-naam").textContent = SCENES[nummer].naam;
+  $("doek").classList.add("aan");
+}
+
+/* ---------- Afspelen ---------- */
+
+function toonScene(nummer) {
+  $("scene-naam").textContent = SCENES[nummer].naam;
+  $("scene-nummer").textContent = `scène ${nummer + 1} van ${SCENES.length}`;
+  [...$("stippen").children].forEach((stip, index) => {
+    stip.classList.toggle("geweest", index < nummer);
+    stip.setAttribute("aria-current", String(index === nummer));
+  });
+}
+
+/** Vanaf een scène afspelen. De scènes ervoor worden zonder wachten uitgevoerd, zodat de app in de juiste stand staat. */
+async function speel(vanaf) {
+  const id = ++beurt;
+  // Eerst het doek dicht (met de titel van de eerste scène), dan pas laadt de app erachter:
+  // zo zie je de app niet even opflitsen voor de rondleiding begint.
+  toonScene(vanaf);
+  sluitDoek(vanaf);
+  try {
+    // De begin- of eindkaart dooft uit boven het gesloten doek
+    for (const kaart of [$("startkaart"), $("eindkaart")]) kaart.style.opacity = "0";
+    await wacht(550, id);
+    for (const kaart of [$("startkaart"), $("eindkaart")]) { kaart.hidden = true; kaart.style.opacity = ""; }
+    zetOpzij();
+    await laadApp();
+    meteen = true;
+    for (let nummer = 0; nummer < vanaf; nummer++) await SCENES[nummer].fn(id);
+    meteen = false;
+    for (let nummer = vanaf; nummer < SCENES.length; nummer++) {
+      toonScene(nummer);
+      await wissel(nummer, id);
+      await SCENES[nummer].fn(id);
+      await wacht(500, id);
+    }
+    // Uitdoven naar de eindkaart
+    zeg("");
+    $("doek-nummer").textContent = ""; $("doek-naam").textContent = "";
+    $("doek").classList.add("aan");
+    await wacht(700, id);
+    $("eindkaart").hidden = false;
+    $("doek").classList.remove("aan");
+    zetTerug();
+  } catch (fout) {
+    meteen = false;
+    if (fout instanceof Gestopt) return; // een andere scène werd gekozen
+    if (fout instanceof DOMException || location.protocol === "file:") { $("foutkaart").hidden = false; zetTerug(); return; }
+    throw fout;
+  }
+}
+
+SCENES.forEach((scene, nummer) => {
+  const stip = document.createElement("button");
+  stip.type = "button";
+  stip.title = `${nummer + 1}. ${scene.naam}`;
+  stip.setAttribute("aria-label", `Scène ${nummer + 1}: ${scene.naam}`);
+  stip.addEventListener("click", () => speel(nummer));
+  $("stippen").append(stip);
+});
+$("start").addEventListener("click", () => speel(0));
+$("opnieuw").addEventListener("click", () => speel(0));
+$("nogeens").addEventListener("click", () => speel(0));
+$("snelheid").addEventListener("click", () => zetTempo(TEMPOS[(TEMPOS.indexOf(tempo) + 1) % TEMPOS.length]));
+zetTempo(tempo);
+$("pauze").addEventListener("click", () => {
+  gepauzeerd = !gepauzeerd;
+  $("pauze").setAttribute("aria-pressed", String(gepauzeerd));
+  $("pauze").textContent = gepauzeerd ? "Verder" : "Pauze";
+});
+
+/** Het podium verkleinen tot het in het venster past. */
+function pasAan() {
+  const zaal = $("zaal");
+  const schaal = Math.min(zaal.clientWidth / 1300, zaal.clientHeight / 740, 1);
+  podium.style.transform = `scale(${schaal})`;
+}
+addEventListener("resize", pasAan);
+pasAan();
+
+// ?scene=3 start meteen bij scène 3
+const gevraagd = Number(new URLSearchParams(location.search).get("scene"));
+if (location.protocol === "file:") $("foutkaart").hidden = false;
+else if (Number.isInteger(gevraagd) && gevraagd >= 1 && gevraagd <= SCENES.length) speel(gevraagd - 1);
+</script>
+</body>
+</html>
