@@ -57,10 +57,10 @@ function maakKaart(budget: Budget): HTMLElement {
 
   const kop = maak("div", "mb-3 flex items-start justify-between gap-2");
   const titel = maak("div", "");
-  titel.append(maak("h3", "font-display text-lg font-bold", categorieNaam(budget.categorieId)), maak("p", "text-sm text-grijs", `Limiet ${formatteerBedrag(budget.limietInCent)}`));
+  titel.append(maak("h3", "font-display uppercase text-lg", categorieNaam(budget.categorieId)), maak("p", "text-sm text-grijs", `Limiet ${formatteerBedrag(budget.limietInCent)}`));
   kop.append(titel, maak("span", `rounded-full px-3 py-1 text-xs font-bold ${stijl.badge}`, stijl.label));
 
-  const bedragen = maak("p", "mb-2 font-display text-2xl font-bold", formatteerBedrag(overzicht.uitgegeven));
+  const bedragen = maak("p", "mb-2 font-display uppercase text-2xl", formatteerBedrag(overzicht.uitgegeven));
   const balk = maakBalk(overzicht.procent, stijl.balk);
 
   const voet = maak("div", "mt-3 flex items-center justify-between gap-2");

@@ -29,8 +29,8 @@ export function tekenOverzicht(): void {
   const veilig = veiligTeBesteden(maand);
   const veiligBedrag = zoek("#ov-veilig", HTMLElement);
   veiligBedrag.textContent = formatteerBedrag(veilig.bedrag);
-  veiligBedrag.classList.toggle("text-red-300", veilig.bedrag < 0);
-  veiligBedrag.classList.toggle("text-lime", veilig.bedrag >= 0);
+  veiligBedrag.classList.toggle("text-fout", veilig.bedrag < 0);
+  veiligBedrag.classList.toggle("text-accent", veilig.bedrag >= 0);
   zoek("#ov-veilig-tekst", HTMLElement).textContent =
     veilig.bedrag < 0
       ? "Opgelet: je hebt te weinig geld voor je vaste lasten en je spaarplan. Vermijd extra uitgaven."

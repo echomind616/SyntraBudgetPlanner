@@ -6,87 +6,141 @@
   <meta name="description" content="Moniva – je persoonlijke budgetplanner. Zie in één oogopslag wat je veilig kan uitgeven.">
   <title>Moniva – laat elke euro tellen</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Google Fonts: Space Grotesk (titels) en Inter (tekst) -->
+  <!-- Google Fonts: Anton (titels) en Inter Tight (tekst), zoals Finestar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="module" crossorigin src="./assets/moniva.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index.css">
 </head>
-<body class="bg-papier font-sans text-inkt antialiased">
+<body class="bg-nacht font-sans text-licht antialiased">
 
-  <!-- ============ STARTPAGINA (in de stijl van Finestar: donker, grote titels, dunne lijnen) ============ -->
-  <div id="landing" class="min-h-screen bg-nacht text-white">
-    <header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 md:px-8">
-      <p class="flex items-center gap-2 font-display text-2xl font-bold">
-        <span class="grid size-9 place-items-center rounded-lg bg-lime text-nacht">M</span>
-        moniva
-      </p>
-      <button type="button" class="btn btn-lime btn-klein" data-open-tab="overzicht">Open de app <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+  <!-- ============ STARTPAGINA ============
+       Vertaald van Finestar: aankondigingsbalk, zwevende navigatie in een pil, een hoge hero met
+       kolomlijnen, titels in hoofdletters, genummerde rijen en pil-knoppen met een rond pijltje. -->
+  <div id="landing" class="min-h-screen bg-nacht text-licht">
+    <p class="bg-accent px-4 py-2 text-center text-sm font-medium text-nacht">
+      <i class="bi bi-info-circle" aria-hidden="true"></i> Demo met fictieve gegevens. Alles blijft in je eigen browser.
+    </p>
+
+    <!-- Zwevende navigatie -->
+    <header class="sticky top-0 z-30 px-4 pt-4 md:px-8">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-lijn bg-paneel/90 py-2 pr-2 pl-4 backdrop-blur">
+        <p class="flex items-center gap-2 font-display text-2xl uppercase">
+          <span class="grid size-8 place-items-center rounded-md bg-accent text-nacht">M</span>
+          Moniva
+        </p>
+        <nav class="hidden gap-7 text-sm font-semibold md:flex" aria-label="Op deze pagina">
+          <a href="#la-cijfers" class="transition duration-300 hover:text-accent">Cijfers</a>
+          <a href="#la-onderdelen" class="transition duration-300 hover:text-accent">Onderdelen</a>
+          <a href="#la-stappen" class="transition duration-300 hover:text-accent">Hoe werkt het</a>
+        </nav>
+        <button type="button" class="btn btn-accent btn-klein" data-open-tab="overzicht">Open de app <span class="btn-icoon"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></button>
+      </div>
     </header>
 
-    <main class="mx-auto max-w-6xl px-5 md:px-8">
-      <!-- Hero -->
-      <section class="grid gap-10 border-b border-white/15 py-12 motion-safe:animate-verschijn md:py-20 lg:grid-cols-5 lg:items-end">
-        <div class="lg:col-span-3">
-          <p class="mb-4 text-xs font-semibold tracking-widest text-lime uppercase">Persoonlijke budgetplanner</p>
-          <h1 class="font-display text-5xl leading-none font-bold tracking-tight uppercase md:text-7xl">Laat elke euro <span class="text-lime">tellen.</span></h1>
-          <p class="mt-6 max-w-xl text-lg text-white/70">Moniva toont in één oogopslag wat je hebt, wat er nog betaald moet worden en hoeveel je deze maand veilig kan uitgeven.</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <button type="button" class="btn btn-lime" data-open-tab="overzicht">Open de app <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-            <a href="#la-stappen" class="btn border-white/30 text-white hover:border-white">Hoe werkt het?</a>
-          </div>
+    <main>
+      <!-- Hero: de titel staat onderaan, achter de inhoud lopen dunne kolomlijnen met grote letters -->
+      <section class="relative mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-end px-5 pt-20 pb-12 md:px-8 md:pb-16">
+        <div class="pointer-events-none absolute inset-0 grid grid-cols-3 md:grid-cols-6" aria-hidden="true">
+          <span class="flex items-center justify-center border-l border-lijn font-display uppercase text-8xl text-licht/5 md:text-9xl">M</span>
+          <span class="flex items-center justify-center border-l border-lijn font-display uppercase text-8xl text-licht/5 md:text-9xl">O</span>
+          <span class="flex items-center justify-center border-l border-lijn font-display uppercase text-8xl text-licht/5 md:text-9xl">N</span>
+          <span class="hidden items-center justify-center border-l border-lijn font-display uppercase text-9xl text-licht/5 md:flex">I</span>
+          <span class="hidden items-center justify-center border-l border-lijn font-display uppercase text-9xl text-licht/5 md:flex">V</span>
+          <span class="hidden items-center justify-center border-x border-lijn font-display uppercase text-9xl text-licht/5 md:flex">A</span>
         </div>
-
-        <!-- De som achter "veilig te besteden", met de echte cijfers uit de app -->
-        <div class="rounded-2xl bg-bos p-6 ring-1 ring-white/10 md:p-8 lg:col-span-2">
-          <p class="text-xs font-semibold tracking-widest text-lime uppercase">Veilig te besteden</p>
-          <p id="la-veilig" class="my-3 font-display text-5xl font-bold text-lime">€0,00</p>
-          <dl class="grid gap-2 border-t border-white/15 pt-4 text-sm">
-            <div class="flex justify-between"><dt class="text-white/70">Saldo van je rekeningen</dt><dd id="la-saldo">€0,00</dd></div>
-            <div class="flex justify-between"><dt class="text-white/70">− Vaste lasten nog te betalen</dt><dd id="la-vastelasten">€0,00</dd></div>
-            <div class="flex justify-between"><dt class="text-white/70">− Nog te sparen deze maand</dt><dd id="la-sparen">€0,00</dd></div>
-          </dl>
+        <div class="relative grid gap-8 motion-safe:animate-verschijn lg:grid-cols-3 lg:items-end">
+          <div class="lg:col-span-2">
+            <h1 class="font-display text-6xl leading-none uppercase md:text-8xl">Laat elke euro <span class="text-accent">tellen.</span></h1>
+            <p class="mt-5 max-w-md text-lg text-grijs">Een budgetplanner voor studenten en starters die willen weten wat ze deze maand nog veilig kunnen uitgeven.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <button type="button" class="btn btn-accent" data-open-tab="overzicht">Open de app <span class="btn-icoon"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></button>
+            <a href="#la-stappen" class="btn btn-rand">Hoe werkt het <span class="btn-icoon"><i class="bi bi-arrow-down" aria-hidden="true"></i></span></a>
+          </div>
         </div>
       </section>
 
+      <!-- Eén grote zin, zoals de statement van Finestar -->
+      <section class="mx-auto max-w-6xl border-t border-lijn px-5 py-16 md:px-8 md:py-24">
+        <p class="onthul max-w-5xl font-display text-3xl leading-tight uppercase md:text-5xl">Moniva brengt je rekeningen, budgetten, vaste lasten en spaardoelen samen. Daaruit volgt één bedrag: wat je veilig kan besteden.</p>
+      </section>
+
+      <!-- Cijfers: de som achter "veilig te besteden", met de echte cijfers uit de app -->
+      <section id="la-cijfers" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-16 md:px-8 md:pb-24">
+        <div class="mb-10 grid gap-4 md:grid-cols-2 md:items-end">
+          <h2 class="font-display text-4xl leading-none uppercase md:text-6xl">Cijfers die tellen</h2>
+          <p class="text-grijs md:justify-self-end md:text-right">Saldo − vaste lasten nog te betalen − nog te sparen = veilig te besteden. Berekend met de gegevens in de app.</p>
+        </div>
+        <dl class="onthul grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="border-t-2 border-accent py-6">
+            <dd id="la-veilig" class="font-display uppercase text-5xl text-accent md:text-6xl">€0,00</dd>
+            <dt class="mt-2 text-sm text-grijs">Veilig te besteden</dt>
+          </div>
+          <div class="border-t border-lijn py-6">
+            <dd id="la-saldo" class="font-display uppercase text-5xl md:text-6xl">€0,00</dd>
+            <dt class="mt-2 text-sm text-grijs">Saldo van je rekeningen</dt>
+          </div>
+          <div class="border-t border-lijn py-6">
+            <dd id="la-vastelasten" class="font-display uppercase text-5xl md:text-6xl">€0,00</dd>
+            <dt class="mt-2 text-sm text-grijs">Vaste lasten nog te betalen</dt>
+          </div>
+          <div class="border-t border-lijn py-6">
+            <dd id="la-sparen" class="font-display uppercase text-5xl md:text-6xl">€0,00</dd>
+            <dt class="mt-2 text-sm text-grijs">Nog te sparen deze maand</dt>
+          </div>
+        </dl>
+      </section>
+
+      <!-- De onderdelen van de app als genummerde rijen: elke rij opent meteen dat tabblad -->
+      <section id="la-onderdelen" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-16 md:px-8 md:pb-24">
+        <h2 class="eyebrow mb-6">Wat zit erin</h2>
+        <ul class="onthul border-t border-lijn">
+          <li><button type="button" class="group flex w-full items-center gap-4 border-b border-l-2 border-b-lijn border-l-transparent py-5 pl-4 text-left text-licht/60 transition duration-300 hover:border-l-accent hover:text-licht" data-open-tab="transacties"><span class="w-6 text-xs text-accent">01</span><span class="font-display text-4xl uppercase md:text-6xl">Transacties</span><span class="ml-auto hidden text-sm text-grijs md:block">toevoegen, bewerken, zoeken en filteren</span><i class="bi bi-arrow-up-right ml-auto text-xl md:ml-4" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="group flex w-full items-center gap-4 border-b border-l-2 border-b-lijn border-l-transparent py-5 pl-4 text-left text-licht/60 transition duration-300 hover:border-l-accent hover:text-licht" data-open-tab="budgetten"><span class="w-6 text-xs text-accent">02</span><span class="font-display text-4xl uppercase md:text-6xl">Budgetten</span><span class="ml-auto hidden text-sm text-grijs md:block">een limiet per categorie, met waarschuwing vanaf 80%</span><i class="bi bi-arrow-up-right ml-auto text-xl md:ml-4" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="group flex w-full items-center gap-4 border-b border-l-2 border-b-lijn border-l-transparent py-5 pl-4 text-left text-licht/60 transition duration-300 hover:border-l-accent hover:text-licht" data-open-tab="spaardoelen"><span class="w-6 text-xs text-accent">03</span><span class="font-display text-4xl uppercase md:text-6xl">Spaardoelen</span><span class="ml-auto hidden text-sm text-grijs md:block">een doel, een bedrag per maand en je voortgang</span><i class="bi bi-arrow-up-right ml-auto text-xl md:ml-4" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="group flex w-full items-center gap-4 border-b border-l-2 border-b-lijn border-l-transparent py-5 pl-4 text-left text-licht/60 transition duration-300 hover:border-l-accent hover:text-licht" data-open-tab="vastelasten"><span class="w-6 text-xs text-accent">04</span><span class="font-display text-4xl uppercase md:text-6xl">Vaste lasten</span><span class="ml-auto hidden text-sm text-grijs md:block">wat elke maand terugkomt, en wat nog open staat</span><i class="bi bi-arrow-up-right ml-auto text-xl md:ml-4" aria-hidden="true"></i></button></li>
+          <li><button type="button" class="group flex w-full items-center gap-4 border-b border-l-2 border-b-lijn border-l-transparent py-5 pl-4 text-left text-licht/60 transition duration-300 hover:border-l-accent hover:text-licht" data-open-tab="rapport"><span class="w-6 text-xs text-accent">05</span><span class="font-display text-4xl uppercase md:text-6xl">Rapport</span><span class="ml-auto hidden text-sm text-grijs md:block">je uitgaven per categorie en per maand</span><i class="bi bi-arrow-up-right ml-auto text-xl md:ml-4" aria-hidden="true"></i></button></li>
+        </ul>
+      </section>
+
       <!-- Drie stappen -->
-      <section id="la-stappen" class="border-b border-white/15 py-12 md:py-16">
-        <h2 class="mb-8 font-display text-3xl font-bold tracking-tight uppercase md:text-4xl">Hoe werkt het?</h2>
-        <ol class="grid gap-8 md:grid-cols-3">
-          <li>
-            <p class="font-display text-5xl font-bold text-lime">01</p>
-            <h3 class="mt-3 font-display text-xl font-bold">Noteer wat binnenkomt en buitengaat</h3>
-            <p class="mt-2 text-white/70">Elke transactie krijgt een categorie en een rekening. Zoeken en filteren doe je in één lijst.</p>
+      <section id="la-stappen" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-16 md:px-8 md:pb-24">
+        <div class="mb-10 grid gap-4 md:grid-cols-2 md:items-end">
+          <h2 class="font-display text-4xl leading-none uppercase md:text-6xl">Drie stappen, geen giswerk</h2>
+          <p class="text-grijs md:justify-self-end md:text-right">Van je eerste transactie tot het bedrag dat je nog mag uitgeven.</p>
+        </div>
+        <ol class="onthul grid gap-x-8 md:grid-cols-3">
+          <li class="border-t border-lijn py-6">
+            <p class="text-xs font-semibold tracking-widest text-accent uppercase">Stap 1</p>
+            <h3 class="mt-3 font-display text-3xl uppercase md:text-4xl">Noteer</h3>
+            <p class="mt-3 text-grijs">Elke transactie krijgt een categorie en een rekening. Zoeken en filteren doe je in één lijst.</p>
           </li>
-          <li>
-            <p class="font-display text-5xl font-bold text-lime">02</p>
-            <h3 class="mt-3 font-display text-xl font-bold">Leg je plan vast</h3>
-            <p class="mt-2 text-white/70">Een budget per categorie, je vaste lasten per maand en de doelen waarvoor je spaart.</p>
+          <li class="border-t border-lijn py-6">
+            <p class="text-xs font-semibold tracking-widest text-accent uppercase">Stap 2</p>
+            <h3 class="mt-3 font-display text-3xl uppercase md:text-4xl">Plan</h3>
+            <p class="mt-3 text-grijs">Een budget per categorie, je vaste lasten per maand en de doelen waarvoor je spaart.</p>
           </li>
-          <li>
-            <p class="font-display text-5xl font-bold text-lime">03</p>
-            <h3 class="mt-3 font-display text-xl font-bold">Zie wat je veilig kan uitgeven</h3>
-            <p class="mt-2 text-white/70">Moniva trekt je openstaande vaste lasten en je spaarplan van je saldo af, en waarschuwt als een budget bijna op is.</p>
+          <li class="border-t border-lijn py-6">
+            <p class="text-xs font-semibold tracking-widest text-accent uppercase">Stap 3</p>
+            <h3 class="mt-3 font-display text-3xl uppercase md:text-4xl">Besteed veilig</h3>
+            <p class="mt-3 text-grijs">Moniva trekt je openstaande vaste lasten en je spaarplan van je saldo af, en waarschuwt als een budget bijna op is.</p>
           </li>
         </ol>
       </section>
 
-      <!-- De onderdelen van de app: elke rij opent meteen dat tabblad -->
-      <section class="py-12 md:py-16">
-        <h2 class="mb-4 font-display text-3xl font-bold tracking-tight uppercase md:text-4xl">Wat zit erin?</h2>
-        <ul class="divide-y divide-white/15 border-y border-white/15">
-          <li><button type="button" class="flex w-full items-center justify-between gap-4 py-5 text-left transition hover:pl-3 hover:text-lime" data-open-tab="transacties"><span class="font-display text-xl font-bold md:text-2xl">Transacties</span><span class="hidden text-white/60 md:block">toevoegen, bewerken, zoeken en filteren</span><i class="bi bi-arrow-up-right text-xl" aria-hidden="true"></i></button></li>
-          <li><button type="button" class="flex w-full items-center justify-between gap-4 py-5 text-left transition hover:pl-3 hover:text-lime" data-open-tab="budgetten"><span class="font-display text-xl font-bold md:text-2xl">Budgetten</span><span class="hidden text-white/60 md:block">een limiet per categorie, met waarschuwing vanaf 80%</span><i class="bi bi-arrow-up-right text-xl" aria-hidden="true"></i></button></li>
-          <li><button type="button" class="flex w-full items-center justify-between gap-4 py-5 text-left transition hover:pl-3 hover:text-lime" data-open-tab="spaardoelen"><span class="font-display text-xl font-bold md:text-2xl">Spaardoelen</span><span class="hidden text-white/60 md:block">een doel, een bedrag per maand en je voortgang</span><i class="bi bi-arrow-up-right text-xl" aria-hidden="true"></i></button></li>
-          <li><button type="button" class="flex w-full items-center justify-between gap-4 py-5 text-left transition hover:pl-3 hover:text-lime" data-open-tab="vastelasten"><span class="font-display text-xl font-bold md:text-2xl">Vaste lasten</span><span class="hidden text-white/60 md:block">wat elke maand terugkomt, en wat nog open staat</span><i class="bi bi-arrow-up-right text-xl" aria-hidden="true"></i></button></li>
-          <li><button type="button" class="flex w-full items-center justify-between gap-4 py-5 text-left transition hover:pl-3 hover:text-lime" data-open-tab="rapport"><span class="font-display text-xl font-bold md:text-2xl">Rapport</span><span class="hidden text-white/60 md:block">je uitgaven per categorie en per maand</span><i class="bi bi-arrow-up-right text-xl" aria-hidden="true"></i></button></li>
-        </ul>
+      <!-- Afsluiter -->
+      <section class="mx-auto max-w-6xl border-t border-lijn px-5 py-16 md:px-8 md:py-24">
+        <div class="onthul flex flex-wrap items-end justify-between gap-6">
+          <h2 class="font-display text-5xl leading-none uppercase md:text-7xl">Klaar om te tellen?</h2>
+          <button type="button" class="btn btn-accent" data-open-tab="overzicht">Open de app <span class="btn-icoon"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span></button>
+        </div>
       </section>
     </main>
 
-    <footer class="mx-auto max-w-6xl px-5 pb-10 text-sm text-white/50 md:px-8">
-      <p>Schoolproject Syntra West, Full Stack Development. Demo met fictieve gegevens: alles blijft in je eigen browser.</p>
+    <footer class="mx-auto max-w-6xl border-t border-lijn px-5 py-8 text-sm text-grijs md:px-8">
+      <p>Moniva · schoolproject Syntra West, Full Stack Development · stijl geïnspireerd op de Finestar-template</p>
     </footer>
   </div>
 
@@ -94,10 +148,10 @@
   <div id="app" hidden>
 
   <!-- ============ ZIJBALK (op mobiel een balk bovenaan) ============ -->
-  <header class="sticky top-0 z-40 bg-nacht text-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-64">
+  <header class="sticky top-0 z-40 border-b border-lijn bg-nacht text-licht lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:border-r lg:border-b-0">
     <div class="flex items-center justify-between px-5 py-4 lg:py-6">
-      <a id="naar-landing" href="#" class="flex items-center gap-2 font-display text-2xl font-bold" aria-label="Moniva, terug naar de startpagina">
-        <span class="grid size-9 place-items-center rounded-lg bg-lime text-nacht">M</span>
+      <a id="naar-landing" href="#" class="flex items-center gap-2 font-display uppercase text-2xl" aria-label="Moniva, terug naar de startpagina">
+        <span class="grid size-9 place-items-center rounded-lg bg-accent text-nacht">M</span>
         moniva
       </a>
       <button id="navToggle" type="button" class="rounded-lg border border-white/30 px-3 py-1 text-2xl lg:hidden" aria-controls="navMenu" aria-expanded="false" aria-label="Menu openen of sluiten">
@@ -130,9 +184,9 @@
 
         <div class="grid gap-5 lg:grid-cols-5">
           <!-- Veilig te besteden: de belangrijkste kaart -->
-          <div class="rounded-2xl bg-bos p-6 text-white md:p-8 lg:col-span-3">
-            <p class="text-xs font-semibold tracking-widest text-lime uppercase">Veilig te besteden</p>
-            <p id="ov-veilig" class="my-3 font-display text-5xl font-bold text-lime md:text-6xl">€0,00</p>
+          <div class="rounded-lg bg-paneel p-6 text-white md:p-8 lg:col-span-3">
+            <p class="text-xs font-semibold tracking-widest text-accent uppercase">Veilig te besteden</p>
+            <p id="ov-veilig" class="my-3 font-display uppercase text-5xl text-accent md:text-6xl">€0,00</p>
             <p id="ov-veilig-tekst" class="mb-6 text-white/70">Dit kan je deze maand nog uitgeven zonder je vaste lasten of spaarplan in gevaar te brengen.</p>
             <dl class="grid gap-2 border-t border-white/15 pt-4 text-sm">
               <div class="flex justify-between"><dt class="text-white/70">Saldo van je rekeningen</dt><dd id="ov-saldo">€0,00</dd></div>
@@ -147,18 +201,18 @@
             <dl class="grid gap-4">
               <div class="flex items-center justify-between">
                 <dt class="flex items-center gap-2 text-grijs"><i class="bi bi-arrow-down-circle text-goed" aria-hidden="true"></i> Inkomsten</dt>
-                <dd id="ov-inkomsten" class="font-display text-2xl font-bold">€0,00</dd>
+                <dd id="ov-inkomsten" class="font-display uppercase text-2xl">€0,00</dd>
               </div>
               <div class="flex items-center justify-between">
                 <dt class="flex items-center gap-2 text-grijs"><i class="bi bi-arrow-up-circle text-fout" aria-hidden="true"></i> Uitgaven</dt>
-                <dd id="ov-uitgaven" class="font-display text-2xl font-bold">€0,00</dd>
+                <dd id="ov-uitgaven" class="font-display uppercase text-2xl">€0,00</dd>
               </div>
               <div class="flex items-center justify-between">
-                <dt class="flex items-center gap-2 text-grijs"><i class="bi bi-piggy-bank text-groen" aria-hidden="true"></i> Totaal gespaard</dt>
-                <dd id="ov-gespaard" class="font-display text-2xl font-bold">€0,00</dd>
+                <dt class="flex items-center gap-2 text-grijs"><i class="bi bi-piggy-bank text-accent" aria-hidden="true"></i> Totaal gespaard</dt>
+                <dd id="ov-gespaard" class="font-display uppercase text-2xl">€0,00</dd>
               </div>
             </dl>
-            <button type="button" class="btn btn-groen mt-6 w-full" data-open-tab="transacties"><i class="bi bi-plus-lg" aria-hidden="true"></i> Transactie toevoegen</button>
+            <button type="button" class="btn btn-accent mt-6 w-full" data-open-tab="transacties"><i class="bi bi-plus-lg" aria-hidden="true"></i> Transactie toevoegen</button>
           </div>
         </div>
 
@@ -175,8 +229,8 @@
 
         <div class="kaart mt-5">
           <div class="mb-4 flex items-center justify-between">
-            <h2 class="font-display text-xl font-bold">Laatste transacties</h2>
-            <button type="button" class="text-sm font-semibold text-groen hover:underline" data-open-tab="transacties">Alles bekijken →</button>
+            <h2 class="font-display uppercase text-xl">Laatste transacties</h2>
+            <button type="button" class="text-sm font-semibold text-accent hover:underline" data-open-tab="transacties">Alles bekijken →</button>
           </div>
           <ul id="ov-laatste" class="divide-y divide-lijn"></ul>
         </div>
@@ -190,7 +244,7 @@
 
         <div class="grid gap-5 lg:grid-cols-3">
           <form id="tx-form" class="kaart grid content-start gap-4">
-            <h2 id="tx-titel" class="font-display text-xl font-bold">Nieuwe transactie</h2>
+            <h2 id="tx-titel" class="font-display uppercase text-xl">Nieuwe transactie</h2>
             <input type="hidden" id="tx-id">
             <div>
               <label class="label" for="tx-omschrijving">Omschrijving</label>
@@ -216,8 +270,8 @@
             </div>
             <p id="tx-fout" class="text-sm text-fout" role="alert" hidden></p>
             <div class="flex gap-2">
-              <button id="tx-knop" type="submit" class="btn btn-groen flex-1">Toevoegen</button>
-              <button id="tx-annuleer" type="button" class="btn btn-licht" hidden>Annuleren</button>
+              <button id="tx-knop" type="submit" class="btn btn-accent flex-1">Toevoegen</button>
+              <button id="tx-annuleer" type="button" class="btn btn-rand" hidden>Annuleren</button>
             </div>
           </form>
 
@@ -265,7 +319,7 @@
 
         <div class="grid gap-5 lg:grid-cols-3">
           <form id="bu-form" class="kaart grid content-start gap-4">
-            <h2 id="bu-titel" class="font-display text-xl font-bold">Nieuw budget</h2>
+            <h2 id="bu-titel" class="font-display uppercase text-xl">Nieuw budget</h2>
             <input type="hidden" id="bu-id">
             <div>
               <label class="label" for="bu-categorie">Categorie</label>
@@ -281,8 +335,8 @@
             </div>
             <p id="bu-fout" class="text-sm text-fout" role="alert" hidden></p>
             <div class="flex gap-2">
-              <button id="bu-knop" type="submit" class="btn btn-groen flex-1">Toevoegen</button>
-              <button id="bu-annuleer" type="button" class="btn btn-licht" hidden>Annuleren</button>
+              <button id="bu-knop" type="submit" class="btn btn-accent flex-1">Toevoegen</button>
+              <button id="bu-annuleer" type="button" class="btn btn-rand" hidden>Annuleren</button>
             </div>
           </form>
 
@@ -307,7 +361,7 @@
         <div class="grid gap-5 lg:grid-cols-3">
           <div class="grid content-start gap-5">
             <form id="sd-form" class="kaart grid gap-4">
-              <h2 id="sd-titel" class="font-display text-xl font-bold">Nieuw spaardoel</h2>
+              <h2 id="sd-titel" class="font-display uppercase text-xl">Nieuw spaardoel</h2>
               <input type="hidden" id="sd-id">
               <div>
                 <label class="label" for="sd-naam">Naam</label>
@@ -329,13 +383,13 @@
               </div>
               <p id="sd-fout" class="text-sm text-fout" role="alert" hidden></p>
               <div class="flex gap-2">
-                <button id="sd-knop" type="submit" class="btn btn-groen flex-1">Toevoegen</button>
-                <button id="sd-annuleer" type="button" class="btn btn-licht" hidden>Annuleren</button>
+                <button id="sd-knop" type="submit" class="btn btn-accent flex-1">Toevoegen</button>
+                <button id="sd-annuleer" type="button" class="btn btn-rand" hidden>Annuleren</button>
               </div>
             </form>
 
             <form id="bd-form" class="kaart grid gap-4">
-              <h2 class="font-display text-xl font-bold">Bijdrage storten</h2>
+              <h2 class="font-display uppercase text-xl">Bijdrage storten</h2>
               <div>
                 <label class="label" for="bd-doel">Spaardoel</label>
                 <select class="veld" id="bd-doel" required></select>
@@ -351,7 +405,7 @@
                 </div>
               </div>
               <p id="bd-fout" class="text-sm text-fout" role="alert" hidden></p>
-              <button type="submit" class="btn btn-groen">Storten</button>
+              <button type="submit" class="btn btn-accent">Storten</button>
             </form>
           </div>
 
@@ -367,7 +421,7 @@
 
         <div class="grid gap-5 lg:grid-cols-3">
           <form id="vl-form" class="kaart grid content-start gap-4">
-            <h2 id="vl-titel" class="font-display text-xl font-bold">Nieuwe vaste last</h2>
+            <h2 id="vl-titel" class="font-display uppercase text-xl">Nieuwe vaste last</h2>
             <input type="hidden" id="vl-id">
             <div>
               <label class="label" for="vl-naam">Naam</label>
@@ -392,12 +446,12 @@
               <select class="veld" id="vl-rekening" required></select>
             </div>
             <label class="flex items-center gap-2">
-              <input type="checkbox" id="vl-actief" class="size-4 accent-groen" checked> Actief
+              <input type="checkbox" id="vl-actief" class="size-4 accent-accent" checked> Actief
             </label>
             <p id="vl-fout" class="text-sm text-fout" role="alert" hidden></p>
             <div class="flex gap-2">
-              <button id="vl-knop" type="submit" class="btn btn-groen flex-1">Toevoegen</button>
-              <button id="vl-annuleer" type="button" class="btn btn-licht" hidden>Annuleren</button>
+              <button id="vl-knop" type="submit" class="btn btn-accent flex-1">Toevoegen</button>
+              <button id="vl-annuleer" type="button" class="btn btn-rand" hidden>Annuleren</button>
             </div>
           </form>
 
@@ -471,7 +525,7 @@
                 <label class="label" for="ca-kleur">Kleur</label>
                 <input class="veld h-11 p-1" type="color" id="ca-kleur" value="#285b42">
               </div>
-              <button id="ca-knop" type="submit" class="btn btn-groen sm:col-span-3">Toevoegen</button>
+              <button id="ca-knop" type="submit" class="btn btn-accent sm:col-span-3">Toevoegen</button>
             </form>
             <p id="ca-fout" class="mb-3 text-sm text-fout" role="alert" hidden></p>
             <ul id="ca-lijst" class="divide-y divide-lijn"></ul>
@@ -497,7 +551,7 @@
                   <label class="label" for="re-begin">Beginsaldo (€)</label>
                   <input class="veld" type="number" id="re-begin" min="0" step="0.01" required>
                 </div>
-                <button id="re-knop" type="submit" class="btn btn-groen sm:col-span-3">Toevoegen</button>
+                <button id="re-knop" type="submit" class="btn btn-accent sm:col-span-3">Toevoegen</button>
               </form>
               <p id="re-fout" class="mb-3 text-sm text-fout" role="alert" hidden></p>
               <ul id="re-lijst" class="divide-y divide-lijn"></ul>
@@ -506,9 +560,9 @@
             <div class="kaart">
               <h2 class="kaarttitel">Gegevens</h2>
               <p class="mb-4 text-sm text-grijs">Zet alle gegevens terug zoals bij de eerste keer. Wat je zelf toevoegde, verdwijnt.</p>
-              <button id="demo-herstel" type="button" class="btn btn-licht"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Demogegevens herstellen</button>
+              <button id="demo-herstel" type="button" class="btn btn-rand"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Demogegevens herstellen</button>
               <p class="mt-6 mb-4 border-t border-lijn pt-4 text-sm text-grijs">Of begin met een lege app en voeg je eigen gegevens toe. Maak eerst een rekening en een categorie aan.</p>
-              <button id="alles-wissen" type="button" class="btn border-fout bg-white text-fout hover:bg-fout hover:text-white"><i class="bi bi-trash" aria-hidden="true"></i> Alles wissen</button>
+              <button id="alles-wissen" type="button" class="btn btn-gevaar"><i class="bi bi-trash" aria-hidden="true"></i> Alles wissen</button>
             </div>
           </div>
         </div>
@@ -519,8 +573,8 @@
   </div>
 
   <!-- ============ MELDING (rechtsonder) ============ -->
-  <div id="melding" class="fixed right-4 bottom-4 left-4 z-50 flex items-start gap-3 rounded-xl bg-nacht px-4 py-3 text-white shadow-2xl sm:left-auto sm:w-96 motion-safe:animate-verschijn" role="status" hidden>
-    <i id="melding-icoon" class="bi bi-check-circle-fill text-lime" aria-hidden="true"></i>
+  <div id="melding" class="fixed right-4 bottom-4 left-4 z-50 flex items-start gap-3 rounded-lg bg-paneel-licht px-4 py-3 text-licht ring-1 ring-lijn sm:left-auto sm:w-96 motion-safe:animate-verschijn" role="status" hidden>
+    <i id="melding-icoon" class="bi bi-check-circle-fill text-accent" aria-hidden="true"></i>
     <p id="melding-tekst" class="flex-1 text-sm"></p>
     <button id="melding-sluit" type="button" class="text-white/60 hover:text-white" aria-label="Melding sluiten"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </div>

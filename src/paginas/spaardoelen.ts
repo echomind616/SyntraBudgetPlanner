@@ -52,15 +52,15 @@ function maakKaart(doel: Spaardoel): HTMLElement {
 
   const kop = maak("div", "mb-3 flex items-start justify-between gap-2");
   const titel = maak("div", "");
-  titel.append(maak("h3", "font-display text-lg font-bold", doel.naam), maak("p", "text-sm text-grijs", `Streefdatum ${formatteerDatum(doel.streefdatum)}`));
+  titel.append(maak("h3", "font-display uppercase text-lg", doel.naam), maak("p", "text-sm text-grijs", `Streefdatum ${formatteerDatum(doel.streefdatum)}`));
   const knoppen = maak("div", "flex shrink-0 gap-1");
   knoppen.append(maakKnop("", "bi-pencil", "bewerk", String(doel.id)), maakKnop("", "bi-trash", "verwijder", String(doel.id)));
   kop.append(titel, knoppen);
 
   const bedrag = maak("p", "mb-2", "");
-  bedrag.append(maak("span", "font-display text-2xl font-bold", formatteerBedrag(opzij)), maak("span", "text-grijs", ` van ${formatteerBedrag(doel.doelInCent)}`));
+  bedrag.append(maak("span", "font-display uppercase text-2xl", formatteerBedrag(opzij)), maak("span", "text-grijs", ` van ${formatteerBedrag(doel.doelInCent)}`));
 
-  const balk = maakBalk(procent, bereikt ? "bg-lime" : "bg-groen");
+  const balk = maakBalk(procent, bereikt ? "bg-accent" : "bg-accent");
 
   const tekst = bereikt ? "Doel bereikt! 🎉" : `${procent}% · nog ${formatteerBedrag(doel.doelInCent - opzij)} · plan ${formatteerBedrag(doel.perMaandInCent)} per maand`;
   kaart.append(kop, bedrag, balk, maak("p", "mt-2 text-sm text-grijs", tekst));

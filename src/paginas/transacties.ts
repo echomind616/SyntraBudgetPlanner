@@ -83,7 +83,7 @@ function maakRij(transactie: Transactie): HTMLElement {
     maak("td", `text-right font-semibold whitespace-nowrap ${inkomen ? "text-goed" : ""}`, `${inkomen ? "+" : "-"} ${formatteerBedrag(transactie.bedragInCent)}`),
   );
   const acties = maak("td", "whitespace-nowrap text-right");
-  acties.append(maakKnop("", "bi-pencil", "bewerk", String(transactie.id), "btn btn-licht btn-klein mr-1"), maakKnop("", "bi-trash", "verwijder", String(transactie.id)));
+  acties.append(maakKnop("", "bi-pencil", "bewerk", String(transactie.id), "btn btn-rand btn-klein mr-1"), maakKnop("", "bi-trash", "verwijder", String(transactie.id)));
   rij.append(acties);
   return rij;
 }

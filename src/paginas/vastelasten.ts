@@ -72,7 +72,7 @@ function maakRij(vasteLast: VasteLast): HTMLElement {
   }
   let status = maak("span", "rounded-full bg-let-op/15 px-3 py-1 text-xs font-bold text-let-op", "Open");
   if (!vasteLast.actief) {
-    status = maak("span", "rounded-full bg-papier px-3 py-1 text-xs font-bold text-grijs", "Inactief");
+    status = maak("span", "rounded-full bg-paneel-licht px-3 py-1 text-xs font-bold text-grijs", "Inactief");
   } else if (betaald) {
     status = maak("span", "rounded-full bg-goed/10 px-3 py-1 text-xs font-bold text-goed", "Betaald");
   }
@@ -81,9 +81,9 @@ function maakRij(vasteLast: VasteLast): HTMLElement {
 
   const acties = maak("td", "whitespace-nowrap text-right");
   if (vasteLast.actief && !betaald) {
-    acties.append(maakKnop("Betaald", "bi-check2", "betaal", String(vasteLast.id), "btn btn-groen btn-klein mr-1"));
+    acties.append(maakKnop("Betaald", "bi-check2", "betaal", String(vasteLast.id), "btn btn-accent btn-klein mr-1"));
   }
-  acties.append(maakKnop("", "bi-pencil", "bewerk", String(vasteLast.id), "btn btn-licht btn-klein mr-1"), maakKnop("", "bi-trash", "verwijder", String(vasteLast.id)));
+  acties.append(maakKnop("", "bi-pencil", "bewerk", String(vasteLast.id), "btn btn-rand btn-klein mr-1"), maakKnop("", "bi-trash", "verwijder", String(vasteLast.id)));
 
   rij.append(
     maak("td", "text-grijs", `${vasteLast.dag}`),

@@ -112,7 +112,7 @@ function tekenRekeningen(): void {
   reLijst.replaceChildren();
   for (const rekening of gegevens.rekeningen) {
     const li = maak("li", "flex items-center gap-3 py-2");
-    const icoon = maak("i", `bi ${rekening.type === "cash" ? "bi-cash-coin" : "bi-credit-card"} text-xl text-groen`);
+    const icoon = maak("i", `bi ${rekening.type === "cash" ? "bi-cash-coin" : "bi-credit-card"} text-xl text-accent`);
     icoon.setAttribute("aria-hidden", "true");
     const tekst = maak("div", "min-w-0 flex-1");
     tekst.append(maak("p", "font-medium", rekening.naam), maak("p", "text-xs text-grijs", `${rekening.type} · beginsaldo ${formatteerBedrag(rekening.beginsaldoInCent)}`));

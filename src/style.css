@@ -1,28 +1,37 @@
-/* Moniva — huisstijl met Tailwind CSS 4 (Roast & Co., stap 1, 2 en 6) */
+/* Moniva — huisstijl met Tailwind CSS 4 (Roast & Co., stap 1, 2 en 6)
+   De stijl is vertaald van de Finestar-template: donkere achtergrond, één amber accent,
+   titels in hoofdletters (Anton), dunne lijnen, pil-knoppen en kleine afgeronde hoeken. */
 @import "tailwindcss";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
 /* Eigen huisstijl: elke variabele in @theme wordt een reeks utility-classes */
 @theme {
-  --color-nacht: #101510;
-  --color-bos: #19221b;
-  --color-groen: #285b42;
-  --color-groen-donker: #1f4834;
-  --color-lime: #c4e66a;
-  --color-papier: #f3f5f0;
-  --color-inkt: #19231d;
-  --color-grijs: #6b756c;
-  --color-lijn: #e1e7de;
-  --color-goed: #36875c;
-  --color-let-op: #b7791f;
-  --color-fout: #c94b4b;
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  /* Achtergronden: van donker naar lichter */
+  --color-nacht: #0b0d12;
+  --color-paneel: #141821;
+  --color-paneel-licht: #262b36;
+
+  /* Tekst en lijnen */
+  --color-licht: #edeff2;
+  --color-grijs: #a3a9b6;
+  --color-lijn: #e2e5ea33; /* licht grijs, 20% zichtbaar */
+
+  /* Het ene accent, zoals het amber van Finestar */
+  --color-accent: #d28f3f;
+  --color-accent-donker: #ac7431;
+
+  /* Statuskleuren, licht genoeg om op een donkere achtergrond te lezen */
+  --color-goed: #7fc08b;
+  --color-let-op: #e3b65b;
+  --color-fout: #e5645c;
+
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-sans: "Inter Tight", system-ui, sans-serif;
 
   /* Animaties, zoals bij Finestar: inhoud schuift zacht in beeld, balken vullen zich.
      In de HTML altijd met motion-safe: ervoor, zodat ze uit staan voor wie minder beweging vraagt. */
-  --animate-verschijn: verschijn 0.4s ease-out;
-  --animate-vul: vul 0.7s ease-out;
+  --animate-verschijn: verschijn 0.45s cubic-bezier(0.215, 0.61, 0.355, 1);
+  --animate-vul: vul 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
 
   @keyframes verschijn {
     from {
@@ -37,36 +46,54 @@
   }
 }
 
+@layer base {
+  /* De browser tekent zijn eigen onderdelen (datumkiezer, schuifbalk) ook donker */
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+}
+
 /* Componenten die we vaak hergebruiken (met @apply) */
 @layer components {
   /* Knoppen: btn (vorm) + een kleur + optioneel een grootte */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-2.5 font-semibold transition;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2.5 font-semibold transition duration-300;
   }
-  .btn-groen {
-    @apply border-groen bg-groen text-white hover:border-groen-donker hover:bg-groen-donker;
+  .btn-accent {
+    @apply border-accent bg-accent text-nacht hover:border-licht hover:bg-licht;
   }
-  .btn-lime {
-    @apply border-lime bg-lime text-nacht hover:border-white hover:bg-white;
+  .btn-rand {
+    @apply border-licht/40 text-licht hover:border-licht hover:bg-licht hover:text-nacht;
   }
-  .btn-licht {
-    @apply border-lijn bg-white text-inkt hover:border-inkt;
+  .btn-gevaar {
+    @apply border-fout text-fout hover:bg-fout hover:text-nacht;
   }
   .btn-klein {
     @apply px-3 py-1.5 text-sm;
   }
-
-  /* Een witte kaart */
-  .kaart {
-    @apply min-w-0 rounded-2xl bg-white p-5 ring-1 ring-lijn md:p-6;
+  /* Het ronde pijltje rechts in een knop, zoals bij Finestar */
+  .btn-icoon {
+    @apply -mr-3 grid size-8 place-items-center rounded-full bg-nacht text-sm text-licht;
+  }
+  .btn-rand .btn-icoon {
+    @apply border border-current bg-transparent text-current;
+  }
+  .btn-klein .btn-icoon {
+    @apply -mr-1.5 size-6 text-xs;
   }
 
-  /* Paginatitels in grote letters, zoals bij Finestar */
+  /* Een paneel met een dunne rand */
+  .kaart {
+    @apply min-w-0 rounded-lg bg-paneel p-5 ring-1 ring-lijn md:p-6;
+  }
+
+  /* Titels in grote hoofdletters, zoals bij Finestar. Anton heeft maar één dikte: geen font-bold. */
   .paginatitel {
-    @apply font-display text-4xl leading-none font-bold tracking-tight uppercase md:text-5xl;
+    @apply font-display text-5xl leading-none uppercase md:text-6xl;
   }
   .kaarttitel {
-    @apply mb-4 font-display text-xl font-bold;
+    @apply mb-4 font-display text-2xl uppercase;
   }
   .eyebrow {
     @apply mb-2 text-xs font-semibold tracking-widest text-grijs uppercase;
@@ -74,15 +101,15 @@
 
   /* Formuliervelden: rood zodra de gebruiker een ongeldig veld achterliet */
   .label {
-    @apply mb-1 block text-sm font-medium;
+    @apply mb-1 block text-sm font-medium text-grijs;
   }
   .veld {
-    @apply block w-full rounded-lg border border-lijn bg-white px-3 py-2.5 transition outline-none focus:border-groen focus:ring-4 focus:ring-groen/20 user-invalid:border-fout;
+    @apply block w-full rounded-md border border-lijn bg-paneel-licht px-3 py-2.5 text-licht transition outline-none placeholder:text-grijs/70 focus:border-accent focus:ring-4 focus:ring-accent/30 user-invalid:border-fout;
   }
 
-  /* Een tab in de zijbalk: de stijl volgt uit aria-selected (Roast & Co. 2.2 en 4.2) */
+  /* Een tab in de zijbalk: de gekozen tab krijgt een accentlijn links (Roast & Co. 2.2 en 4.2) */
   .tab {
-    @apply flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-white/70 transition hover:bg-white/10 hover:text-white aria-selected:bg-white/10 aria-selected:text-lime;
+    @apply flex w-full items-center gap-3 border-l-2 border-transparent px-4 py-3 text-left text-grijs transition duration-300 hover:text-licht aria-selected:border-accent aria-selected:bg-paneel aria-selected:text-licht;
   }
 
   /* Tabellen */
@@ -94,5 +121,17 @@
   }
   .tabel td {
     @apply border-b border-lijn px-3 py-3;
+  }
+
+  /* Een blok dat zacht in beeld schuift terwijl je scrolt. Alleen CSS, geen JavaScript.
+     Kent de browser dit niet, of wil de gebruiker minder beweging, dan staat het blok er gewoon. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .onthul {
+        animation: verschijn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
   }
 }

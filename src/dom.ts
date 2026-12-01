@@ -22,7 +22,7 @@ export function maak(tag: string, classes: string, tekst = ""): HTMLElement {
 }
 
 /** Een kleine knop met een icoon; het data-attribuut vertelt welke actie en welk id. */
-export function maakKnop(tekst: string, icoon: string, actie: string, id: string, classes = "btn btn-licht btn-klein"): HTMLButtonElement {
+export function maakKnop(tekst: string, icoon: string, actie: string, id: string, classes = "btn btn-rand btn-klein"): HTMLButtonElement {
   const knop = document.createElement("button");
   knop.type = "button";
   knop.className = classes;
@@ -74,7 +74,7 @@ export function legeRegel(tekst: string, kolommen = 0): HTMLElement {
  * Geef een Tailwind-class voor de kleur, of een eigen kleur zoals "#285b42".
  */
 export function maakBalk(procent: number, kleurClass: string, eigenKleur = ""): HTMLElement {
-  const balk = maak("div", "h-2 overflow-hidden rounded-full bg-papier");
+  const balk = maak("div", "h-2 overflow-hidden rounded-full bg-paneel-licht");
   const vulling = maak("div", `h-full origin-left rounded-full motion-safe:animate-vul ${kleurClass}`);
   vulling.style.width = `${Math.min(procent, 100)}%`;
   if (eigenKleur !== "") {
@@ -89,9 +89,9 @@ export function maakBalk(procent: number, kleurClass: string, eigenKleur = ""): 
 export type MeldingSoort = "goed" | "let-op" | "fout";
 
 const ICONEN = {
-  goed: "bi bi-check-circle-fill text-lime",
-  "let-op": "bi bi-exclamation-triangle-fill text-yellow-300",
-  fout: "bi bi-x-octagon-fill text-red-400",
+  goed: "bi bi-check-circle-fill text-accent",
+  "let-op": "bi bi-exclamation-triangle-fill text-let-op",
+  fout: "bi bi-x-octagon-fill text-fout",
 } as const;
 
 export function toonMelding(tekst: string, soort: MeldingSoort = "goed"): void {
