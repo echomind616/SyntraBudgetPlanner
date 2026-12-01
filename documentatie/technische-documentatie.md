@@ -184,6 +184,9 @@ erDiagram
   - `transactie.vastelastnr` heeft `ON DELETE SET NULL`: verwijder je een vaste last, dan blijven de betalingen bewaard, maar zonder koppeling.
 - **NOT NULL, UNIQUE en CHECK:** `UNIQUE (categorienr, maand)` op BUDGET: één budget per categorie per maand. Verder: bedragen > 0, dag tussen 1 en 28, soort is `inkomen` of `uitgave`, een maand heeft de vorm `2026-11` en een kleur de vorm `#285b42` (patroon met de operator `~`). Elke naam en omschrijving heeft `CHECK (TRIM(...) <> '')`: leeg of alleen spaties wordt geweigerd, net zoals de app met `.trim()`.
 
+### De database online (Supabase)
+Supabase is PostgreSQL in de cloud: `schema.sql`, `seed.sql` en `queries.sql` werken er ongewijzigd. Daarna komt `database/supabase.sql`: dat zet op elke tabel *Row Level Security* aan. Supabase geeft elke tabel namelijk automatisch een adres op het internet; zonder RLS kan iedereen met de publieke sleutel de gegevens lezen en wijzigen. Met RLS aan en zonder regels (policies) mag die API niets, terwijl de eigenaar in de SQL-editor nog alles kan. Er staat geen wachtwoord of geheime sleutel van Supabase in de repository.
+
 ### App ↔ database
 | App (`types.ts`) | Database |
 |---|---|
@@ -199,6 +202,8 @@ Bij elke build zet `vite.config.ts` een versienummer achter de css en de js in `
 
 | Dienst | Kost | Opmerking |
 |---|---|---|
+| Netlify (tweede publieke URL: https://moniva-budgetplanner.netlify.app) | €0 | gratis plan met een maandelijkse limiet op builds en verkeer; `netlify.toml` zegt wat er online komt: alleen de website (`npm run netlify` zet ze in `netlify-site/`), niet de broncode of de database |
+| Supabase (de database ook online, optioneel) | €0 | gratis plan; een project dat een tijd niet gebruikt wordt, gaat in pauze en moet je in het dashboard weer starten. De app is er niet mee verbonden |
 | GitHub + GitHub Pages | €0 | publieke repository; `index.html` en `assets/` in de hoofdmap van `main` vormen de website |
 | npm-pakketten (Vite, TypeScript, Tailwind, Bootstrap Icons) | €0 | open source |
 | GSAP 3.15.1 met ScrollTrigger en SplitText | €0 | gratis *standard no charge license* (https://gsap.com/standard-license), ook voor de plugins |

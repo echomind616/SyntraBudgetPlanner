@@ -90,6 +90,7 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | R4 | `npm run build` | Geen TypeScript-fouten | Gelukt | ✅ |
 | R5 | Herladen | Gegevens blijven (localStorage) | Na herladen staan de wijzigingen er nog | ✅ |
 | R6 | Online versie (GitHub Pages) | Werkt zoals lokaal | | ⏳ |
+| R13 | Online versie op Netlify | Site en rondleiding laden; broncode en database zijn niet bereikbaar | `/`, `/tutorial/` en de assets geven 200; `/src/main.ts`, `/database/schema.sql` en `/package.json` geven 404 | ✅ |
 | R7 | Kapotte gegevens in localStorage (3 foute transacties, budget met limiet 0, `vasteLasten` geen lijst) | App blijft werken, foute records vallen weg | Overzicht getekend, console leeg | ✅ |
 | R8 | *Minder beweging* aan in het besturingssysteem | Geen animaties | | ⏳ |
 | R9 | Nieuwe huisstijl (donker, Anton, amber): alle 7 tabbladen en de startpagina op 375 px | Geen horizontale scroll, alles leesbaar | Geen horizontale scroll; transactie toevoegen werkt | ✅ |
@@ -116,6 +117,9 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | D14 | Spaardoel Noodfonds (3 bijdragen) verwijderen | Doel en zijn bijdragen weg, zoals in de app | 4 → 1 bijdrage (`ON DELETE CASCADE`; eerst FOREIGN KEY-fout) | ✅ |
 | D15 | Vaste last Huur verwijderen | Betalingen blijven, zonder koppeling, zoals in de app | 26 transacties, 2× huur met `vastelastnr` leeg (`ON DELETE SET NULL`; eerst FOREIGN KEY-fout) | ✅ |
 | D16 | Te lange omschrijving, bedrag 100 miljoen, tekst als bedrag, 31 februari | Fout | Alle vier geweigerd door de kolomtypes | ✅ |
+| D17 | `supabase.sql` (lokaal op PostgreSQL 18) | RLS staat aan op de 7 tabellen; `queries.sql` blijft werken | 7 × `rowsecurity = true`; alle query's lopen | ✅ |
+| D18 | De scripts op Supabase zelf | 7 tabellen met de testgegevens, RLS aan | 2/8/5/8/26/2/4 rijen; november €1890,00 en €1116,68, saldo €1694,09 + €11,00 (zelfde als lokaal); 8 integriteitstests geweigerd | ✅ |
+| D19 | De publieke API van Supabase met de publieke sleutel | Lezen geeft niets, schrijven wordt geweigerd | Lezen: lege lijst; schrijven: "violates row-level security policy" | ✅ |
 
 ## 9. Foute invoer in de app (getest op 30/11/2026 in Chrome)
 | # | Test | Verwacht | Resultaat | Status |
