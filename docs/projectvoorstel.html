@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Projectvoorstel – Moniva</title>
+<style>
+  @page{ size:A4; margin:20mm;
+    @bottom-center{content:"Projectvoorstel Moniva – Duo 4 – pagina " counter(page); font:8.5pt Calibri, Arial, sans-serif; color:#777;} }
+  @page :first{ @bottom-center{content:none} }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:Calibri, Arial, sans-serif; font-size:10.5pt; line-height:1.45; color:#222; background:#fff}
+  .cover{height:250mm; display:flex; flex-direction:column; justify-content:center; page-break-after:always}
+  .cover .tag{font-size:11pt; color:#555}
+  .cover h1{font-size:30pt; margin:4mm 0 3mm; color:#1f4e79; line-height:1.2}
+  .cover .sub{font-size:12pt; color:#444; max-width:150mm; margin-bottom:12mm}
+  .cover .meta{border-top:1px solid #1f4e79; padding-top:5mm}
+  .cover .meta div{margin-bottom:2mm; font-size:11pt}
+  .cover .meta small{display:inline-block; width:32mm; color:#555; font-size:11pt}
+  h2{font-size:15pt; color:#1f4e79; margin:0 0 2mm; border-bottom:1px solid #1f4e79; padding-bottom:1mm; page-break-after:avoid}
+  h3{font-size:11.5pt; margin:4mm 0 1.5mm; page-break-after:avoid}
+  section{margin-bottom:8mm}
+  .break{page-break-before:always}
+  p{margin:0 0 2.5mm}
+  ul{margin:0 0 3mm; padding-left:6mm}
+  li{margin-bottom:.8mm}
+  code{font-family:Consolas, "Courier New", monospace; font-size:9pt}
+  table{width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:9.5pt}
+  tr{page-break-inside:avoid}
+  th{background:#dce6f1; text-align:left; padding:1.5mm 2mm; border:1px solid #999}
+  td{border:1px solid #999; padding:1.5mm 2mm; vertical-align:top}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:6mm}
+  .br{margin:0 0 2.5mm; page-break-inside:avoid}
+  .br b.t{display:block}
+  .note{font-size:9.5pt; color:#555}
+  .erd{display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin:2mm 0 3mm}
+  .ent{border:1px solid #666; font-size:8.8pt; page-break-inside:avoid}
+  .ent .t{background:#dce6f1; font-weight:700; padding:1mm 2mm; border-bottom:1px solid #666}
+  .ent .f{padding:.6mm 2mm; display:flex; justify-content:space-between; gap:2mm}
+  .ent .k{font-weight:700; font-size:8pt}
+  .ent .ty{color:#555; white-space:nowrap}
+  .box{border:1px solid #999; padding:3mm; font-family:Consolas, monospace; font-size:8.8pt; line-height:1.4; white-space:pre; page-break-inside:avoid; margin:2mm 0 4mm}
+  .swatches{display:flex; gap:2mm; margin:2mm 0 3mm}
+  .sw{flex:1; padding:5mm 2mm 1.5mm; font-size:8.5pt; border:1px solid #999}
+  .formule{border-left:3px solid #1f4e79; padding:1mm 3mm; margin:1mm 0 2mm; font-family:Consolas, monospace; font-size:9pt}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="tag">Syntra West – Full Stack Development – Fase 1: Projectvoorstel</div>
+  <h1>Projectvoorstel<br>Moniva – persoonlijke budgetplanner</h1>
+  <p class="sub">"Laat elke euro tellen." Moniva toont in één oogopslag wat je hebt, wat er nog betaald moet worden en hoeveel je deze maand veilig kan uitgeven. Daarnaast is er een afzonderlijke relationele database in PostgreSQL.</p>
+  <div class="meta">
+    <div><small>Duo</small><b>Duo 4 – Jan &amp; Angel</b></div>
+    <div><small>Opdracht</small><b>Van idee tot live webapplicatie</b></div>
+    <div><small>Periode</small><b>30 november – 2 december 2026</b></div>
+    <div><small>Verdediging</small><b>3 december 2026</b></div>
+    <div><small>Broncode</small><b>github.com/echomind616/SyntraBudgetPlanner</b></div>
+  </div>
+</div>
+
+<section>
+  <h2>1. Probleemstelling en doelgroep</h2>
+  <h3>Het probleem</h3>
+  <p>Veel studenten en starters weten op het einde van de maand niet waar hun geld naartoe ging. Een bankapp toont wel transacties, maar geeft geen antwoord op de vraag: <b>"Hoeveel kan ik deze maand nog uitgeven zonder in de problemen te komen?"</b> Vaste lasten die nog moeten komen en geld dat je wilt sparen, zie je er niet in.</p>
+  <h3>De doelgroep</h3>
+  <ul>
+    <li>Studenten met een klein maandbudget.</li>
+    <li>Starters met hun eerste loon.</li>
+    <li>Iedereen die spaart voor een concreet doel (bv. een citytrip).</li>
+  </ul>
+  <h3>Onze oplossing</h3>
+  <p><b>Moniva</b> is een eenvoudige webapplicatie op één pagina. Ze brengt rekeningen, transacties, budgetten, vaste lasten en spaardoelen samen en berekent daaruit één duidelijk bedrag: <b>veilig te besteden</b>. Er is geen login: de app is bedoeld voor één persoon en bewaart de gegevens in de eigen browser.</p>
+</section>
+
+<section>
+  <h2>2. Functionaliteiten</h2>
+  <p>De app heeft één pagina met <b>7 tabbladen</b> in een zijbalk (op smartphone een hamburgermenu). Op elke pagina staat het formulier links en de lijst rechts, zonder pop-ups.</p>
+  <table>
+    <tr><th style="width:20%">Tabblad</th><th>Wat kan de gebruiker doen?</th></tr>
+    <tr><td><b>Overzicht</b></td><td>Dashboard met de kaart <i>Veilig te besteden</i> (met de berekening in drie regels), inkomsten, uitgaven en totaal gespaard van deze maand, budgetten die aandacht vragen (≥ 80 %), vaste lasten die nog betaald moeten worden (met de knop <i>Betaald</i>) en de 5 laatste transacties.</td></tr>
+    <tr><td><b>Transacties</b></td><td>Toevoegen, bekijken, bewerken en verwijderen. Zoeken op omschrijving en filteren op soort (inkomen/uitgave), categorie en maand.</td></tr>
+    <tr><td><b>Budgetten</b></td><td>Een budget per categorie per maand toevoegen, bewerken en verwijderen, met een voortgangsbalk en status (ok, bijna, op, over).</td></tr>
+    <tr><td><b>Spaardoelen</b></td><td>Spaardoelen met doelbedrag, bedrag per maand en streefdatum beheren en er bijdragen op storten. Melding wanneer een doel bereikt is.</td></tr>
+    <tr><td><b>Vaste lasten</b></td><td>Maandelijkse vaste kosten (dag 1 tot 28) beheren en actief/inactief zetten. <i>Betaald</i> boekt meteen een uitgave.</td></tr>
+    <tr><td><b>Rapport</b></td><td>Uitgaven per categorie voor een gekozen maand en een overzicht van de laatste zes maanden (balkjes).</td></tr>
+    <tr><td><b>Beheer</b></td><td>Categorieën en rekeningen beheren, en de demogegevens herstellen.</td></tr>
+  </table>
+
+  <h3>Formuliervalidatie en foutafhandeling</h3>
+  <ul>
+    <li>Verplichte velden met <code>required</code>; een ongeldig veld kleurt rood zodra de gebruiker het verlaat.</li>
+    <li>Bedragen moeten groter zijn dan € 0. De dag van een vaste last ligt tussen 1 en 28. Namen van categorieën moeten uniek zijn.</li>
+    <li>Na elke actie verschijnt een melding, bv. "Transactie toegevoegd." of een waarschuwing als een budget bijna op is.</li>
+    <li>Verwijderen vraagt altijd eerst een bevestiging.</li>
+    <li>Een categorie of rekening die nog gebruikt wordt, kan niet verwijderd worden. De melding zegt waar ze nog gebruikt wordt.</li>
+    <li>Kunnen de opgeslagen gegevens niet gelezen worden, dan laadt de app de demogegevens in plaats van te crashen.</li>
+    <li>Alles wat de gebruiker typt, komt via <code>textContent</code> op de pagina, nooit via <code>innerHTML</code> (bescherming tegen XSS).</li>
+  </ul>
+
+  <h3>Businessregels</h3>
+  <div class="br"><b class="t">Regel 1 – Budgetbewaking</b>
+  Na elke uitgave vergelijkt Moniva de uitgaven van die categorie en maand met het budget:</div>
+  <table>
+    <tr><th style="width:30%">Uitgegeven t.o.v. limiet</th><th style="width:15%">Status</th><th>Voorbeeld van de tekst</th></tr>
+    <tr><td>minder dan 80 %</td><td>ok</td><td>"Nog € … over."</td></tr>
+    <tr><td>80 % of meer</td><td>bijna</td><td>"94% gebruikt, nog €13,80 over."</td></tr>
+    <tr><td>precies 100 %</td><td>op</td><td>"Budget volledig opgebruikt."</td></tr>
+    <tr><td>meer dan 100 %</td><td>over</td><td>"Budget overschreden met €6,20."</td></tr>
+  </table>
+  <div class="br"><b class="t">Regel 2 – Veilig te besteden</b>
+  <div class="formule">veilig = saldo van alle rekeningen<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;− actieve vaste lasten die deze maand nog niet betaald zijn<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;− wat je deze maand nog wilt sparen</div>
+  Er wordt niets dubbel geteld: klik je op <i>Betaald</i>, dan daalt het saldo, maar telt de vaste last niet meer als openstaand. Het resultaat blijft dus gelijk. Is het bedrag negatief, dan wordt het rood met een waarschuwing.</div>
+</section>
+
+<section>
+  <h2>3. Technologieplan</h2>
+  <p>We gebruiken enkel de leerstof uit de lessen (Roast &amp; Co. stap 1–7 en TypeScript hoofdstuk 1–8). Geen frameworks die we nog niet gezien hebben.</p>
+  <table>
+    <tr><th style="width:18%">Technologie</th><th style="width:25%">Waarom</th><th style="width:28%">Waarvoor</th><th>Samenwerking met de rest</th></tr>
+    <tr><td><b>HTML5</b></td><td>Basis van de pagina; semantisch en toegankelijk.</td><td>Eén pagina met zijbalk en 7 panelen; tabs met <code>role="tab"</code> en <code>aria-*</code>.</td><td>TypeScript toont en verbergt de panelen; Tailwind maakt ze op.</td></tr>
+    <tr><td><b>Tailwind CSS 4</b></td><td>Gezien in Roast &amp; Co.; snel een eigen huisstijl maken.</td><td>Kleuren en lettertypes in <code>@theme</code>, herbruikbare componenten (<code>.btn</code>, <code>.kaart</code>, <code>.veld</code>, <code>.tab</code>).</td><td>Wordt door Vite omgezet naar gewone CSS.</td></tr>
+    <tr><td><b>Bootstrap Icons</b></td><td>Gratis iconen, als npm-pakket.</td><td>Iconen in de zijbalk en op knoppen.</td><td>Ingeladen in <code>style.css</code>.</td></tr>
+    <tr><td><b>TypeScript</b></td><td>Fouten vinden vóór de code draait.</td><td>Alle logica: pagina's, berekeningen, businessregels, opslag. Eén <code>interface</code> per databasetabel.</td><td>Vite zet het om naar JavaScript voor de browser.</td></tr>
+    <tr><td><b>DOM en events</b></td><td>Interactie zonder framework.</td><td><code>querySelector</code>, <code>createElement</code>, <code>submit</code>, event delegation.</td><td>Elke pagina heeft een <code>start…()</code>- en <code>teken…()</code>-functie.</td></tr>
+    <tr><td><b>localStorage + JSON</b></td><td>Gegevens bewaren zonder server.</td><td>Alle gegevens in één object, bewaard na elke wijziging.</td><td>Zelfde structuur als de database (7 lijsten = 7 tabellen).</td></tr>
+    <tr><td><b>Node, npm, Vite</b></td><td>Gezien in Roast &amp; Co. stap 6.</td><td>Ontwikkelen (<code>npm run watch</code> / <code>dev</code>) en bouwen (<code>npm run build</code>).</td><td>Bouwt <code>src/</code> naar <code>index.html</code> + <code>assets/</code>.</td></tr>
+    <tr><td><b>PostgreSQL + pgAdmin</b></td><td>Relationele database uit de lessen.</td><td>Afzonderlijke database met 7 tabellen, testgegevens en query's.</td><td>Zelfde gegevens en structuur als de app.</td></tr>
+    <tr><td><b>Excel</b></td><td>Normaliseren zoals in de werkbon-oefening.</td><td>Normalisatie tot 3NV en ERD.</td><td>Basis voor <code>schema.sql</code>.</td></tr>
+    <tr><td><b>Git + GitHub</b></td><td>Versiebeheer en samenwerken.</td><td>Repository, een commit per stap.</td><td>GitHub Pages publiceert de gebouwde site.</td></tr>
+  </table>
+  <p><b>Hulpmiddelen:</b> VS Code met Live Server, Chrome DevTools, Google Fonts (Space Grotesk en Inter).</p>
+  <p class="note"><b>Bewust niet gebruikt</b> (nog niet gezien in de les): React, Bootstrap CSS, <code>fetch</code>/API, grafiekbibliotheken, animatiebibliotheken, databasetriggers en views.</p>
+</section>
+
+<section>
+  <h2>4. Architectuur</h2>
+  <p>De app en de database zijn twee aparte delen in dezelfde repository. Er is <b>geen live koppeling</b>, dat vraagt de opdracht niet. Ze delen wel hetzelfde gegevensmodel.</p>
+  <div class="box">App (Vite + TypeScript, GitHub Pages)          Database (PostgreSQL, lokaal)
+  src/index.html     de enige pagina                schema.sql   7 tabellen (3NV)
+  src/main.ts        start, menu en tabs            seed.sql     testgegevens
+  src/paginas/*.ts   de 7 tabbladen       &lt;----&gt;    queries.sql  demonstratie
+  berekeningen.ts    businessregels       zelfde    ERD.svg      tekening
+  opslag.ts          localStorage         model
+  types.ts           interfaces = tabellen</div>
+  <div class="grid2">
+    <div>
+      <h3>Mappenstructuur</h3>
+      <div class="box" style="margin-top:0">src/
+  index.html  main.ts  style.css
+  types.ts  opslag.ts  berekeningen.ts
+  formatteer.ts  dom.ts  startgegevens.ts
+  paginas/  (7 bestanden)
+database/
+  schema.sql  seed.sql  queries.sql
+  ERD.svg  Moniva_normalisatie.xlsx
+documentatie/
+index.html + assets/  (gebouwde site)</div>
+    </div>
+    <div>
+      <h3>Hoe de app werkt</h3>
+      <p>Bij het starten leest <code>opslag.ts</code> de gegevens uit localStorage en kijkt ze na. Elke pagina wijzigt eerst de gegevens, bewaart ze en tekent dan de lijst opnieuw.</p>
+      <h3>Hoe app en database later kunnen samenwerken</h3>
+      <p>De interfaces in <code>types.ts</code> hebben dezelfde velden als de tabellen. Later kan een API (met <code>fetch</code>) de functies in <code>opslag.ts</code> vervangen. De pagina's zelf hoeven dan niet te veranderen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="break">
+  <h2>5. Gegevensmodel</h2>
+  <p>We vertrokken van een kasboek en een spaarboekje en normaliseerden dat tot <b>3NV</b> (Starttabel → 0NV → 1NV → 2NV → 3NV → ERD), op dezelfde manier als de werkbon-oefening. Resultaat: <b>7 tabellen</b> en <b>8 relaties</b> (alle 1 – N). Er is geen gebruikerstabel, want er is maar één gebruiker.</p>
+  <div class="erd">
+    <div class="ent"><div class="t">rekening</div>
+      <div class="f"><span><span class="k">PK</span> rekeningnr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span>naam <span class="k">UQ</span></span><span class="ty">VARCHAR(30)</span></div>
+      <div class="f"><span>type</span><span class="ty">betaalrekening / cash</span></div>
+      <div class="f"><span>beginsaldo</span><span class="ty">NUMERIC(10,2)</span></div>
+    </div>
+    <div class="ent"><div class="t">categorie</div>
+      <div class="f"><span><span class="k">PK</span> categorienr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span>naam <span class="k">UQ</span></span><span class="ty">VARCHAR(30)</span></div>
+      <div class="f"><span>soort</span><span class="ty">inkomen / uitgave</span></div>
+      <div class="f"><span>kleur</span><span class="ty">CHAR(7)</span></div>
+    </div>
+    <div class="ent"><div class="t">vaste_last</div>
+      <div class="f"><span><span class="k">PK</span> vastelastnr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span>naam</span><span class="ty">VARCHAR(40)</span></div>
+      <div class="f"><span>bedrag</span><span class="ty">NUMERIC(10,2)</span></div>
+      <div class="f"><span>dag</span><span class="ty">1 – 28</span></div>
+      <div class="f"><span>actief</span><span class="ty">BOOLEAN</span></div>
+      <div class="f"><span><span class="k">FK</span> categorienr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span><span class="k">FK</span> rekeningnr</span><span class="ty">INTEGER</span></div>
+    </div>
+    <div class="ent"><div class="t">transactie</div>
+      <div class="f"><span><span class="k">PK</span> transactienr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span>datum</span><span class="ty">DATE</span></div>
+      <div class="f"><span>omschrijving</span><span class="ty">VARCHAR(60)</span></div>
+      <div class="f"><span>bedrag</span><span class="ty">NUMERIC(10,2)</span></div>
+      <div class="f"><span><span class="k">FK</span> categorienr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span><span class="k">FK</span> rekeningnr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span><span class="k">FK</span> vastelastnr (mag leeg)</span><span class="ty">INTEGER</span></div>
+    </div>
+    <div class="ent"><div class="t">budget</div>
+      <div class="f"><span><span class="k">PK FK</span> categorienr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span><span class="k">PK</span> maand</span><span class="ty">CHAR(7)</span></div>
+      <div class="f"><span>limiet</span><span class="ty">NUMERIC(10,2)</span></div>
+    </div>
+    <div class="ent"><div class="t">spaardoel</div>
+      <div class="f"><span><span class="k">PK</span> spaardoelnr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span>naam <span class="k">UQ</span></span><span class="ty">VARCHAR(40)</span></div>
+      <div class="f"><span>doelbedrag</span><span class="ty">NUMERIC(10,2)</span></div>
+      <div class="f"><span>per_maand</span><span class="ty">NUMERIC(10,2)</span></div>
+      <div class="f"><span>streefdatum</span><span class="ty">DATE</span></div>
+    </div>
+    <div class="ent"><div class="t">spaarbijdrage</div>
+      <div class="f"><span><span class="k">PK</span> bijdragenr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span>datum</span><span class="ty">DATE</span></div>
+      <div class="f"><span>bedrag</span><span class="ty">NUMERIC(10,2)</span></div>
+      <div class="f"><span><span class="k">FK</span> spaardoelnr</span><span class="ty">INTEGER</span></div>
+      <div class="f"><span><span class="k">FK</span> rekeningnr</span><span class="ty">INTEGER</span></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>Relaties (8 × 1 – N)</h3>
+      <ul>
+        <li>rekening → transactie</li>
+        <li>categorie → transactie</li>
+        <li>vaste_last → transactie (optioneel)</li>
+        <li>categorie → budget</li>
+        <li>categorie → vaste_last</li>
+        <li>rekening → vaste_last</li>
+        <li>spaardoel → spaarbijdrage</li>
+        <li>rekening → spaarbijdrage</li>
+      </ul>
+      <p class="note">Of een transactie een inkomen of uitgave is, staat niet in de transactie zelf maar volgt uit de categorie. Anders zou er een omweg zijn, wat 3NV schendt.</p>
+    </div>
+    <div>
+      <h3>Integriteitsregels</h3>
+      <ul>
+        <li><b>PRIMARY KEY</b> op elke tabel; budget heeft een samengestelde sleutel (categorienr + maand): één budget per categorie per maand.</li>
+        <li><b>FOREIGN KEY</b> op alle 8 relaties: een gebruikte categorie of rekening kan niet verwijderd worden.</li>
+        <li><b>NOT NULL</b> op verplichte velden, <b>UNIQUE</b> op namen.</li>
+        <li><b>CHECK</b>: bedragen &gt; 0, dag tussen 1 en 28, soort is <i>inkomen</i> of <i>uitgave</i>.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Testgegevens en query's</h3>
+  <p><b>Testgegevens</b> (<code>seed.sql</code>): 2 rekeningen, 8 categorieën, 5 vaste lasten, 8 budgetten, 26 transacties, 2 spaardoelen en 4 spaarbijdragen (oktober–november 2026, fictief).</p>
+  <p><b>Query's</b> (<code>queries.sql</code>):</p>
+  <ul>
+    <li>Transacties met de naam van categorie en rekening (JOIN), en zoeken op omschrijving.</li>
+    <li>Totaal inkomsten en uitgaven per maand (GROUP BY) en uitgaven per categorie.</li>
+    <li>Businessregel 1: budget tegenover uitgaven (LEFT JOIN, COALESCE) en budgetten ≥ 80 % (HAVING).</li>
+    <li>Vaste lasten die deze maand nog niet betaald zijn, voortgang van spaardoelen, saldo per rekening.</li>
+    <li>De vijf grootste uitgaven, en voorbeelden van toevoegen, wijzigen en verwijderen.</li>
+    <li>Integriteitstests: foute statements die door CHECK, PRIMARY KEY of FOREIGN KEY geweigerd moeten worden.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Vormgeving: van Finestar naar Moniva</h2>
+  <p>We gebruiken Finestar alleen als inspiratie: de krachtige, donkere stijl met grote titels. We vertalen die naar een rustige, overzichtelijke app met een eigen kleurenpalet.</p>
+  <table>
+    <tr><th style="width:35%">Finestar</th><th>Moniva</th></tr>
+    <tr><td>Donkere achtergrond, lichte tekst</td><td>Donkere zijbalk, lichte werkruimte</td></tr>
+    <tr><td>Grote titels in hoofdletters</td><td>Paginatitels in grote hoofdletters (Space Grotesk); Inter voor gewone tekst</td></tr>
+    <tr><td>Opvallende accentkleur</td><td>Groen en lime als accent</td></tr>
+    <tr><td>Pill-knoppen, dunne randen, veel witruimte</td><td>Afgeronde knoppen (<code>.btn</code>) en witte kaarten (<code>.kaart</code>) met ruime marges</td></tr>
+    <tr><td>Hover-overgangen</td><td><code>transition</code> op knoppen en tabs</td></tr>
+    <tr><td>Responsief</td><td>Zijbalk wordt een hamburgermenu op smartphone; formulier en lijst onder elkaar</td></tr>
+  </table>
+  <div class="swatches">
+    <div class="sw" style="background:#101510;color:#fff">#101510<br>nacht</div>
+    <div class="sw" style="background:#285b42;color:#fff">#285B42<br>groen</div>
+    <div class="sw" style="background:#c4e66a">#C4E66A<br>lime</div>
+    <div class="sw" style="background:#f3f5f0">#F3F5F0<br>papier</div>
+    <div class="sw" style="background:#b7791f;color:#fff">#B7791F<br>let op</div>
+    <div class="sw" style="background:#c94b4b;color:#fff">#C94B4B<br>fout</div>
+  </div>
+</section>
+
+<section>
+  <h2>7. Online publicatie en budget</h2>
+  <p>Ons doel is een totaalbudget van <b>€ 0</b>.</p>
+  <table>
+    <tr><th style="width:24%">Dienst</th><th style="width:22%">Gebruik</th><th style="width:8%">Kost</th><th>Beperkingen</th></tr>
+    <tr><td><b>GitHub + GitHub Pages</b></td><td>Code en publieke URL</td><td>€ 0</td><td>Enkel statische sites (past: geen backend). De repository moet publiek zijn. Limieten (± 1 GB per site, ± 100 GB verkeer per maand) zijn ruim genoeg.</td></tr>
+    <tr><td><b>Vite, TypeScript, Tailwind, Bootstrap Icons</b></td><td>Ontwikkeling</td><td>€ 0</td><td>Open source.</td></tr>
+    <tr><td><b>Google Fonts</b></td><td>Space Grotesk, Inter</td><td>€ 0</td><td>Vrije licentie.</td></tr>
+    <tr><td><b>PostgreSQL, pgAdmin, VS Code, Node</b></td><td>Lokaal werken</td><td>€ 0</td><td>De database draait enkel lokaal; online is niet vereist.</td></tr>
+    <tr><td><b>Eigen domeinnaam</b></td><td>Niet nodig</td><td>€ 0</td><td>We gebruiken de gratis <code>github.io</code>-URL.</td></tr>
+  </table>
+  <p><b>Totaal: € 0.</b> Publieke URL: <code>https://echomind616.github.io/SyntraBudgetPlanner/</code></p>
+  <p class="note"><b>Beperkingen van de app:</b> de gegevens staan alleen in de browser van de gebruiker (andere browser = andere gegevens), er is geen login, en vaste lasten zijn alleen maandelijks.</p>
+</section>
+
+<section class="break">
+  <h2>8. Planning en taakverdeling</h2>
+  <table>
+    <tr><th style="width:14%">Dag</th><th>Jan</th><th>Angel</th></tr>
+    <tr><td><b>Ma 30/11</b></td><td>Projectopzet, huisstijl, gegevens en businessregels</td><td>Normalisatie en ERD, <code>schema.sql</code></td></tr>
+    <tr><td><b>Di 1/12</b></td><td>Overzicht, transacties, budgetten</td><td>Spaardoelen, vaste lasten, rapport, <code>seed.sql</code>, <code>queries.sql</code></td></tr>
+    <tr><td><b>Wo 2/12</b></td><td>Beheer, responsief maken, publicatie</td><td>Testplan uitvoeren, documentatie</td></tr>
+    <tr><td><b>Do 3/12</b></td><td colspan="2">Demonstratie en verdediging: beide kennen en kunnen alle code en query's uitleggen.</td></tr>
+  </table>
+
+  <h3>Kwaliteitscontrole</h3>
+  <ul>
+    <li><code>npm run check</code> (TypeScript in strikte modus) na elke wijziging, <code>npm run build</code> vóór elke publicatie.</li>
+    <li>Consistente Nederlandse namen in code en database; geen herhaling dankzij herbruikbare hulpfuncties (<code>dom.ts</code>, <code>formatteer.ts</code>) en Tailwind-componenten.</li>
+    <li>We controleren elkaars werk en leggen elkaar elke dag uit wat we gemaakt hebben.</li>
+    <li>Enkel fictieve testgegevens; geen wachtwoorden of databasegegevens in de repository.</li>
+  </ul>
+
+  <h3>Testaanpak</h3>
+  <p>Elke test staat in <code>documentatie/testplan.md</code> met nummer, test, verwacht resultaat, resultaat en status.</p>
+  <table>
+    <tr><th style="width:22%">Onderdeel</th><th>Wat we testen</th></tr>
+    <tr><td><b>Functionaliteit</b></td><td>Toevoegen, bewerken, verwijderen, zoeken en filteren op elk tabblad; demogegevens herstellen.</td></tr>
+    <tr><td><b>Businessregels</b></td><td>Budget onder, op en over de limiet; <i>veilig te besteden</i> blijft gelijk na <i>Betaald</i> of een spaarbijdrage.</td></tr>
+    <tr><td><b>Validatie</b></td><td>Leeg formulier, bedrag 0, dag 31, dubbele categorienaam, streefdatum in het verleden, <code>&lt;b&gt;test&lt;/b&gt;</code> als tekst.</td></tr>
+    <tr><td><b>Foutafhandeling</b></td><td>Gebruikte categorie of rekening verwijderen; meldingen en bevestigingen; geen fouten in de console.</td></tr>
+    <tr><td><b>Responsief en browsers</b></td><td>375 px, 768 px en 1280 px; Chrome, Edge en Firefox; geen horizontale scroll.</td></tr>
+    <tr><td><b>Database</b></td><td>Scripts uitvoeren op beide laptops; resultaten van de query's vergelijken met de app; integriteitstests moeten een fout geven.</td></tr>
+    <tr><td><b>Lokaal en online</b></td><td>Werkt met Live Server en <code>npm run dev</code> op beide laptops, en op de GitHub Pages-URL.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>9. Samenwerking en AI</h2>
+  <p>Beide cursisten leveren een evenwichtige bijdrage, zichtbaar in de commits op GitHub, en controleren elkaars werk. AI mogen we gebruiken voor uitleg en het zoeken van fouten, maar code die we niet begrijpen of die buiten de leerstof valt, nemen we niet over. Iedereen moet alle code en query's zelf kunnen uitleggen, aanpassen en verdedigen.</p>
+</section>
+
+</body>
+</html>
