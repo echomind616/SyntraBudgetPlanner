@@ -52,13 +52,16 @@ Genormaliseerd van een kasboek, een spaarboekje en een budgetplan tot **3NV**, z
 ## 6. Vormgeving: van Finestar naar Moniva
 | Finestar | Moniva |
 |---|---|
-| donkere achtergrond, lichte tekst | donkere startpagina en zijbalk, lichte werkruimte |
-| genummerde blokken (01, 02, 03) en lijsten met dunne lijnen en een pijl | *Hoe werkt het?* en *Wat zit erin?* op de startpagina |
-| grote titels in hoofdletters | paginatitels in grote hoofdletters (Space Grotesk) |
-| oranje accent | groen en lime |
-| pill-knoppen, dunne randen | idem, met Tailwind-componenten `.btn` en `.kaart` |
-| hover-overgangen | `transition` op knoppen en tabs |
-| inhoud die in beeld schuift bij het scrollen | een paneel schuift zacht in beeld bij het openen van een tab; voortgangsbalken vullen zich (uit bij *minder beweging*) |
+| donkere achtergrond (`#0b0d12`), lichte tekst | de hele site is donker: startpagina, zijbalk en werkruimte; kaarten zijn een tint lichter (`#141821`) |
+| aankondigingsbalk en zwevende navigatie in een pil | amber balk *Demo met fictieve gegevens* en een pil-navigatie bovenaan de startpagina |
+| hoge hero met dunne kolomlijnen en grote letters erachter | hero met zes kolomlijnen en de letters M-O-N-I-V-A; de titel staat onderaan links, de knoppen rechts |
+| genummerde rijen (01, 02 …) met een accentlijn links, dunne lijnen en een pijl | *Wat zit erin* op de startpagina; de gekozen tab in de zijbalk krijgt dezelfde accentlijn |
+| grote cijfers met een klein label eronder | *Cijfers die tellen*: de som achter veilig te besteden, met de echte cijfers uit de app |
+| titels in hoofdletters in Anton, tekst in Inter Tight | dezelfde twee lettertypes (Google Fonts): alle titels en grote bedragen in Anton, de rest in Inter Tight |
+| één amber accent (`#d28f3f`) | hetzelfde accent, voor knoppen, het belangrijkste bedrag en de gekozen tab; groen, geel en rood alleen voor de status van een budget |
+| pil-knoppen met een rond pijltje, dunne randen, kleine afgeronde hoeken | `.btn`, `.btn-icoon` en `.kaart` in `style.css` |
+| trage, zachte hover-overgangen | `transition duration-300` op knoppen, tabs en rijen |
+| inhoud die in beeld schuift bij het scrollen | blokken op de startpagina schuiven in beeld bij het scrollen (alleen CSS); een paneel schuift in beeld bij het openen van een tab; voortgangsbalken vullen zich. Alles staat uit bij *minder beweging* |
 
 ## 7. Publicatie en budget
 GitHub Pages, totaal **€0** (zie de technische documentatie).

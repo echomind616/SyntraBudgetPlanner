@@ -66,8 +66,11 @@ Toevoegen en bewerken gebruiken hetzelfde formulier. Bij *bewerken* worden de ve
 ### Elementen zoeken
 `zoek("#tx-bedrag", HTMLInputElement)` in `dom.ts` zoekt een element en kijkt met `instanceof` na of het van het verwachte soort is (narrowing, TypeScript hoofdstuk 6). Ontbreekt het element of is het een ander soort, dan staat er een duidelijke fout in de console.
 
+### Huisstijl
+Alle kleuren en lettertypes staan één keer in `@theme` in `style.css`: `nacht`, `paneel`, `paneel-licht` (achtergronden), `licht` en `grijs` (tekst), `lijn`, `accent` en de statuskleuren `goed`, `let-op` en `fout`. Elke variabele wordt een reeks Tailwind-classes (`bg-paneel`, `text-accent` …). De waarden zijn gemeten in de stylesheet van de Finestar-template. Anton heeft maar één dikte; daarom staat er nergens `font-bold` bij `font-display`.
+
 ### Animaties
-Twee kleine animaties in `style.css` (`@keyframes` in `@theme`), zonder JavaScript: een paneel schuift zacht in beeld als je een tab opent (`animate-verschijn`), en de voortgangsbalken vullen zich (`animate-vul`, via de hulpfunctie `maakBalk()` in `dom.ts`). In de HTML staat er altijd `motion-safe:` voor, zodat ze uit staan voor wie in het besturingssysteem minder beweging vraagt.
+Twee kleine animaties in `style.css` (`@keyframes` in `@theme`), zonder JavaScript: een paneel schuift zacht in beeld als je een tab opent (`animate-verschijn`), en de voortgangsbalken vullen zich (`animate-vul`, via de hulpfunctie `maakBalk()` in `dom.ts`). In de HTML staat er altijd `motion-safe:` voor, zodat ze uit staan voor wie in het besturingssysteem minder beweging vraagt. Op de startpagina schuiven blokken met de class `onthul` in beeld terwijl je scrolt: dat is alleen CSS (`animation-timeline: view()`), in een `@supports`-blok, zodat een browser die het niet kent het blok gewoon toont.
 
 ### Veiligheid
 Alles wat een gebruiker typt, komt via `textContent` of `createElement` op de pagina, nooit via `innerHTML` (Roast & Co. 4.4, XSS). Getest: `<b>test</b>` verschijnt letterlijk.
@@ -151,7 +154,7 @@ Zie de [README](../README.md): `npm install`, `npm run dev`, de database met `ps
 |---|---|---|
 | GitHub + GitHub Pages | €0 | publieke repository; `index.html` en `assets/` in de hoofdmap van `main` vormen de website |
 | npm-pakketten (Vite, TypeScript, Tailwind, Bootstrap Icons) | €0 | open source |
-| Google Fonts | €0 | Space Grotesk en Inter |
+| Google Fonts | €0 | Anton en Inter Tight |
 | PostgreSQL, pgAdmin, VS Code, Node | €0 | lokaal |
 | **Totaal** | **€0** | |
 

@@ -75,6 +75,8 @@ De ✅-tests zijn uitgevoerd op 30/11/2026 in Chrome (Windows 11), met verse dem
 | R6 | Online versie (GitHub Pages) | Werkt zoals lokaal | | ⏳ |
 | R7 | Kapotte gegevens in localStorage (3 foute transacties, budget met limiet 0, `vasteLasten` geen lijst) | App blijft werken, foute records vallen weg | Overzicht getekend, console leeg | ✅ |
 | R8 | *Minder beweging* aan in het besturingssysteem | Geen animaties | | ⏳ |
+| R9 | Nieuwe huisstijl (donker, Anton, amber): alle 7 tabbladen en de startpagina op 375 px | Geen horizontale scroll, alles leesbaar | Geen horizontale scroll; transactie toevoegen werkt | ✅ |
+| R10 | Scroll-animaties op de startpagina in Chrome, Edge en Firefox | Blokken schuiven in beeld, of staan er gewoon | | ⏳ |
 
 ## 8. Database (PostgreSQL 18)
 | # | Test | Verwacht | Resultaat | Status |
