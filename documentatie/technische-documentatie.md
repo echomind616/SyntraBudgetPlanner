@@ -179,7 +179,10 @@ erDiagram
 ### Integriteit
 - **PRIMARY KEY:** op elke tabel, telkens één eigen nummer (`budgetnr`, `transactienr`, …).
 - **FOREIGN KEY:** 8 relaties. Een categorie of rekening die nog gebruikt wordt, kan niet verwijderd worden. De app doet hetzelfde met een melding.
-- **NOT NULL, UNIQUE en CHECK:** `UNIQUE (categorienr, maand)` op BUDGET: één budget per categorie per maand. Verder: bedragen > 0, dag tussen 1 en 28, soort is `inkomen` of `uitgave`, een maand heeft de vorm `2026-11` en een kleur de vorm `#285b42` (patroon met de operator `~`).
+- **Verwijderen zoals in de app:**
+  - `spaarbijdrage.spaardoelnr` heeft `ON DELETE CASCADE`: verwijder je een spaardoel, dan verdwijnen ook de bijdragen (het geld komt terug op de rekening).
+  - `transactie.vastelastnr` heeft `ON DELETE SET NULL`: verwijder je een vaste last, dan blijven de betalingen bewaard, maar zonder koppeling.
+- **NOT NULL, UNIQUE en CHECK:** `UNIQUE (categorienr, maand)` op BUDGET: één budget per categorie per maand. Verder: bedragen > 0, dag tussen 1 en 28, soort is `inkomen` of `uitgave`, een maand heeft de vorm `2026-11` en een kleur de vorm `#285b42` (patroon met de operator `~`). Elke naam en omschrijving heeft `CHECK (TRIM(...) <> '')`: leeg of alleen spaties wordt geweigerd, net zoals de app met `.trim()`.
 
 ### App ↔ database
 | App (`types.ts`) | Database |
@@ -208,5 +211,8 @@ Bij elke build zet `vite.config.ts` een versienummer achter de css en de js in `
 - Geen login (de opdracht laat simuleren toe; er is één fictieve gebruiker).
 - Alleen maandelijkse vaste lasten, op dag 1 tot 28.
 - De database controleert niet of een spaarbijdrage groter is dan het saldo van de rekening, en niet of de betaling van een vaste last een uitgavencategorie heeft. Dat kan niet met een gewone CHECK (het gaat over meerdere tabellen); de app controleert het wel.
+- Hetzelfde geldt voor: een budget of vaste last voor een inkomen-categorie, een vaste last die twee keer betaald wordt in dezelfde maand, een betaling met een ander bedrag dan de vaste last, en meer sparen dan het doelbedrag. Daarvoor zijn triggers nodig, die we nog niet gezien hebben.
+- `UNIQUE` op namen let op hoofdletters: `loon` en `Loon` mogen in de database allebei. De app weigert dat wel (vergelijkt met `.toLowerCase()`).
+- Een bedrag met 3 decimalen (12,345) wordt door `NUMERIC(10,2)` zonder melding afgerond naar 12,35. In de app kan dat niet, want bedragen staan in cent.
 - Bedragen worden zonder duizendtalpunt getoond (€1610,09).
 - De demogegevens in de app zijn relatief ("deze maand"); de SQL-testgegevens hebben vaste datums (oktober–november 2026).

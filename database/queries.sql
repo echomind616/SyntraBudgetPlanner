@@ -67,10 +67,11 @@ WHERE v.actief = TRUE
 ORDER BY v.dag;
 
 -- 7. Voortgang van de spaardoelen
-SELECT s.naam, s.doelbedrag, SUM(b.bedrag) AS gespaard,
-       ROUND(SUM(b.bedrag) / s.doelbedrag * 100) AS procent
+--    (een spaardoel zonder bijdragen toont 0 dankzij LEFT JOIN en COALESCE)
+SELECT s.naam, s.doelbedrag, COALESCE(SUM(b.bedrag), 0) AS gespaard,
+       ROUND(COALESCE(SUM(b.bedrag), 0) / s.doelbedrag * 100) AS procent
 FROM spaardoel s
-JOIN spaarbijdrage b ON b.spaardoelnr = s.spaardoelnr
+LEFT JOIN spaarbijdrage b ON b.spaardoelnr = s.spaardoelnr
 GROUP BY s.naam, s.doelbedrag
 ORDER BY procent DESC;
 

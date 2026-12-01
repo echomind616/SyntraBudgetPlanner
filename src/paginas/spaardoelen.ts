@@ -91,13 +91,20 @@ export function startSpaardoelen(): void {
     const perMaandInCent = naarCent(veldPerMaand.value);
     const id = Number(veldId.value);
 
+    // Zelfde naam (hoofdletters tellen niet mee) bij een ánder spaardoel? De database laat dat ook niet toe (UNIQUE).
+    const bestaatAl = gegevens.spaardoelen.some((d) => d.naam.toLowerCase() === naam.toLowerCase() && d.id !== id);
+
     let melding = "";
     if (naam === "") {
       melding = "Geef het spaardoel een naam.";
+    } else if (bestaatAl) {
+      melding = "Er bestaat al een spaardoel met deze naam.";
     } else if (!(doelInCent > 0)) {
       melding = "Het doelbedrag moet groter zijn dan €0.";
     } else if (perMaandInCent < 0) {
       melding = "Het bedrag per maand mag niet negatief zijn.";
+    } else if (perMaandInCent > doelInCent) {
+      melding = "Het bedrag per maand kan niet groter zijn dan het doelbedrag.";
     } else if (veldDatum.value <= vandaag()) {
       melding = "De streefdatum moet in de toekomst liggen.";
     } else if (veldId.value !== "" && doelInCent < gespaard(id)) {
