@@ -150,6 +150,8 @@ erDiagram
 Zie de [README](../README.md): `npm install`, `npm run dev`, de database met `psql` of pgAdmin.
 
 ## 7. Publicatie en kosten
+Bij elke build zet `vite.config.ts` een versienummer achter de css en de js in `index.html` (bv. `index.css?v=1796114101637`). Zonder dat nummer combineerde de browser na een update soms de nieuwe pagina met de oude, bewaarde stijl, en zag de site er kapot uit tot je Ctrl+F5 deed.
+
 | Dienst | Kost | Opmerking |
 |---|---|---|
 | GitHub + GitHub Pages | €0 | publieke repository; `index.html` en `assets/` in de hoofdmap van `main` vormen de website |
