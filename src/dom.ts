@@ -33,6 +33,26 @@ export function maakKnop(tekst: string, icoon: string, actie: string, id: string
   return knop;
 }
 
+/**
+ * Een schakelaar (aan/uit) voor in een lijst. Het is een gewone checkbox met role="switch";
+ * het data-attribuut vertelt welke actie en welk id, net als bij maakKnop.
+ * De naam is voor schermlezers: er staat geen zichtbare tekst naast.
+ */
+export function maakSchakelaar(aan: boolean, actie: string, id: string, naam: string): HTMLLabelElement {
+  const label = document.createElement("label");
+  label.className = "schakelaar";
+  const vakje = document.createElement("input");
+  vakje.type = "checkbox";
+  vakje.setAttribute("role", "switch");
+  vakje.setAttribute("aria-label", naam);
+  vakje.className = "peer sr-only";
+  vakje.checked = aan;
+  vakje.dataset.actie = actie;
+  vakje.dataset.id = id;
+  label.append(vakje, maak("span", "schakelaar-baan"));
+  return label;
+}
+
 /** Een keuzelijst vullen met opties (value en tekst). */
 export function vulKeuzelijst(select: HTMLSelectElement, opties: { waarde: string; tekst: string }[], eersteOptie: string): void {
   const gekozen = select.value;

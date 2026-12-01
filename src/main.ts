@@ -9,6 +9,7 @@ import { startVasteLasten, tekenVasteLasten } from "./paginas/vastelasten.ts";
 import { startRapport, tekenRapport } from "./paginas/rapport.ts";
 import { startBeheer, tekenBeheer } from "./paginas/beheer.ts";
 import { tekenLanding } from "./paginas/landing.ts";
+import { startAnimaties, ververAnimaties } from "./animaties.ts";
 
 /** Bij elke pagina: het id van het paneel en de functie die het tekent. */
 const paginas = [
@@ -32,6 +33,7 @@ function toonLanding(): void {
   app.hidden = true;
   landing.hidden = false;
   window.scrollTo(0, 0);
+  ververAnimaties();
 }
 
 function toonApp(): void {
@@ -112,3 +114,4 @@ startRapport();
 startBeheer();
 openPagina("overzicht");
 toonLanding();
+startAnimaties();

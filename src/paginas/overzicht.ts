@@ -1,9 +1,11 @@
 // Moniva — pagina Overzicht: in één oogopslag wat je hebt en wat je veilig kan uitgeven
 import { gegevens } from "../opslag.ts";
-import { budgetStatus, categorieNaam, isInkomen, maandTotalen, nieuwsteEerst, openstaandeVasteLasten, totaalGespaard, veiligTeBesteden } from "../berekeningen.ts";
-import { formatteerBedrag, formatteerDatum, formatteerMaand, huidigeMaand } from "../formatteer.ts";
+import { budgetStatus, categorieNaam, isInkomen, maandTotalen, nieuwsteEerst, openstaandeVasteLasten, saldoVerloop, totaalGespaard, totalenSinds, uitgavenPerCategorieSinds, veiligTeBesteden } from "../berekeningen.ts";
+import { formatteerBedrag, formatteerDatum, formatteerMaand, huidigeMaand, vandaag, verschuifDag } from "../formatteer.ts";
 import { legeRegel, maak, maakBalk, maakKnop, zoek } from "../dom.ts";
 import { betaalVasteLast } from "./vastelasten.ts";
+import { tekenRing, tekenSaldoGrafiek, type RingDeel } from "../grafieken.ts";
+import { isZichtbaar, zetZichtbaar } from "../voorkeuren.ts";
 
 /** Goedemorgen, goedemiddag of goedenavond, volgens het uur. */
 function groet(): string {
@@ -50,6 +52,71 @@ export function tekenOverzicht(): void {
   tekenBudgetWaarschuwingen(maand);
   tekenOpenstaand(maand);
   tekenLaatste();
+  toonBlokken();
+  tekenGrafieken();
+}
+
+/* ---------- Dashboard aanpassen ---------- */
+
+/** Elk blok met data-blok tonen of verbergen volgens de voorkeuren, en de schakelaars juist zetten. */
+function toonBlokken(): void {
+  for (const blok of document.querySelectorAll<HTMLElement>("#overzicht [data-blok]")) {
+    blok.hidden = !isZichtbaar(blok.dataset.blok ?? "");
+  }
+  for (const vakje of document.querySelectorAll<HTMLInputElement>("#ov-aanpassen input[data-blok-schakelaar]")) {
+    vakje.checked = isZichtbaar(vakje.dataset.blokSchakelaar ?? "");
+  }
+}
+
+/* ---------- De grafieken ---------- */
+
+/** Beide grafieken gaan over dezelfde periode: de laatste 30 dagen tot en met vandaag. */
+const AANTAL_DAGEN = 30;
+const MEESTE_DELEN = 5;
+
+/** De twee grafieken tekenen. Een blok dat uit staat, slaan we over. */
+function tekenGrafieken(): void {
+  if (isZichtbaar("saldo")) {
+    tekenSaldo();
+  }
+  if (isZichtbaar("uitgaven")) {
+    tekenUitgaven();
+  }
+}
+
+/** Het saldoverloop, met erbij wat er veranderde en wanneer het saldo het laagst stond. */
+function tekenSaldo(): void {
+  const punten = saldoVerloop(AANTAL_DAGEN);
+  tekenSaldoGrafiek(zoek("#ov-saldo-grafiek", HTMLElement), punten);
+
+  const eerste = punten[0];
+  const laatste = punten[punten.length - 1];
+  if (!eerste || !laatste) {
+    return;
+  }
+  const verschil = laatste.saldoInCent - eerste.saldoInCent;
+  const tekst = zoek("#ov-saldo-verschil", HTMLElement);
+  tekst.textContent = `${verschil >= 0 ? "▲ +" : "▼ −"}${formatteerBedrag(Math.abs(verschil))} in ${AANTAL_DAGEN} dagen`;
+  tekst.classList.toggle("text-goed", verschil >= 0);
+  tekst.classList.toggle("text-fout", verschil < 0);
+
+  // Het laagste punt: daar was er het minste ruimte
+  const laagste = punten.reduce((minst, punt) => (punt.saldoInCent < minst.saldoInCent ? punt : minst), eerste);
+  zoek("#ov-saldo-laagste", HTMLElement).textContent = `Laagste saldo: ${formatteerBedrag(laagste.saldoInCent)} op ${formatteerDatum(laagste.datum)}.${laagste.saldoInCent < 0 ? " Toen stond je in het rood." : ""}`;
+}
+
+/** De uitgaven van de laatste 30 dagen per categorie: de vijf grootste, de rest samen als "Andere". */
+function tekenUitgaven(): void {
+  const vanaf = verschuifDag(vandaag(), -(AANTAL_DAGEN - 1));
+  const uitgaven = uitgavenPerCategorieSinds(vanaf);
+  const delen: RingDeel[] = uitgaven.slice(0, MEESTE_DELEN).map((regel) => ({ naam: regel.categorie.naam, kleur: regel.categorie.kleur, bedragInCent: regel.bedragInCent }));
+  const rest = uitgaven.slice(MEESTE_DELEN).reduce((som, regel) => som + regel.bedragInCent, 0);
+  if (rest > 0) {
+    delen.push({ naam: "Andere", kleur: "#8a90a0", bedragInCent: rest });
+  }
+  const totalen = totalenSinds(vanaf);
+  const ondertitel = totalen.inkomsten > 0 ? `${Math.round((totalen.uitgaven / totalen.inkomsten) * 100)}% van je inkomsten` : "nog geen inkomsten";
+  tekenRing(zoek("#ov-ring", HTMLElement), zoek("#ov-ring-lijst", HTMLElement), delen, ondertitel);
 }
 
 /** Alleen de budgetten van deze maand die op 80% of meer staan (businessregel 1). */
@@ -89,7 +156,7 @@ function tekenOpenstaand(maand: string): void {
     const tekst = maak("div", "");
     tekst.append(maak("p", "font-medium", vasteLast.naam), maak("p", "text-sm text-grijs", `Op de ${vasteLast.dag}e van de maand`));
     const rechts = maak("div", "flex items-center gap-3");
-    rechts.append(maak("span", "font-semibold", formatteerBedrag(vasteLast.bedragInCent)), maakKnop("Betaald", "bi-check2", "betaal", String(vasteLast.id)));
+    rechts.append(maak("span", "font-semibold", formatteerBedrag(vasteLast.bedragInCent)), maakKnop("Betalen", "bi-check2", "betaal", String(vasteLast.id)));
     li.append(tekst, rechts);
     lijst.append(li);
   }
@@ -115,7 +182,7 @@ function tekenLaatste(): void {
   }
 }
 
-/** Event delegation: één luisteraar voor alle knoppen "Betaald" op deze pagina. */
+/** Event delegation: één luisteraar voor alle knoppen "Betalen" op deze pagina. */
 export function startOverzicht(): void {
   zoek("#ov-openstaand", HTMLElement).addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) {
@@ -127,5 +194,29 @@ export function startOverzicht(): void {
     }
     betaalVasteLast(Number(knop.dataset.id));
     tekenOverzicht();
+  });
+
+  // Een schakelaar van "Dashboard aanpassen": de keuze bewaren en het overzicht opnieuw tekenen
+  zoek("#ov-aanpassen", HTMLElement).addEventListener("change", (event) => {
+    const vakje = event.target;
+    if (vakje instanceof HTMLInputElement && vakje.dataset.blokSchakelaar) {
+      zetZichtbaar(vakje.dataset.blokSchakelaar, vakje.checked);
+      tekenOverzicht();
+    }
+  });
+
+  // Het menu "Dashboard aanpassen" sluit vanzelf als je ernaast klikt
+  const menu = zoek("#ov-aanpassen", HTMLDetailsElement);
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+
+  // De saldografiek wordt in echte pixels getekend: bij een andere vensterbreedte opnieuw tekenen
+  window.addEventListener("resize", () => {
+    if (!zoek("#overzicht", HTMLElement).hidden) {
+      tekenGrafieken();
+    }
   });
 }

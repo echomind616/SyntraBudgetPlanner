@@ -74,7 +74,11 @@
   }
   /* Het ronde pijltje rechts in een knop, zoals bij Finestar */
   .btn-icoon {
-    @apply -mr-3 grid size-8 place-items-center rounded-full bg-nacht text-sm text-licht;
+    @apply -mr-3 grid size-8 place-items-center rounded-full bg-nacht text-sm text-licht transition duration-300;
+  }
+  /* Het pijltje draait een kwartslag mee als je over de knop gaat */
+  .btn:hover .btn-icoon {
+    @apply rotate-45;
   }
   .btn-rand .btn-icoon {
     @apply border border-current bg-transparent text-current;
@@ -107,6 +111,30 @@
     @apply block w-full rounded-md border border-lijn bg-paneel-licht px-3 py-2.5 text-licht transition outline-none placeholder:text-grijs/70 focus:border-accent focus:ring-4 focus:ring-accent/30 user-invalid:border-fout;
   }
 
+  /* Een schakelaar (aan/uit). In de HTML: een label met een verborgen checkbox (class peer)
+     en daarna een span met class schakelaar-baan. De stijl volgt uit :checked van de checkbox. */
+  .schakelaar {
+    @apply inline-flex cursor-pointer items-center gap-3 text-sm;
+  }
+  .schakelaar-baan {
+    @apply relative h-6 w-11 shrink-0 rounded-full bg-paneel-licht ring-1 ring-lijn transition duration-300 peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-licht;
+  }
+  /* Het bolletje in de schakelaar: schuift naar rechts als de checkbox aangevinkt is */
+  .schakelaar-baan::after {
+    @apply absolute top-0.5 left-0.5 size-5 rounded-full bg-grijs transition duration-300 content-[''];
+  }
+  .peer:checked ~ .schakelaar-baan::after {
+    @apply translate-x-5 bg-nacht;
+  }
+
+  /* De ring met uitgaven: ga je over een deel, dan worden de andere delen doffer */
+  .uitgavenring circle {
+    @apply transition duration-300;
+  }
+  .uitgavenring:has(circle:hover) circle:not(:hover) {
+    @apply opacity-30;
+  }
+
   /* Een tab in de zijbalk: de gekozen tab krijgt een accentlijn links (Roast & Co. 2.2 en 4.2) */
   .tab {
     @apply flex w-full items-center gap-3 border-l-2 border-transparent px-4 py-3 text-left text-grijs transition duration-300 hover:text-licht aria-selected:border-accent aria-selected:bg-paneel aria-selected:text-licht;
@@ -121,17 +149,5 @@
   }
   .tabel td {
     @apply border-b border-lijn px-3 py-3;
-  }
-
-  /* Een blok dat zacht in beeld schuift terwijl je scrolt. Alleen CSS, geen JavaScript.
-     Kent de browser dit niet, of wil de gebruiker minder beweging, dan staat het blok er gewoon. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .onthul {
-        animation: verschijn linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 45%;
-      }
-    }
   }
 }

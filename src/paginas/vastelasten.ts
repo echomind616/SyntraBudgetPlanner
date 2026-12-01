@@ -3,7 +3,7 @@ import type { VasteLast } from "../types.ts";
 import { bewaar, gegevens, nieuwId } from "../opslag.ts";
 import { isBetaald, zoekCategorie } from "../berekeningen.ts";
 import { formatteerBedrag, huidigeMaand, naarCent, naarInvoer, vandaag } from "../formatteer.ts";
-import { legeRegel, maak, maakKnop, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
+import { legeRegel, maak, maakKnop, maakSchakelaar, toonFout, toonMelding, vulKeuzelijst, zoek } from "../dom.ts";
 
 const form = zoek("#vl-form", HTMLFormElement);
 const veldId = zoek("#vl-id", HTMLInputElement);
@@ -17,6 +17,7 @@ const fout = zoek("#vl-fout", HTMLElement);
 const knop = zoek("#vl-knop", HTMLButtonElement);
 const annuleer = zoek("#vl-annuleer", HTMLButtonElement);
 const lijst = zoek("#vl-lijst", HTMLElement);
+const toonInactief = zoek("#vl-toon-inactief", HTMLInputElement);
 
 /**
  * Een vaste last betalen: er komt een uitgave bij met vandaag als datum.
@@ -70,19 +71,21 @@ function maakRij(vasteLast: VasteLast): HTMLElement {
   if (!vasteLast.actief) {
     rij.className = "opacity-50";
   }
-  let status = maak("span", "rounded-full bg-let-op/15 px-3 py-1 text-xs font-bold text-let-op", "Open");
+  // Deze maand: inactief, al betaald, of nog open. Staat ze nog open, dan staat hier de knop om te betalen.
+  const statusCel = maak("td", "whitespace-nowrap");
   if (!vasteLast.actief) {
-    status = maak("span", "rounded-full bg-paneel-licht px-3 py-1 text-xs font-bold text-grijs", "Inactief");
+    statusCel.append(maak("span", "rounded-full bg-paneel-licht px-3 py-1 text-xs font-bold text-grijs", "Inactief"));
   } else if (betaald) {
-    status = maak("span", "rounded-full bg-goed/10 px-3 py-1 text-xs font-bold text-goed", "Betaald");
+    statusCel.append(maak("span", "rounded-full bg-goed/10 px-3 py-1 text-xs font-bold text-goed", "Betaald"));
+  } else {
+    statusCel.append(maakKnop("Betalen", "bi-check2", "betaal", String(vasteLast.id), "btn btn-accent btn-klein"));
   }
-  const statusCel = maak("td", "");
-  statusCel.append(status);
+
+  // De schakelaar zet de vaste last aan of uit (het veld actief, in de database een BOOLEAN)
+  const actiefCel = maak("td", "");
+  actiefCel.append(maakSchakelaar(vasteLast.actief, "actief", String(vasteLast.id), `${vasteLast.naam} actief`));
 
   const acties = maak("td", "whitespace-nowrap text-right");
-  if (vasteLast.actief && !betaald) {
-    acties.append(maakKnop("Betaald", "bi-check2", "betaal", String(vasteLast.id), "btn btn-accent btn-klein mr-1"));
-  }
   acties.append(maakKnop("", "bi-pencil", "bewerk", String(vasteLast.id), "btn btn-rand btn-klein mr-1"), maakKnop("", "bi-trash", "verwijder", String(vasteLast.id)));
 
   rij.append(
@@ -90,16 +93,18 @@ function maakRij(vasteLast: VasteLast): HTMLElement {
     maak("td", "font-medium", vasteLast.naam),
     maak("td", "text-right font-semibold whitespace-nowrap", formatteerBedrag(vasteLast.bedragInCent)),
     statusCel,
+    actiefCel,
     acties,
   );
   return rij;
 }
 
 function tekenLijst(): void {
-  const vasteLasten = [...gegevens.vasteLasten].sort((a, b) => a.dag - b.dag);
+  // De schakelaar "Toon ook inactieve" staat uit: alleen de actieve tonen
+  const vasteLasten = gegevens.vasteLasten.filter((v) => toonInactief.checked || v.actief).sort((a, b) => a.dag - b.dag);
   lijst.replaceChildren();
   if (vasteLasten.length === 0) {
-    lijst.append(legeRegel("Nog geen vaste lasten.", 5));
+    lijst.append(legeRegel(gegevens.vasteLasten.length === 0 ? "Nog geen vaste lasten." : "Geen actieve vaste lasten.", 6));
   }
   for (const vasteLast of vasteLasten) {
     lijst.append(maakRij(vasteLast));
@@ -163,6 +168,25 @@ export function startVasteLasten(): void {
   });
 
   annuleer.addEventListener("click", maakFormulierLeeg);
+
+  toonInactief.addEventListener("change", tekenLijst);
+
+  // Event delegation: één luisteraar voor alle schakelaars in de tabel
+  lijst.addEventListener("change", (event) => {
+    const vakje = event.target;
+    if (!(vakje instanceof HTMLInputElement) || vakje.dataset.actie !== "actief") {
+      return;
+    }
+    const vasteLast = gegevens.vasteLasten.find((v) => v.id === Number(vakje.dataset.id));
+    if (!vasteLast) {
+      return;
+    }
+    vasteLast.actief = vakje.checked;
+    bewaar();
+    maakFormulierLeeg();
+    tekenLijst();
+    toonMelding(vasteLast.actief ? `"${vasteLast.naam}" is weer actief.` : `"${vasteLast.naam}" staat op inactief en telt niet meer mee.`);
+  });
 
   lijst.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) {

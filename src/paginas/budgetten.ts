@@ -15,6 +15,7 @@ const knop = zoek("#bu-knop", HTMLButtonElement);
 const annuleer = zoek("#bu-annuleer", HTMLButtonElement);
 const toonMaand = zoek("#bu-toon-maand", HTMLInputElement);
 const lijst = zoek("#bu-lijst", HTMLElement);
+const alleenAandacht = zoek("#bu-alleen-aandacht", HTMLInputElement);
 
 /** Welke kleur en welk label hoort bij welke status? */
 const STATUSSEN = {
@@ -77,10 +78,13 @@ function tekenLijst(): void {
   const maand = toonMaand.value;
   const budgetten = gegevens.budgetten
     .filter((budget) => budget.maand === maand)
+    // De schakelaar "Alleen wat aandacht vraagt": alleen budgetten op 80% of meer (businessregel 1)
+    .filter((budget) => !alleenAandacht.checked || budgetStatus(budget).status !== "ok")
     .sort((a, b) => budgetStatus(b).procent - budgetStatus(a).procent);
   lijst.replaceChildren();
   if (budgetten.length === 0) {
-    lijst.append(maak("p", "kaart text-grijs sm:col-span-2", `Er zijn nog geen budgetten voor ${formatteerMaand(maand)}. Maak er links een aan.`));
+    const tekst = alleenAandacht.checked ? `Geen budgetten die aandacht vragen in ${formatteerMaand(maand)}.` : `Er zijn nog geen budgetten voor ${formatteerMaand(maand)}. Maak er links een aan.`;
+    lijst.append(maak("p", "kaart text-grijs sm:col-span-2", tekst));
   }
   for (const budget of budgetten) {
     lijst.append(maakKaart(budget));
@@ -128,6 +132,8 @@ export function startBudgetten(): void {
   });
 
   annuleer.addEventListener("click", maakFormulierLeeg);
+
+  alleenAandacht.addEventListener("change", tekenLijst);
 
   toonMaand.addEventListener("change", () => {
     if (toonMaand.value === "") {

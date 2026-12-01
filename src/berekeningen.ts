@@ -3,7 +3,7 @@
 // Businessregel 1: budgetStatus()      Businessregel 2: veiligTeBesteden()
 import type { Budget, BudgetStatus, Categorie, Transactie, VasteLast } from "./types.ts";
 import { gegevens } from "./opslag.ts";
-import { formatteerBedrag, vandaag } from "./formatteer.ts";
+import { formatteerBedrag, vandaag, verschuifDag } from "./formatteer.ts";
 
 /* ---------- Opzoeken ---------- */
 
@@ -26,29 +26,44 @@ export function isInkomen(transactie: Transactie): boolean {
 
 /* ---------- Saldo ---------- */
 
-/** Saldo = beginsaldo + inkomsten - uitgaven - spaarbijdragen (alles tot en met vandaag). */
-export function rekeningSaldo(rekeningId: number): number {
+/** Saldo = beginsaldo + inkomsten - uitgaven - spaarbijdragen, tot en met een datum (standaard vandaag). */
+export function rekeningSaldo(rekeningId: number, totEnMet = vandaag()): number {
   const rekening = gegevens.rekeningen.find((r) => r.id === rekeningId);
   if (!rekening) {
     return 0;
   }
   let saldo = rekening.beginsaldoInCent;
   for (const transactie of gegevens.transacties) {
-    if (transactie.rekeningId === rekeningId && transactie.datum <= vandaag()) {
+    if (transactie.rekeningId === rekeningId && transactie.datum <= totEnMet) {
       saldo += isInkomen(transactie) ? transactie.bedragInCent : -transactie.bedragInCent;
     }
   }
   for (const bijdrage of gegevens.spaarbijdragen) {
-    if (bijdrage.rekeningId === rekeningId && bijdrage.datum <= vandaag()) {
+    if (bijdrage.rekeningId === rekeningId && bijdrage.datum <= totEnMet) {
       saldo -= bijdrage.bedragInCent;
     }
   }
   return saldo;
 }
 
-/** Het saldo van alle rekeningen samen. */
-export function totaalSaldo(): number {
-  return gegevens.rekeningen.reduce((totaal, rekening) => totaal + rekeningSaldo(rekening.id), 0);
+/** Het saldo van alle rekeningen samen, tot en met een datum (standaard vandaag). */
+export function totaalSaldo(totEnMet = vandaag()): number {
+  return gegevens.rekeningen.reduce((totaal, rekening) => totaal + rekeningSaldo(rekening.id, totEnMet), 0);
+}
+
+export interface SaldoPunt {
+  datum: string;
+  saldoInCent: number;
+}
+
+/** Het saldo op het einde van elke dag, voor de laatste dagen tot en met vandaag (voor de grafiek). */
+export function saldoVerloop(aantalDagen: number): SaldoPunt[] {
+  const punten: SaldoPunt[] = [];
+  for (let dagenTerug = aantalDagen - 1; dagenTerug >= 0; dagenTerug--) {
+    const datum = verschuifDag(vandaag(), -dagenTerug);
+    punten.push({ datum, saldoInCent: totaalSaldo(datum) });
+  }
+  return punten;
 }
 
 /* ---------- Maandcijfers ---------- */
@@ -100,6 +115,40 @@ export function uitgavenPerCategorie(maand: string): CategorieUitgave[] {
   return gegevens.categorieen
     .filter((categorie) => categorie.soort === "uitgave")
     .map((categorie) => ({ categorie, bedragInCent: uitgegevenInCategorie(categorie.id, maand) }))
+    .filter((regel) => regel.bedragInCent > 0)
+    .sort((a, b) => b.bedragInCent - a.bedragInCent);
+}
+
+/* ---------- De laatste dagen (voor de grafieken op het overzicht) ---------- */
+
+/** De transacties vanaf een datum tot en met vandaag. */
+function transactiesSinds(vanaf: string): Transactie[] {
+  return gegevens.transacties.filter((transactie) => transactie.datum >= vanaf && transactie.datum <= vandaag());
+}
+
+/** Inkomsten en uitgaven vanaf een datum tot en met vandaag. */
+export function totalenSinds(vanaf: string): Maandtotalen {
+  let inkomsten = 0;
+  let uitgaven = 0;
+  for (const transactie of transactiesSinds(vanaf)) {
+    if (isInkomen(transactie)) {
+      inkomsten += transactie.bedragInCent;
+    } else {
+      uitgaven += transactie.bedragInCent;
+    }
+  }
+  return { inkomsten, uitgaven, netto: inkomsten - uitgaven };
+}
+
+/** De uitgaven per categorie vanaf een datum tot en met vandaag, de grootste eerst. */
+export function uitgavenPerCategorieSinds(vanaf: string): CategorieUitgave[] {
+  const recent = transactiesSinds(vanaf);
+  return gegevens.categorieen
+    .filter((categorie) => categorie.soort === "uitgave")
+    .map((categorie) => ({
+      categorie,
+      bedragInCent: recent.filter((transactie) => transactie.categorieId === categorie.id).reduce((som, transactie) => som + transactie.bedragInCent, 0),
+    }))
     .filter((regel) => regel.bedragInCent > 0)
     .sort((a, b) => b.bedragInCent - a.bedragInCent);
 }

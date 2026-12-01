@@ -53,6 +53,13 @@ export function verschuifMaand(maand: string, aantal: number): string {
   return `${datum.getFullYear()}-${tweeCijfers(datum.getMonth() + 1)}`;
 }
 
+/** Een datum een aantal dagen verschuiven: ("2026-12-01", -1) wordt "2026-11-30". */
+export function verschuifDag(datum: string, aantal: number): string {
+  const [jaar, maand, dag] = datum.split("-").map(Number);
+  const nieuw = new Date(jaar ?? 2026, (maand ?? 1) - 1, (dag ?? 1) + aantal);
+  return `${nieuw.getFullYear()}-${tweeCijfers(nieuw.getMonth() + 1)}-${tweeCijfers(nieuw.getDate())}`;
+}
+
 /** Een datum maken uit een maand en een dag: ("2026-11", 5) wordt "2026-11-05". */
 export function datumInMaand(maand: string, dag: number): string {
   return `${maand}-${tweeCijfers(dag)}`;
